@@ -1,0 +1,60 @@
+name: gadidost_driver_broker
+description: "Gadidost Partner: trips, earnings and fleet tools for drivers, lorry owners and brokers."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  gadidost_core:
+    path: ../gadidost-core
+  firebase_core: ^4.15.0
+  google_fonts: ^6.3.0
+  shared_preferences: ^2.5.3
+  flutter_riverpod: ^2.6.1
+  go_router: ^16.0.0
+  dio: ^5.9.0
+  image_picker: ^1.2.1
+  url_launcher: ^6.3.1
+  google_maps_flutter: ^2.18.0
+  flutter_widget_from_html_core: ^0.17.4
+  socket_io_client: ^2.0.3
+  qr: ^3.0.2
+  flutter_svg: ^2.2.0
+  flutter_lucide: ^1.11.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/driver/active_truck_driver.png
+    - assets/earnings/wallets.png
+    - assets/gps_tracking_screen_fotos/sidebar_image.png
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: packages/gadidost_core/fonts/inter/Inter-Light.ttf
+          weight: 300
+        - asset: packages/gadidost_core/fonts/inter/Inter-Regular.ttf
+          weight: 400
+        - asset: packages/gadidost_core/fonts/inter/Inter-Medium.ttf
+          weight: 500
+        - asset: packages/gadidost_core/fonts/inter/Inter-SemiBold.ttf
+          weight: 600
+        - asset: packages/gadidost_core/fonts/inter/Inter-Bold.ttf
+          weight: 700
+        - asset: packages/gadidost_core/fonts/inter/Inter-ExtraBold.ttf
+          weight: 800
+        - asset: packages/gadidost_core/fonts/inter/Inter-Black.ttf
+          weight: 900

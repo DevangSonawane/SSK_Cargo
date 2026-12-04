@@ -7,12 +7,13 @@ os.chdir(ROOT)
 fails, warns, oks = [], [], []
 
 def dart_files():
-    for r, d, fs in os.walk("lib"):
-        if "l10n" in r:
-            continue
-        for f in fs:
-            if f.endswith(".dart"):
-                yield os.path.join(r, f)
+    for pkg in ("gadidost-core", "gadidost-client", "gadidost-driver-broker"):
+        for r, d, fs in os.walk(os.path.join(pkg, "lib")):
+            if "l10n" in r:
+                continue
+            for f in fs:
+                if f.endswith(".dart"):
+                    yield os.path.join(r, f)
 
 # 1. localized value leaking into logic
 LOGIC = [
@@ -47,8 +48,8 @@ for t in TOKENS:
         warns.append(f"token '{t}' no longer a string literal anywhere")
 
 # 3. every referenced l10n.* getter exists
-en = json.load(open("lib/l10n/app_en.arb", encoding="utf-8"))
-hi = json.load(open("lib/l10n/app_hi.arb", encoding="utf-8"))
+en = json.load(open("gadidost-core/lib/l10n/app_en.arb", encoding="utf-8"))
+hi = json.load(open("gadidost-core/lib/l10n/app_hi.arb", encoding="utf-8"))
 ek = {k for k in en if not k.startswith("@")}
 hk = {k for k in hi if not k.startswith("@")}
 if ek == hk:
