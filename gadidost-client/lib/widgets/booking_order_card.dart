@@ -26,7 +26,7 @@ class BookingOrderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final truckLabel = bookingTruckLabel(booking, l10n);
-    final amount = booking.amountText.trim();
+    final amount = groupRupees(booking.amountText.trim());
     final date = formatBookingTime(booking.requestedAt);
     final statusColor = bookingStatusColor(
       booking.status,
@@ -76,7 +76,10 @@ class BookingOrderCard extends StatelessWidget {
                     ),
                     if (amount.isNotEmpty) ...[
                       const SizedBox(width: 8),
-                      Text(amount, style: AppType.price(context)),
+                      Text(
+                        amount,
+                        style: AppType.price(context).copyWith(fontSize: 14),
+                      ),
                     ],
                     if (onTap != null)
                       Icon(
@@ -243,7 +246,8 @@ class _RoutePoint extends StatelessWidget {
 }
 
 class _DottedLinePainter extends CustomPainter {
-  _DottedLinePainter(BuildContext context) : color = context.colors.textTertiary;
+  _DottedLinePainter(BuildContext context)
+    : color = context.colors.textTertiary;
 
   final Color color;
 
@@ -301,14 +305,29 @@ class BookingStatusChip extends StatelessWidget {
           const SizedBox(width: 4),
           Text(
             label.toUpperCase(),
-            style: AppType.caption(
-              context,
-            ).copyWith(color: color, fontWeight: FontWeight.w700),
+            style: AppType.caption(context).copyWith(color: color),
           ),
         ],
       ),
     );
   }
+}
+
+/// "₹18500" -> "₹18,500" (Indian grouping); anything else is returned as is.
+String groupRupees(String value) {
+  final match = RegExp(r'^₹\s?(\d+)(\.\d+)?$').firstMatch(value);
+  if (match == null) return value;
+  final digits = match.group(1)!;
+  final decimals = match.group(2) ?? '';
+  if (digits.length <= 3) return '₹$digits$decimals';
+  final head = digits.substring(0, digits.length - 3);
+  final tail = digits.substring(digits.length - 3);
+  final buffer = StringBuffer();
+  for (var i = 0; i < head.length; i++) {
+    if (i > 0 && (head.length - i) % 2 == 0) buffer.write(',');
+    buffer.write(head[i]);
+  }
+  return '₹$buffer,$tail$decimals';
 }
 
 String _orFallback(String value, String fallback) {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -193,25 +194,17 @@ class _ClientMonthlyHiringFormScreenState
             children: [
               Text(
                 l10n.monthlyHiringFormIntro,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colors.textSecondary,
-                  height: 1.4,
-                ),
+                style: AppType.body(
+                  context,
+                ).copyWith(color: colors.textSecondary, height: 1.4),
               ),
               const SizedBox(height: 18),
               Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   color: colors.surface,
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: colors.line),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF101828).withValues(alpha: 0.06),
-                      blurRadius: 18,
-                      offset: const Offset(0, 8),
-                    ),
-                  ],
+                  borderRadius: BorderRadius.circular(AppSpace.cardRadius),
+                  boxShadow: AppSpace.cardShadow,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -319,7 +312,7 @@ class _ClientMonthlyHiringFormScreenState
                     const SizedBox(height: 16),
                     Text(
                       l10n.pricingPreference,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      style: AppType.body(context).copyWith(
                         fontWeight: FontWeight.w700,
                         color: colors.textSecondary,
                       ),
@@ -353,7 +346,9 @@ class _ClientMonthlyHiringFormScreenState
                                         : colors.line,
                                   ),
                                   shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12),
+                                    borderRadius: BorderRadius.circular(
+                                      AppSpace.buttonRadius,
+                                    ),
                                   ),
                                   padding: const EdgeInsets.symmetric(
                                     vertical: 14,
@@ -417,7 +412,9 @@ class _ClientMonthlyHiringFormScreenState
                         onPressed: _submitting ? null : () => context.pop(),
                         style: OutlinedButton.styleFrom(
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(
+                              AppSpace.buttonRadius,
+                            ),
                           ),
                           side: BorderSide(color: colors.line),
                         ),
@@ -442,7 +439,9 @@ class _ClientMonthlyHiringFormScreenState
                           backgroundColor: AppColors.brand,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(
+                              AppSpace.buttonRadius,
+                            ),
                           ),
                         ),
                       ),
@@ -475,7 +474,7 @@ class _Label extends StatelessWidget {
             text,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            style: AppType.body(context).copyWith(
               fontWeight: FontWeight.w700,
               color: context.colors.textSecondary,
             ),

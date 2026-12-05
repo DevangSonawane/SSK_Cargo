@@ -191,13 +191,8 @@ class _ProfileHeroCard extends StatelessWidget {
     final name = user?.displayName ?? l10n.client;
     final phone = _fallback(user?.phone, '');
     final email = _fallback(user?.email, '');
-    final initials = name
-        .trim()
-        .split(RegExp(r'\s+'))
-        .where((part) => part.isNotEmpty)
-        .take(2)
-        .map((part) => part[0].toUpperCase())
-        .join();
+    final contact = [phone, email].where((v) => v.isNotEmpty).join(' · ');
+    // Centred name and contact line with a "View" link top-right.
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -205,75 +200,45 @@ class _ProfileHeroCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppSpace.cardRadius),
         child: Ink(
           decoration: _surfaceDecoration(context.colors),
-          padding: const EdgeInsets.fromLTRB(16, 16, 12, 16),
-          child: Row(
+          padding: const EdgeInsets.fromLTRB(16, 12, 12, 20),
+          child: Column(
             children: [
-              Container(
-                width: 56,
-                height: 56,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [Color(0xFF34B97A), Color(0xFF1E8A57)],
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.brand.withValues(alpha: 0.25),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Text(
-                  initials.isEmpty ? '?' : initials,
-                  style: AppType.screenTitle(
-                    context,
-                  ).copyWith(color: Colors.white, fontWeight: FontWeight.w700),
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+              Align(
+                alignment: Alignment.centerRight,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppType.screenTitle(context),
+                      'View',
+                      style: AppType.label(
+                        context,
+                      ).copyWith(color: AppColors.brand),
                     ),
-                    if (phone.isNotEmpty) ...[
-                      const SizedBox(height: 2),
-                      Text(
-                        phone,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppType.body(context).copyWith(fontSize: 14),
-                      ),
-                    ],
-                    if (email.isNotEmpty)
-                      Text(
-                        email,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppType.body(context).copyWith(fontSize: 14),
-                      ),
+                    const Icon(
+                      AppIcons.chevron_right_rounded,
+                      size: 16,
+                      color: AppColors.brand,
+                    ),
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
               Text(
-                'View',
-                style: AppType.title(context).copyWith(color: AppColors.brand),
+                name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: AppType.display(context),
               ),
-              const Icon(
-                AppIcons.chevron_right_rounded,
-                size: 20,
-                color: AppColors.brand,
-              ),
+              if (contact.isNotEmpty) ...[
+                const SizedBox(height: 4),
+                Text(
+                  contact,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: AppType.body(context),
+                ),
+              ],
             ],
           ),
         ),

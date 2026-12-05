@@ -56,7 +56,7 @@ class FareEditor extends StatelessWidget {
   List<double> get _suggestions {
     final step = _step;
     final out = <double>[];
-    for (final factor in const [0.95, 0.9, 0.85]) {
+    for (final factor in const [0.85, 0.9, 0.95]) {
       final raw = (max * factor / step).round() * step;
       final v = _clamp(raw);
       if (v < max && !out.contains(v)) out.add(v);

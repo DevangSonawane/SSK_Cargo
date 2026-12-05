@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/widgets/empty_state_view.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -373,11 +374,11 @@ class _AddEnquiryTile extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(AppSpace.cardRadius),
       child: Container(
         decoration: BoxDecoration(
           color: context.colors.surface,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(AppSpace.cardRadius),
           border: Border.all(color: context.colors.brandBorder, width: 1.5),
           boxShadow: [
             BoxShadow(
@@ -402,7 +403,7 @@ class _AddEnquiryTile extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               l10n.newEnquiry,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              style: AppType.title(context).copyWith(
                 fontWeight: FontWeight.w600,
                 fontSize: 14.5,
                 color: context.colors.textPrimary,
@@ -411,10 +412,9 @@ class _AddEnquiryTile extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               l10n.monthlyTruckHiring,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: context.colors.textSecondary,
-                fontSize: 12,
-              ),
+              style: AppType.body(
+                context,
+              ).copyWith(color: context.colors.textSecondary, fontSize: 12),
             ),
           ],
         ),
@@ -433,7 +433,7 @@ class _EnquirySkeleton extends StatelessWidget {
       height: 168,
       decoration: BoxDecoration(
         color: colors.fillSubtle,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppSpace.cardRadius),
       ),
     );
   }
@@ -514,15 +514,8 @@ class _EnquiryCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 11, 12, 11),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colors.line),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF101828).withValues(alpha: 0.06),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppSpace.cardRadius),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -554,7 +547,7 @@ class _EnquiryCard extends StatelessWidget {
                             : l10n.locationNotSpecified,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        style: AppType.body(context).copyWith(
                           fontWeight: FontWeight.w600,
                           color: colors.textPrimary,
                         ),
@@ -574,10 +567,9 @@ class _EnquiryCard extends StatelessWidget {
                     subtitle,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colors.textSecondary,
-                      height: 1.3,
-                    ),
+                    style: AppType.body(
+                      context,
+                    ).copyWith(color: colors.textSecondary, height: 1.3),
                   ),
                 ],
                 if (enquiry.description.isNotEmpty) ...[
@@ -586,7 +578,7 @@ class _EnquiryCard extends StatelessWidget {
                     enquiry.description,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    style: AppType.body(context).copyWith(
                       color: colors.textTertiary,
                       fontSize: 11,
                       height: 1.3,
@@ -600,10 +592,9 @@ class _EnquiryCard extends StatelessWidget {
                       : l10n.submittedOn(_formatDate(enquiry.createdAt!, l10n)),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: colors.textTertiary,
-                    fontSize: 11,
-                  ),
+                  style: AppType.body(
+                    context,
+                  ).copyWith(color: colors.textTertiary, fontSize: 11),
                 ),
               ],
             ),

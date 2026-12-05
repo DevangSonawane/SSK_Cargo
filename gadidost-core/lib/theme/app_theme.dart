@@ -35,7 +35,37 @@ class AppTheme {
     }
 
     final input = base.inputDecorationTheme;
+    final t = base.textTheme;
+    // Porter's scale: only 400 / 600 / 700, nothing heavier, and titles at
+    // 16 / 14 rather than 20+. Anything that falls back to the theme picks
+    // these up instead of the partner app's 800 / 900 headings.
+    TextStyle? w(TextStyle? s, double size, FontWeight weight) =>
+        s?.copyWith(fontSize: size, fontWeight: weight, letterSpacing: 0);
+    final textTheme = t.copyWith(
+      displayLarge: w(t.displayLarge, 32, FontWeight.w700),
+      displayMedium: w(t.displayMedium, 28, FontWeight.w700),
+      displaySmall: w(t.displaySmall, 24, FontWeight.w700),
+      headlineLarge: w(t.headlineLarge, 24, FontWeight.w700),
+      headlineMedium: w(t.headlineMedium, 20, FontWeight.w700),
+      headlineSmall: w(t.headlineSmall, 18, FontWeight.w700),
+      titleLarge: w(t.titleLarge, 16, FontWeight.w600),
+      titleMedium: w(t.titleMedium, 14, FontWeight.w600),
+      titleSmall: w(t.titleSmall, 14, FontWeight.w600),
+      bodyLarge: w(t.bodyLarge, 14, FontWeight.w400),
+      bodyMedium: w(t.bodyMedium, 14, FontWeight.w400),
+      bodySmall: w(t.bodySmall, 12, FontWeight.w400),
+      labelLarge: w(t.labelLarge, 14, FontWeight.w600),
+      labelMedium: w(t.labelMedium, 12, FontWeight.w600),
+      labelSmall: w(t.labelSmall, 10, FontWeight.w600),
+    );
     return base.copyWith(
+      textTheme: textTheme,
+      appBarTheme: base.appBarTheme.copyWith(
+        titleTextStyle: base.appBarTheme.titleTextStyle?.copyWith(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
       filledButtonTheme: FilledButtonThemeData(
         style: base.filledButtonTheme.style?.copyWith(
           shape: const WidgetStatePropertyAll(buttonShape),

@@ -373,7 +373,7 @@ class _FindTruckOfferCardState extends State<_FindTruckOfferCard> {
                       minimumSize: const Size.fromHeight(AppSpace.buttonHeight),
                       shape: buttonShape,
                     ),
-                    child: Text(l10n.truckSearchCancel),
+                    child: Text(l10n.negotiationCancel),
                   ),
                 ),
                 const SizedBox(width: 10),

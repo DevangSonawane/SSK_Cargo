@@ -212,6 +212,7 @@ void main() {
     expect(booking['amount'], 5400, reason: 'was ₹0 before the fix');
 
     await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 50));
   });
 
   testWidgets('no booking is created when no price comes back', (tester) async {
@@ -227,6 +228,7 @@ void main() {
     expect(find.text(l10n.quoteNotReady), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 50));
   });
 
   testWidgets('Find Truck re-prices an unquoted amount before booking', (
@@ -253,5 +255,6 @@ void main() {
     expect((creates.single.data as Map)['amount'], 7200);
 
     await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 50));
   });
 }

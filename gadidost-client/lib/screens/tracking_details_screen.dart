@@ -58,7 +58,7 @@ String _formatTrackingDate(DateTime value) {
 
 String _formatTrackingMoney(double value) {
   if (value <= 0) return '-';
-  return '₹${value.toStringAsFixed(value % 1 == 0 ? 0 : 2)}';
+  return groupRupees('₹${value.toStringAsFixed(value % 1 == 0 ? 0 : 2)}');
 }
 
 String _formatTrackingStatusLabel(AppLocalizations l10n, String value) {
@@ -1536,9 +1536,7 @@ class _TrackingDetailsScreenState extends ConsumerState<TrackingDetailsScreen> {
                               headerTitle,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: AppType.title(
-                                context,
-                              ).copyWith(fontSize: 16),
+                              style: AppType.title(context),
                             ),
                           ),
                           Text(
@@ -1558,9 +1556,7 @@ class _TrackingDetailsScreenState extends ConsumerState<TrackingDetailsScreen> {
                               ].where((part) => part.isNotEmpty).join(' · '),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: AppType.body(
-                                context,
-                              ).copyWith(fontSize: 13),
+                              style: AppType.body(context),
                             ),
                           ),
                           if (rawStatus.isNotEmpty)
@@ -1853,7 +1849,7 @@ class _TripFareCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Fare details', style: AppType.screenTitle(context)),
+          Text('Fare details', style: AppType.title(context)),
           const SizedBox(height: 6),
           if (shipment.haltingCharge > 0)
             row(
@@ -2192,7 +2188,7 @@ class _LiveInfoCardState extends State<_LiveInfoCard> {
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
-          const Icon(AppIcons.local_shipping_rounded, color: Color(0xFF2FA56E)),
+          const Icon(AppIcons.local_shipping_rounded, color: AppColors.brand),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -2202,17 +2198,13 @@ class _LiveInfoCardState extends State<_LiveInfoCard> {
                   shipment.packageName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                  style: AppType.title(context),
                 ),
                 Text(
                   shipment.status,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: context.colors.textSecondary,
-                  ),
+                  style: AppType.body(context),
                 ),
               ],
             ),
@@ -2237,11 +2229,11 @@ class _LiveInfoCardState extends State<_LiveInfoCard> {
       behavior: HitTestBehavior.opaque,
       child: SizedBox(
         width: double.infinity,
-        height: 28,
+        height: 24,
         child: Center(
           child: Container(
-            width: 56,
-            height: 5,
+            width: 36,
+            height: 4,
             decoration: BoxDecoration(
               color: context.colors.line,
               borderRadius: BorderRadius.circular(999),
@@ -2261,16 +2253,38 @@ class _LiveInfoCardState extends State<_LiveInfoCard> {
     final crewTitle = truckName.isNotEmpty
         ? truckName
         : AppLocalizations.of(context)!.trackingAssignedDriver;
+    Widget fact(String label, String value) => Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: AppType.body(context)),
+          const SizedBox(height: 2),
+          Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppType.label(context),
+          ),
+        ],
+      ),
+    );
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.fromLTRB(18, 10, 18, 12 + bottomInset),
+      padding: EdgeInsets.fromLTRB(
+        AppSpace.page,
+        0,
+        AppSpace.page,
+        AppSpace.card + bottomInset,
+      ),
       decoration: BoxDecoration(
-        color: context.colors.surfaceElevated.withValues(alpha: 0.97),
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
+        color: context.colors.surface,
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(AppSpace.sheetRadius),
+        ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.10),
-            blurRadius: 22,
+            color: Colors.black.withValues(alpha: 0.08),
+            blurRadius: 16,
             offset: const Offset(0, -4),
           ),
         ],
@@ -2287,172 +2301,78 @@ class _LiveInfoCardState extends State<_LiveInfoCard> {
                     child: SingleChildScrollView(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const SizedBox(height: 6),
-                          Text(
-                            l10n.trackingPackageInformation,
-                            style: Theme.of(context).textTheme.titleMedium
-                                ?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 18,
-                                  color: context.colors.textPrimary,
+                          // Driver row: avatar, name / truck, chat + call.
+                          Row(
+                            children: [
+                              Container(
+                                width: 44,
+                                height: 44,
+                                decoration: BoxDecoration(
+                                  color: context.colors.brandFill,
+                                  shape: BoxShape.circle,
                                 ),
-                          ),
-                          const SizedBox(height: 12),
-                          Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.all(14),
-                            decoration: BoxDecoration(
-                              color: context.colors.fillSubtle,
-                              borderRadius: BorderRadius.circular(18),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
+                                child: const Icon(
+                                  AppIcons.person_rounded,
+                                  color: AppColors.brand,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            l10n.trackingDeliveryTypeLabel,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodySmall
-                                                ?.copyWith(
-                                                  color: context
-                                                      .colors
-                                                      .textSecondary,
-                                                  fontSize: 11,
-                                                ),
-                                          ),
-                                          const SizedBox(height: 4),
-                                          Text(
-                                            widget.shipment.isExpress
-                                                ? l10n.trackingExpressDelivery
-                                                : l10n.trackingStandardDelivery,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleMedium
-                                                ?.copyWith(
-                                                  fontWeight: FontWeight.w500,
-                                                  fontSize: 14,
-                                                ),
-                                          ),
-                                        ],
-                                      ),
+                                    Text(
+                                      driverName.isEmpty
+                                          ? l10n.trackingDriverNotAssigned
+                                          : driverName,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: AppType.title(context),
                                     ),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            l10n.trackingPackageWeightLabel,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodySmall
-                                                ?.copyWith(
-                                                  color: context
-                                                      .colors
-                                                      .textSecondary,
-                                                  fontSize: 11,
-                                                ),
-                                          ),
-                                          const SizedBox(height: 4),
-                                          Text(
-                                            shipment.weight,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleMedium
-                                                ?.copyWith(
-                                                  fontWeight: FontWeight.w500,
-                                                  fontSize: 14,
-                                                ),
-                                          ),
-                                        ],
-                                      ),
+                                    Text(
+                                      crewTitle,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: AppType.body(context),
                                     ),
                                   ],
                                 ),
-                              ],
-                            ),
+                              ),
+                              _ContactIconButton(
+                                icon: AppIcons.chat_bubble_outline_rounded,
+                                onTap: onChatTap,
+                              ),
+                              const SizedBox(width: 8),
+                              _ContactIconButton(
+                                icon: AppIcons.call_rounded,
+                                onTap: onCallTap,
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 12),
-                          Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.all(14),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFF0B0B14),
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                            child: Row(
-                              children: [
-                                Container(
-                                  width: 52,
-                                  height: 52,
-                                  decoration: BoxDecoration(
-                                    color: context.colors.fillSubtle,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: const Icon(
-                                    AppIcons.person_rounded,
-                                    color: Color(0xFF2FA56E),
-                                  ),
+                          Divider(height: 24, color: context.colors.line),
+                          Row(
+                            children: [
+                              if (truckName.isNotEmpty) ...[
+                                TruckArt(
+                                  category: truckName,
+                                  width: 56,
+                                  height: 36,
                                 ),
                                 const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        driverName.isEmpty
-                                            ? l10n.trackingDriverNotAssigned
-                                            : driverName,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleMedium
-                                            ?.copyWith(
-                                              fontWeight: FontWeight.w500,
-                                              fontSize: 14,
-                                              color: Colors.white,
-                                            ),
-                                      ),
-                                      const SizedBox(height: 2),
-                                      Text(
-                                        crewTitle,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall
-                                            ?.copyWith(
-                                              color: Colors.white70,
-                                              fontSize: 11,
-                                            ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                                Row(
-                                  children: [
-                                    _ContactIconButton(
-                                      icon:
-                                          AppIcons.chat_bubble_outline_rounded,
-                                      onTap: onChatTap,
-                                    ),
-                                    const SizedBox(width: 10),
-                                    _ContactIconButton(
-                                      icon: AppIcons.call_rounded,
-                                      onTap: onCallTap,
-                                    ),
-                                  ],
-                                ),
                               ],
-                            ),
+                              fact(
+                                l10n.trackingDeliveryTypeLabel,
+                                widget.shipment.isExpress
+                                    ? l10n.trackingExpressDelivery
+                                    : l10n.trackingStandardDelivery,
+                              ),
+                              fact(
+                                l10n.trackingPackageWeightLabel,
+                                shipment.weight,
+                              ),
+                            ],
                           ),
                         ],
                       ),
@@ -2936,12 +2856,9 @@ class _RouteRailStop extends StatelessWidget {
                   value,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: context.colors.textSecondary,
-                    fontSize: 13,
-                    height: 1.35,
-                    fontWeight: FontWeight.w400,
-                  ),
+                  style: AppType.body(
+                    context,
+                  ).copyWith(color: context.colors.textPrimary),
                 ),
               ),
               if (trailing != null) ...[const SizedBox(width: 8), trailing!],
@@ -2973,8 +2890,8 @@ class _RouteRailConnector extends StatelessWidget {
       padding: const EdgeInsets.only(left: 10),
       child: Container(
         width: 2,
-        height: 30,
-        margin: const EdgeInsets.symmetric(vertical: 6),
+        height: 14,
+        margin: const EdgeInsets.symmetric(vertical: 4),
         decoration: BoxDecoration(
           color: context.colors.line,
           borderRadius: BorderRadius.circular(999),
@@ -7375,17 +7292,20 @@ class _ContactIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(999),
-      child: Container(
-        width: 42,
-        height: 42,
-        decoration: BoxDecoration(
-          color: context.colors.surfaceElevated,
-          shape: BoxShape.circle,
+    return Material(
+      color: context.colors.brandFill,
+      shape: const CircleBorder(),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: () {
+          HapticFeedback.selectionClick();
+          onTap();
+        },
+        child: SizedBox(
+          width: 40,
+          height: 40,
+          child: Icon(icon, size: 18, color: AppColors.brand),
         ),
-        child: Icon(icon, size: 18, color: const Color(0xFF2FA56E)),
       ),
     );
   }

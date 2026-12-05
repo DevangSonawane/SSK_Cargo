@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:gadidost_core/widgets/empty_state_view.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:gadidost_core/providers/app_providers.dart';
 import 'package:gadidost_core/services/app_socket_service.dart';
@@ -62,49 +60,6 @@ class _ClientDeliveryScreenState extends ConsumerState<ClientDeliveryScreen> {
 
     final refreshed = ref.refresh(clientBookingsProvider(_currentQuery).future);
     await refreshed;
-  }
-
-  String _csvCell(Object? value) {
-    return '"${(value ?? '').toString().replaceAll('"', '""')}"';
-  }
-
-  Future<void> _exportBookings(List<ClientBooking> bookings) async {
-    final l10n = AppLocalizations.of(context)!;
-    final rows = [
-      [
-        l10n.bookingId,
-        l10n.date,
-        l10n.pickup,
-        l10n.dropOff,
-        l10n.truckType,
-        l10n.status,
-      ],
-      ...bookings.map(
-        (booking) => [
-          _bookingRef(booking, l10n),
-          _bookingDate(booking),
-          booking.pickupLocation,
-          booking.dropoffLocation,
-          booking.vehicleType,
-          bookingStatusDisplay(
-            AppLocalizations.of(context)!,
-            bookingStatusDisplay(
-              AppLocalizations.of(context)!,
-              booking.displayStatusLabel,
-            ),
-          ),
-        ],
-      ),
-    ];
-    final csv = rows.map((row) => row.map(_csvCell).join(',')).join('\n');
-    await Clipboard.setData(ClipboardData(text: csv));
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(l10n.bookingsCsvCopied),
-        backgroundColor: const Color(0xFF2FA56E),
-      ),
-    );
   }
 
   Future<void> _openBooking(ClientBooking booking) async {
@@ -184,14 +139,7 @@ class _ClientDeliveryScreenState extends ConsumerState<ClientDeliveryScreen> {
                 20,
           ),
           children: [
-            _BookingsHeader(
-              onExport: bookingsAsync?.valueOrNull?.bookings.isEmpty == false
-                  ? () {
-                      _exportBookings(bookingsAsync!.valueOrNull!.bookings);
-                    }
-                  : null,
-              onNewBooking: () => context.go('/client/home'),
-            ),
+            const _BookingsHeader(),
             const SizedBox(height: 16),
             if (session == null)
               _EmptyState(
@@ -265,39 +213,14 @@ class _ClientDeliveryScreenState extends ConsumerState<ClientDeliveryScreen> {
 }
 
 class _BookingsHeader extends StatelessWidget {
-  const _BookingsHeader({required this.onExport, required this.onNewBooking});
-
-  final VoidCallback? onExport;
-  final VoidCallback onNewBooking;
+  const _BookingsHeader();
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(l10n.myBookings, style: AppType.screenTitle(context)),
-          ),
-          IconButton(
-            onPressed: onExport,
-            tooltip: l10n.export,
-            icon: const Icon(AppIcons.download_rounded, size: 22),
-            color: context.colors.textSecondary,
-          ),
-          const SizedBox(width: 4),
-          TextButton.icon(
-            onPressed: onNewBooking,
-            icon: const Icon(AppIcons.add_rounded, size: 18),
-            label: Text(l10n.newBooking),
-            style: TextButton.styleFrom(
-              foregroundColor: context.colors.brandEmphasis,
-              textStyle: AppType.title(context),
-            ),
-          ),
-        ],
-      ),
+      child: Text(l10n.myBookings, style: AppType.screenTitle(context)),
     );
   }
 }
@@ -337,18 +260,6 @@ class _BookingsSection extends StatelessWidget {
       ],
     );
   }
-}
-
-String _bookingRef(ClientBooking booking, AppLocalizations l10n) {
-  if (booking.bookingNumber.isNotEmpty) return booking.bookingNumber;
-  if (booking.bookingRef.isNotEmpty) return booking.bookingRef;
-  return booking.id.isEmpty ? l10n.clientDeliveryBookingFallback : booking.id;
-}
-
-String _bookingDate(ClientBooking booking) {
-  final value = booking.requestedAt;
-  if (value == null) return '-';
-  return '${value.day.toString().padLeft(2, '0')}/${value.month.toString().padLeft(2, '0')}/${value.year}';
 }
 
 class _EmptyState extends StatelessWidget {

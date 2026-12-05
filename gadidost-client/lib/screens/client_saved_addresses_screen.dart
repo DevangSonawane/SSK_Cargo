@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/widgets/empty_state_view.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:geolocator/geolocator.dart';
@@ -224,7 +225,7 @@ class _ClientSavedAddressesScreenState
         title: Text(l10n.clientSavedAddressesTitle),
       ),
       body: RefreshIndicator(
-        color: const Color(0xFF2FA56E),
+        color: AppColors.brand,
         onRefresh: _load,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -422,11 +423,11 @@ class _AddAddressTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(AppSpace.cardRadius),
       child: Container(
         decoration: BoxDecoration(
           color: context.colors.surface,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(AppSpace.cardRadius),
           border: Border.all(color: context.colors.brandBorder, width: 1.5),
           boxShadow: [
             BoxShadow(
@@ -446,12 +447,12 @@ class _AddAddressTile extends StatelessWidget {
                 color: const Color(0xFFE0F4E8),
                 borderRadius: BorderRadius.circular(999),
               ),
-              child: const Icon(AppIcons.add_rounded, color: Color(0xFF2FA56E)),
+              child: const Icon(AppIcons.add_rounded, color: AppColors.brand),
             ),
             const SizedBox(height: 10),
             Text(
               AppLocalizations.of(context)!.clientSavedAddNewAddress,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              style: AppType.title(context).copyWith(
                 fontWeight: FontWeight.w600,
                 fontSize: 14.5,
                 color: context.colors.textPrimary,
@@ -460,10 +461,9 @@ class _AddAddressTile extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               AppLocalizations.of(context)!.clientSavedPickupOrDropoffLocation,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: context.colors.textSecondary,
-                fontSize: 12,
-              ),
+              style: AppType.body(
+                context,
+              ).copyWith(color: context.colors.textSecondary, fontSize: 12),
             ),
           ],
         ),
@@ -869,11 +869,11 @@ class _ClientSavedAddressEditorScreenState
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const CircularProgressIndicator(color: Color(0xFF2FA56E)),
+                const CircularProgressIndicator(color: AppColors.brand),
                 const SizedBox(height: 12),
                 Text(
                   l10n.clientAddressLoading,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  style: AppType.body(context).copyWith(
                     color: colors.textSecondary,
                     fontWeight: FontWeight.w700,
                   ),
@@ -1005,7 +1005,7 @@ class _ClientSavedAddressEditorScreenState
                               ),
                         label: Text(l10n.clientSavedUseCurrent),
                         style: TextButton.styleFrom(
-                          foregroundColor: const Color(0xFF2FA56E),
+                          foregroundColor: AppColors.brand,
                           textStyle: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -1041,16 +1041,15 @@ class _ClientSavedAddressEditorScreenState
                   const SizedBox(height: 7),
                   Text(
                     l10n.clientSavedMapPickerHint,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colors.textTertiary,
-                      height: 1.3,
-                    ),
+                    style: AppType.body(
+                      context,
+                    ).copyWith(color: colors.textTertiary, height: 1.3),
                   ),
                   if (_draft.city.isNotEmpty) ...[
                     const SizedBox(height: 8),
                     Text(
                       l10n.clientSavedCityValue(_draft.city),
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      style: AppType.body(context).copyWith(
                         color: colors.textSecondary,
                         fontWeight: FontWeight.w700,
                       ),
@@ -1186,11 +1185,13 @@ class _ClientSavedAddressEditorScreenState
                     child: FilledButton(
                       onPressed: _saving ? null : _save,
                       style: FilledButton.styleFrom(
-                        backgroundColor: const Color(0xFF2FA56E),
+                        backgroundColor: AppColors.brand,
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 15),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(
+                            AppSpace.buttonRadius,
+                          ),
                         ),
                       ),
                       child: _saving
@@ -1292,7 +1293,7 @@ class _EditorMapPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(AppSpace.cardRadius),
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -1330,7 +1331,7 @@ class _EditorMapPanel extends StatelessWidget {
               style: IconButton.styleFrom(
                 backgroundColor: context.colors.surfaceElevated,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppSpace.buttonRadius),
                 ),
               ),
             ),
@@ -1343,7 +1344,7 @@ class _EditorMapPanel extends StatelessWidget {
               padding: const EdgeInsets.all(13),
               decoration: BoxDecoration(
                 color: context.colors.surfaceElevated,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(AppSpace.cardRadius),
                 boxShadow: [
                   BoxShadow(
                     color: const Color(0xFF101828).withValues(alpha: 0.16),
@@ -1368,7 +1369,7 @@ class _EditorMapPanel extends StatelessWidget {
                           )
                         : const Icon(
                             AppIcons.location_on_outlined,
-                            color: Color(0xFF2FA56E),
+                            color: AppColors.brand,
                           ),
                   ),
                   const SizedBox(width: 10),
@@ -1379,7 +1380,7 @@ class _EditorMapPanel extends StatelessWidget {
                           : address,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      style: AppType.body(context).copyWith(
                         color: context.colors.textSecondary,
                         fontWeight: FontWeight.w700,
                         height: 1.3,
@@ -1512,7 +1513,9 @@ class _SavedAddressMapPickerState
                     style: IconButton.styleFrom(
                       backgroundColor: context.colors.surfaceElevated,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(
+                          AppSpace.buttonRadius,
+                        ),
                       ),
                     ),
                   ),
@@ -1533,14 +1536,16 @@ class _SavedAddressMapPickerState
                         : const Icon(AppIcons.check_rounded, size: 18),
                     label: Text(AppLocalizations.of(context)!.clientSavedUse),
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF2FA56E),
+                      backgroundColor: AppColors.brand,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 12,
                       ),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(
+                          AppSpace.buttonRadius,
+                        ),
                       ),
                     ),
                   ),
@@ -1556,7 +1561,7 @@ class _SavedAddressMapPickerState
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: context.colors.surfaceElevated,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(AppSpace.cardRadius),
                 boxShadow: [
                   BoxShadow(
                     color: const Color(0xFF101828).withValues(alpha: 0.16),
@@ -1576,7 +1581,7 @@ class _SavedAddressMapPickerState
                     ),
                     child: const Icon(
                       AppIcons.location_on_outlined,
-                      color: Color(0xFF2FA56E),
+                      color: AppColors.brand,
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -1587,7 +1592,7 @@ class _SavedAddressMapPickerState
                           : _selectedAddress,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      style: AppType.body(context).copyWith(
                         color: context.colors.textSecondary,
                         fontWeight: FontWeight.w700,
                         height: 1.3,
@@ -1654,7 +1659,7 @@ class _AddressListTile extends StatelessWidget {
                         address.label,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        style: AppType.body(context).copyWith(
                           color: context.colors.textPrimary,
                           fontWeight: FontWeight.w600,
                         ),
@@ -1673,10 +1678,9 @@ class _AddressListTile extends StatelessWidget {
                   address.address,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: context.colors.textSecondary,
-                    height: 1.3,
-                  ),
+                  style: AppType.body(
+                    context,
+                  ).copyWith(color: context.colors.textSecondary, height: 1.3),
                 ),
                 if (address.floor.isNotEmpty ||
                     address.contactName.isNotEmpty) ...[
@@ -1693,7 +1697,7 @@ class _AddressListTile extends StatelessWidget {
                     ].join(' • '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    style: AppType.body(context).copyWith(
                       color: context.colors.textTertiary,
                       fontSize: 11,
                     ),
@@ -1766,7 +1770,7 @@ class _AddressTypeMeta {
       label: l10n.savedAddressPickupLabel,
       icon: AppIcons.add_business_outlined,
       background: const Color(0xFFEAF6EF),
-      color: const Color(0xFF2FA56E),
+      color: AppColors.brand,
     );
   }
 }
@@ -1835,13 +1839,13 @@ class _DefaultBadge extends StatelessWidget {
           Icon(
             AppIcons.star_rounded,
             size: dense ? 11 : 13,
-            color: const Color(0xFF2FA56E),
+            color: AppColors.brand,
           ),
           const SizedBox(width: 4),
           Text(
             l10n.clientSavedDefaultBadge,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: const Color(0xFF2FA56E),
+              color: AppColors.brand,
               fontSize: dense ? 10 : 11,
               fontWeight: FontWeight.w600,
             ),
@@ -1949,12 +1953,12 @@ class _AddressTypeOption extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(AppSpace.cardRadius),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
         decoration: BoxDecoration(
           color: selected ? meta.background : context.colors.surface,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppSpace.cardRadius),
           border: Border.all(
             color: selected
                 ? meta.color.withValues(alpha: 0.35)
@@ -1979,7 +1983,7 @@ class _AddressTypeOption extends StatelessWidget {
             Text(
               _addressTypeLabel(context, meta),
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              style: AppType.body(context).copyWith(
                 color: selected ? meta.color : context.colors.textSecondary,
                 fontWeight: FontWeight.w600,
                 fontSize: 13,
@@ -2023,7 +2027,7 @@ class _FieldLabel extends StatelessWidget {
       children: [
         Text(
           text,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          style: AppType.body(context).copyWith(
             color: context.colors.textSecondary,
             fontWeight: FontWeight.w700,
           ),
@@ -2055,15 +2059,8 @@ class _CardField extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14),
       decoration: BoxDecoration(
         color: context.colors.surface,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: context.colors.line),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 6),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppSpace.cardRadius),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -2091,7 +2088,7 @@ class _InlineError extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: const Color(0xFFFFF1F3),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppSpace.cardRadius),
         border: Border.all(color: const Color(0xFFFECDD6)),
       ),
       child: Text(

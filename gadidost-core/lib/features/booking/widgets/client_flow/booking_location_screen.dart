@@ -344,7 +344,9 @@ class _BookingLocationScreenState extends ConsumerState<BookingLocationScreen> {
     _sheetRefresh.dispose();
     // Deferred: providers can't be modified while the tree is finalizing.
     final bottomNav = _bottomNavVisibleController;
-    Future(() => bottomNav.state = true);
+    Future(() {
+      if (bottomNav.mounted) bottomNav.state = true;
+    });
     _positionSubscription?.cancel();
     _findTruckPollTimer?.cancel();
     _findTruckZoomTimer?.cancel();

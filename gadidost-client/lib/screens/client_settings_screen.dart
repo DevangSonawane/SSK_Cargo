@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -48,15 +49,8 @@ class ClientSettingsScreen extends ConsumerWidget {
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: colors.surface,
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: colors.line),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.03),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
+                  borderRadius: BorderRadius.circular(AppSpace.cardRadius),
+                  boxShadow: AppSpace.cardShadow,
                 ),
                 child: Column(
                   children: [
@@ -74,7 +68,7 @@ class ClientSettingsScreen extends ConsumerWidget {
                       subtitle: l10n.clientNotificationsSubtitle,
                       icon: AppIcons.notifications_active_outlined,
                       iconBackgroundColor: const Color(0xFFE0F4E8),
-                      iconColor: const Color(0xFF2FA56E),
+                      iconColor: AppColors.brand,
                       onTap: () => context.push('/client/notifications'),
                     ),
                     const SizedBox(height: 12),
@@ -101,7 +95,7 @@ class ClientSettingsScreen extends ConsumerWidget {
                       subtitle: l10n.savedAddressesSubtitle,
                       icon: AppIcons.location_on_outlined,
                       iconBackgroundColor: const Color(0xFFE0F4E8),
-                      iconColor: const Color(0xFF2FA56E),
+                      iconColor: AppColors.brand,
                       onTap: () => context.push('/client/saved-addresses'),
                     ),
                     const SizedBox(height: 12),
@@ -146,13 +140,13 @@ class _SettingsMenuTile extends StatelessWidget {
     final colors = context.colors;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(AppSpace.cardRadius),
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: colors.fillSubtle,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: colors.line),
+          borderRadius: BorderRadius.circular(AppSpace.cardRadius),
+          boxShadow: AppSpace.cardShadow,
         ),
         child: Row(
           children: [
@@ -172,7 +166,7 @@ class _SettingsMenuTile extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    style: AppType.title(context).copyWith(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: colors.textPrimary,
@@ -181,9 +175,9 @@ class _SettingsMenuTile extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: colors.textSecondary,
-                    ),
+                    style: AppType.body(
+                      context,
+                    ).copyWith(color: colors.textSecondary),
                   ),
                 ],
               ),
@@ -210,15 +204,15 @@ class _AppearanceCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: colors.line),
+        borderRadius: BorderRadius.circular(AppSpace.cardRadius),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             l10n.appearance,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            style: AppType.title(context).copyWith(
               fontSize: 14,
               fontWeight: FontWeight.w700,
               color: colors.textPrimary,
@@ -280,15 +274,15 @@ class _LanguageCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: colors.line),
+        borderRadius: BorderRadius.circular(AppSpace.cardRadius),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             l10n.language,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            style: AppType.title(context).copyWith(
               fontSize: 14,
               fontWeight: FontWeight.w700,
               color: colors.textPrimary,
@@ -305,7 +299,7 @@ class _LanguageCard extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               color: colors.surfaceElevated,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppSpace.cardRadius),
               border: Border.all(color: colors.line.withValues(alpha: 0.75)),
               boxShadow: [
                 BoxShadow(
@@ -333,14 +327,14 @@ class _LanguageCard extends StatelessWidget {
               child: DropdownButtonFormField<String>(
                 initialValue: selected,
                 isExpanded: true,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppSpace.cardRadius),
                 dropdownColor: colors.surface,
                 icon: Icon(
                   AppIcons.keyboard_arrow_down_rounded,
                   color: colors.brandEmphasis,
                   size: 20,
                 ),
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                style: AppType.body(context).copyWith(
                   color: colors.textSecondary,
                   fontWeight: FontWeight.w600,
                 ),

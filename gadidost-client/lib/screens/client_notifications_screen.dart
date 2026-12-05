@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/widgets/empty_state_view.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -123,8 +124,7 @@ class _ClientNotificationsScreenState
           child: Container(
             decoration: BoxDecoration(
               color: colors.surfaceElevated,
-              borderRadius: BorderRadius.circular(28),
-              border: Border.all(color: colors.line),
+              borderRadius: BorderRadius.circular(AppSpace.cardRadius),
               boxShadow: AppShadows.float,
             ),
             padding: const EdgeInsets.fromLTRB(20, 14, 20, 22),
@@ -150,7 +150,9 @@ class _ClientNotificationsScreenState
                       height: 48,
                       decoration: BoxDecoration(
                         color: tint.bg,
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(
+                          AppSpace.cardRadius,
+                        ),
                         border: Border.all(color: tint.border),
                       ),
                       child: Icon(kind.icon, color: tint.fg, size: 22),
@@ -186,8 +188,9 @@ class _ClientNotificationsScreenState
                               AppLocalizations.of(context)!,
                               notification.createdAt,
                             ),
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(color: colors.textSecondary),
+                            style: AppType.body(
+                              context,
+                            ).copyWith(color: colors.textSecondary),
                           ),
                         ],
                       ),
@@ -201,7 +204,7 @@ class _ClientNotificationsScreenState
                           context,
                         )!.clientNotificationsFallbackTitle
                       : notification.title,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  style: AppType.screenTitle(context).copyWith(
                     fontSize: 20,
                     fontWeight: FontWeight.w600,
                     color: colors.textPrimary,
@@ -215,10 +218,9 @@ class _ClientNotificationsScreenState
                           context,
                         )!.clientNotificationsFallbackMessage
                       : notification.message,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colors.textSecondary,
-                    height: 1.6,
-                  ),
+                  style: AppType.body(
+                    context,
+                  ).copyWith(color: colors.textSecondary, height: 1.6),
                 ),
                 const SizedBox(height: 20),
                 SizedBox(
@@ -226,7 +228,7 @@ class _ClientNotificationsScreenState
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [Color(0xFF2FA56E), Color(0xFF1E7A4C)],
+                        colors: [AppColors.brand, Color(0xFF1E7A4C)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
@@ -246,7 +248,9 @@ class _ClientNotificationsScreenState
                         shadowColor: Colors.transparent,
                         padding: const EdgeInsets.symmetric(vertical: 15),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(
+                            AppSpace.buttonRadius,
+                          ),
                         ),
                       ),
                       child: Text(
@@ -285,7 +289,7 @@ class _ClientNotificationsScreenState
       backgroundColor: colors.canvas,
       body: SafeArea(
         child: RefreshIndicator(
-          color: const Color(0xFF2FA56E),
+          color: AppColors.brand,
           onRefresh: _refresh,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -306,7 +310,7 @@ class _ClientNotificationsScreenState
               if (isBackgroundRefresh) ...[
                 const SizedBox(height: 12),
                 const LinearProgressIndicator(
-                  color: Color(0xFF2FA56E),
+                  color: AppColors.brand,
                   backgroundColor: Color(0xFFEAF8EF),
                   borderRadius: BorderRadius.all(Radius.circular(999)),
                 ),
@@ -385,7 +389,7 @@ class _ClientNotificationsScreenState
             children: [
               Text(
                 group.label,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                style: AppType.title(context).copyWith(
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.4,
                   color: context.colors.textPrimary,
@@ -483,7 +487,7 @@ class _Header extends StatelessWidget {
             backgroundColor: colors.brandFill,
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AppSpace.buttonRadius),
               side: BorderSide(color: colors.brandBorder),
             ),
           ),
@@ -641,7 +645,7 @@ class _SegmentLabel extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            style: AppType.body(context).copyWith(
               color: selected ? AppColors.brandDark : AppColors.textSecondary,
               fontWeight: FontWeight.w600,
             ),
@@ -688,13 +692,13 @@ class _NotificationCard extends StatelessWidget {
     final kind = _kindFor(notification);
     final tint = _tintFor(kind, colors);
     return InkWell(
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(AppSpace.cardRadius),
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(15),
         decoration: BoxDecoration(
           color: isRead ? colors.surface : colors.brandFill,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(AppSpace.cardRadius),
           border: Border.all(color: isRead ? colors.line : colors.brandBorder),
           boxShadow: AppShadows.card,
         ),
@@ -708,7 +712,7 @@ class _NotificationCard extends StatelessWidget {
                   height: 50,
                   decoration: BoxDecoration(
                     color: tint.bg,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppSpace.cardRadius),
                     border: Border.all(color: tint.border),
                   ),
                   child: Icon(kind.icon, color: tint.fg, size: 22),
@@ -721,7 +725,7 @@ class _NotificationCard extends StatelessWidget {
                       width: 13,
                       height: 13,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF2FA56E),
+                        color: AppColors.brand,
                         shape: BoxShape.circle,
                         border: Border.all(color: Colors.white, width: 2.5),
                       ),
@@ -746,14 +750,13 @@ class _NotificationCard extends StatelessWidget {
                               : notification.title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(
-                                fontWeight: isRead
-                                    ? FontWeight.w700
-                                    : FontWeight.w600,
-                                fontSize: 15,
-                                color: colors.textPrimary,
-                              ),
+                          style: AppType.title(context).copyWith(
+                            fontWeight: isRead
+                                ? FontWeight.w700
+                                : FontWeight.w600,
+                            fontSize: 15,
+                            color: colors.textPrimary,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -762,7 +765,7 @@ class _NotificationCard extends StatelessWidget {
                           AppLocalizations.of(context)!,
                           notification.createdAt,
                         ),
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        style: AppType.body(context).copyWith(
                           color: colors.textSecondary,
                           fontSize: 11.5,
                           fontWeight: FontWeight.w600,
@@ -775,7 +778,7 @@ class _NotificationCard extends StatelessWidget {
                     notification.message,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    style: AppType.body(context).copyWith(
                       color: colors.textSecondary,
                       height: 1.5,
                       fontSize: 13.5,
