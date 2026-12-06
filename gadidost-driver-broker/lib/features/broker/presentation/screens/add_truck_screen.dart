@@ -269,7 +269,7 @@ class _AddTruckScreenState extends ConsumerState<AddTruckScreen> {
     }
 
     return Theme(
-      data: AppTheme.light,
+      data: AppTheme.clientLight,
       child: Scaffold(
         backgroundColor: AppColors.canvas,
         body: SafeArea(
@@ -293,7 +293,7 @@ class _AddTruckScreenState extends ConsumerState<AddTruckScreen> {
                           style: Theme.of(context).textTheme.headlineMedium
                               ?.copyWith(
                                 fontSize: 20,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w700,
                                 color: AppColors.textPrimary,
                               ),
                         ),
@@ -589,7 +589,7 @@ class _AddTruckScreenState extends ConsumerState<AddTruckScreen> {
                                 isEditing ? 'Save changes' : 'Continue',
                                 style: TextStyle(
                                   fontSize: 18,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                   color: Colors.white,
                                 ),
                               ),
@@ -788,7 +788,7 @@ class _DriverAvatar extends StatelessWidget {
         initials,
         style: const TextStyle(
           color: Colors.white,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
           letterSpacing: 0.2,
           fontSize: 12,
         ),

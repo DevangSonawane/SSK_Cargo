@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:gadidost_core/providers/driver_tracking_state_provider.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/l10n/app_localizations.dart';
 
 class DriverDeliveryArrivedScreen extends ConsumerStatefulWidget {
@@ -62,7 +63,7 @@ class _DriverDeliveryArrivedScreenState
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: AppColors.divider),
                 boxShadow: [
                   BoxShadow(
@@ -82,7 +83,7 @@ class _DriverDeliveryArrivedScreenState
                         height: 52,
                         decoration: BoxDecoration(
                           color: AppColors.brandTint,
-                          borderRadius: BorderRadius.circular(18),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Icon(
                           AppIcons.location_on_rounded,
@@ -100,7 +101,7 @@ class _DriverDeliveryArrivedScreenState
                               style: Theme.of(context).textTheme.titleMedium
                                   ?.copyWith(
                                     color: AppColors.textPrimary,
-                                    fontWeight: FontWeight.w900,
+                                    fontWeight: FontWeight.w700,
                                   ),
                             ),
                             const SizedBox(height: 4),
@@ -123,7 +124,7 @@ class _DriverDeliveryArrivedScreenState
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: AppColors.fillSubtle,
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: AppColors.divider),
                     ),
                     child: Column(
@@ -144,7 +145,7 @@ class _DriverDeliveryArrivedScreenState
                           style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(
                                 color: AppColors.textPrimary,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                               ),
                         ),
                       ],
@@ -177,8 +178,8 @@ class _DriverDeliveryArrivedScreenState
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: AppColors.divider),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: AppSpace.cardShadow,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -195,7 +196,7 @@ class _DriverDeliveryArrivedScreenState
                                 style: Theme.of(context).textTheme.titleMedium
                                     ?.copyWith(
                                       color: AppColors.textPrimary,
-                                      fontWeight: FontWeight.w900,
+                                      fontWeight: FontWeight.w700,
                                     ),
                                 textAlign: TextAlign.center,
                               ),
@@ -271,7 +272,7 @@ class _DriverDeliveryArrivedScreenState
                                               ?.copyWith(
                                                 color: AppColors.textSecondary,
                                                 fontSize: 11,
-                                                fontWeight: FontWeight.w800,
+                                                fontWeight: FontWeight.w700,
                                               ),
                                         ),
                                       ),
@@ -290,10 +291,8 @@ class _DriverDeliveryArrivedScreenState
                             ),
                             decoration: BoxDecoration(
                               color: AppColors.fillSubtle,
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(
-                                color: AppColors.divider,
-                              ),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: AppColors.divider),
                             ),
                             child: Column(
                               children: [
@@ -312,7 +311,7 @@ class _DriverDeliveryArrivedScreenState
                                   style: Theme.of(context).textTheme.titleMedium
                                       ?.copyWith(
                                         color: AppColors.textPrimary,
-                                        fontWeight: FontWeight.w800,
+                                        fontWeight: FontWeight.w700,
                                       ),
                                 ),
                                 const SizedBox(height: 4),
@@ -369,7 +368,7 @@ class _MiniStat extends StatelessWidget {
           textAlign: alignRight ? TextAlign.right : TextAlign.left,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
             color: AppColors.textPrimary,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
           ),
         ),
       ],
@@ -435,7 +434,7 @@ class _ArrivalThumbShape extends SliderComponentShape {
         style: TextStyle(
           color: AppColors.brand,
           fontSize: 28,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
           fontFamily: AppIcons.chevron_right_rounded.fontFamily,
           package: AppIcons.chevron_right_rounded.fontPackage,
           height: 1,

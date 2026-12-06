@@ -54,3 +54,6 @@ app.*.map.json
 /goldie/driver/out/
 /goldie/exports/
 /goldie/art/
+
+# Release bundles (too large for GitHub)
+*.aab

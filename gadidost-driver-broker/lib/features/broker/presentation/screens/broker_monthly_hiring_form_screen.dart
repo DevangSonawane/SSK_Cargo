@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:gadidost_core/network/api_client.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:gadidost_core/utils/user_facing_error.dart';
 
@@ -83,14 +84,17 @@ class _BrokerMonthlyHiringFormScreenState
         .map(
           (t) => _TruckChoice(
             id: _str(t, const ['id', 'truck_id', 'uuid']),
-            registration: _str(
-              t,
-              const ['registration', 'registration_number', 'plate_number'],
-            ),
-            category: _str(
-              t,
-              const ['category', 'truck_category', 'type', 'truck_type'],
-            ),
+            registration: _str(t, const [
+              'registration',
+              'registration_number',
+              'plate_number',
+            ]),
+            category: _str(t, const [
+              'category',
+              'truck_category',
+              'type',
+              'truck_type',
+            ]),
           ),
         )
         .where((t) => t.id.isNotEmpty)
@@ -107,10 +111,7 @@ class _BrokerMonthlyHiringFormScreenState
       if (_isBroker) {
         final response = await ref
             .read(apiClientProvider)
-            .getTrucks(
-              accessToken: session.tokens.accessToken,
-              limit: 100,
-            );
+            .getTrucks(accessToken: session.tokens.accessToken, limit: 100);
         final data = response['data'];
         final Object? list = data is Map<String, dynamic>
             ? (data['trucks'] ?? data['items'] ?? response['trucks'])
@@ -190,9 +191,7 @@ class _BrokerMonthlyHiringFormScreenState
       context.pop(true);
     } catch (error) {
       if (!mounted) return;
-      setState(
-        () => _error = userFacingError(error),
-      );
+      setState(() => _error = userFacingError(error));
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -214,7 +213,7 @@ class _BrokerMonthlyHiringFormScreenState
           ),
           title: const Text(
             'List Vehicle for Monthly Hire',
-            style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17),
+            style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17),
           ),
         ),
         body: ListView(
@@ -233,8 +232,8 @@ class _BrokerMonthlyHiringFormScreenState
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: AppColors.line),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: AppSpace.cardShadow,
               ),
               child: _loadingTrucks
                   ? const SizedBox(
@@ -260,7 +259,7 @@ class _BrokerMonthlyHiringFormScreenState
                           'Truck',
                           style: TextStyle(
                             fontSize: 12,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                             color: AppColors.textSecondary,
                           ),
                         ),
@@ -272,7 +271,7 @@ class _BrokerMonthlyHiringFormScreenState
                             dropdownColor: Colors.white,
                             decoration: InputDecoration(
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(12),
                               ),
                               contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 14,
@@ -290,9 +289,8 @@ class _BrokerMonthlyHiringFormScreenState
                                   ),
                                 )
                                 .toList(),
-                            onChanged: (value) => setState(
-                              () => _truckId = value ?? _truckId,
-                            ),
+                            onChanged: (value) =>
+                                setState(() => _truckId = value ?? _truckId),
                           )
                         else
                           Container(
@@ -303,7 +301,7 @@ class _BrokerMonthlyHiringFormScreenState
                             ),
                             decoration: BoxDecoration(
                               color: AppColors.fillSubtle,
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
                               selected.isEmpty
@@ -320,7 +318,7 @@ class _BrokerMonthlyHiringFormScreenState
                           'Pricing',
                           style: TextStyle(
                             fontSize: 12,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                             color: AppColors.textSecondary,
                           ),
                         ),
@@ -337,9 +335,8 @@ class _BrokerMonthlyHiringFormScreenState
                                     right: opt.$1 == 'fixed' ? 8 : 0,
                                   ),
                                   child: OutlinedButton(
-                                    onPressed: () => setState(
-                                      () => _pricingType = opt.$1,
-                                    ),
+                                    onPressed: () =>
+                                        setState(() => _pricingType = opt.$1),
                                     style: OutlinedButton.styleFrom(
                                       backgroundColor: _pricingType == opt.$1
                                           ? AppColors.brand
@@ -376,7 +373,7 @@ class _BrokerMonthlyHiringFormScreenState
                                 ? 'Rate per KM (₹)'
                                 : 'Monthly Rate (₹)',
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(12),
                             ),
                             contentPadding: const EdgeInsets.symmetric(
                               horizontal: 14,
@@ -394,7 +391,7 @@ class _BrokerMonthlyHiringFormScreenState
                             hintText:
                                 'e.g. Available across Maharashtra, lorry owner included',
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(12),
                             ),
                             contentPadding: const EdgeInsets.symmetric(
                               horizontal: 14,
@@ -432,7 +429,7 @@ class _BrokerMonthlyHiringFormScreenState
                                     vertical: 14,
                                   ),
                                   shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(14),
+                                    borderRadius: BorderRadius.circular(12),
                                   ),
                                 ),
                                 child: Text(

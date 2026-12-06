@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +5,9 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:gadidost_core/network/api_client.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
+import 'package:gadidost_core/widgets/app_bottom_bar.dart';
+import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:gadidost_core/l10n/app_localizations.dart';
 import 'package:gadidost_core/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:gadidost_core/features/booking/data/client_booking_models.dart';
@@ -1554,8 +1555,10 @@ String _assetPathForLabel(String label) {
         ? 'packages/gadidost_core/assets/trucks/medium truck.png'
         : 'packages/gadidost_core/assets/trucks/big truck.png';
   }
-  if (text.contains('small')) return 'packages/gadidost_core/assets/trucks/small truck.png';
-  if (text.contains('medium')) return 'packages/gadidost_core/assets/trucks/medium truck.png';
+  if (text.contains('small'))
+    return 'packages/gadidost_core/assets/trucks/small truck.png';
+  if (text.contains('medium'))
+    return 'packages/gadidost_core/assets/trucks/medium truck.png';
   if (text.contains('big') || text.contains('large')) {
     return 'packages/gadidost_core/assets/trucks/big truck.png';
   }
@@ -2564,26 +2567,14 @@ class BrokerHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final backgroundColor = highlighted
-        ? AppColors.surface
-        : Colors.transparent;
+    // Plain title row on the page background, like the client app.
     return Container(
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(
-        20,
-        MediaQuery.of(context).padding.top + 12,
-        16,
-        12,
-      ),
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: highlighted
-            ? const BorderRadius.only(
-                bottomLeft: Radius.circular(AppRadius.card),
-                bottomRight: Radius.circular(AppRadius.card),
-              )
-            : BorderRadius.zero,
-        boxShadow: highlighted ? AppShadows.card : const [],
+        AppSpace.page + 4,
+        MediaQuery.of(context).padding.top + 8,
+        AppSpace.page,
+        4,
       ),
       child: Row(
         children: [
@@ -2593,21 +2584,17 @@ class BrokerHeader extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppType.screenTitle(context),
                 ),
-                if (subtitle != null) ...[
-                  const SizedBox(height: 2),
+                if (subtitle != null)
                   Text(
                     subtitle!,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.textSecondary,
-                      fontWeight: FontWeight.w500,
-                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppType.body(context),
                   ),
-                ],
               ],
             ),
           ),
@@ -2616,8 +2603,8 @@ class BrokerHeader extends StatelessWidget {
             icon: AppIcons.chat_bubble_outline_rounded,
             hasBadge: chatUnreadCount > 0,
             badgeColor: AppColors.brand,
-            size: 30,
-            badgeOffset: const Offset(5, 2),
+            size: 36,
+            badgeOffset: const Offset(6, 6),
             onTap: onChatTap ?? () {},
           ),
           const SizedBox(width: 8),
@@ -2625,8 +2612,8 @@ class BrokerHeader extends StatelessWidget {
             icon: AppIcons.notifications_none_rounded,
             hasBadge: pendingRequestsCount > 0,
             badgeColor: AppColors.brand,
-            size: 30,
-            badgeOffset: const Offset(5, 2),
+            size: 36,
+            badgeOffset: const Offset(6, 6),
             onTap: onNotificationsTap ?? () {},
           ),
           const SizedBox(width: 8),
@@ -2642,7 +2629,10 @@ class BrokerHeader extends StatelessWidget {
                 border: Border.all(color: AppColors.line, width: 1),
               ),
               clipBehavior: Clip.antiAlias,
-              child: Image.asset('packages/gadidost_core/assets/user.png', fit: BoxFit.cover),
+              child: Image.asset(
+                'packages/gadidost_core/assets/user.png',
+                fit: BoxFit.cover,
+              ),
             ),
           ),
         ],
@@ -2677,14 +2667,10 @@ class _HeaderIconButton extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          Container(
+          SizedBox(
             width: size,
             height: size,
-            decoration: BoxDecoration(
-              color: AppColors.fillSubtle,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: AppColors.textSecondary, size: 16),
+            child: Icon(icon, color: context.colors.textPrimary, size: 22),
           ),
           if (hasBadge)
             Positioned(
@@ -2712,8 +2698,9 @@ class _HeaderIconButton extends StatelessWidget {
   }
 }
 
+/// The broker's five tabs on the shared docked [AppBottomBar].
 class BrokerBottomBar extends StatelessWidget {
-  BrokerBottomBar({
+  const BrokerBottomBar({
     super.key,
     required this.currentIndex,
     required this.onTap,
@@ -2729,169 +2716,24 @@ class BrokerBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final items = <_BrokerNavItem>[
-      _BrokerNavItem(
-        icon: AppIcons.inbox_rounded,
-        label: l10n.navNewBooking,
-        showDot: pendingRequestsCount > 0,
-      ),
-      _BrokerNavItem(
-        icon: AppIcons.assignment_turned_in_rounded,
-        label: l10n.navActive,
-        showDot: activeJobsCount > 0,
-      ),
-      _BrokerNavItem(
-        icon: AppIcons.local_shipping_rounded,
-        label: l10n.navVehicles,
-      ),
-      _BrokerNavItem(icon: AppIcons.gps_fixed_rounded, label: l10n.navTracking),
-      _BrokerNavItem(icon: AppIcons.history_rounded, label: l10n.navHistory),
-    ];
-
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(AppRadius.pill),
-          child: BackdropFilter(
-            filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: AppColors.surface.withValues(alpha: 0.72),
-                borderRadius: BorderRadius.circular(AppRadius.pill),
-                border: Border.all(
-                  color: AppColors.surface.withValues(alpha: 0.72),
-                  width: 1.2,
-                ),
-                boxShadow: AppShadows.float,
-              ),
-              child: SizedBox(
-                height: 58,
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final itemWidth = constraints.maxWidth / items.length;
-                    const indicatorSize = 50.0;
-                    final left =
-                        (itemWidth * currentIndex) +
-                        ((itemWidth - indicatorSize) / 2);
-
-                    return Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        AnimatedPositioned(
-                          duration: const Duration(milliseconds: 360),
-                          curve: Curves.easeOutCubic,
-                          left: left,
-                          top: 4,
-                          width: indicatorSize,
-                          height: indicatorSize,
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: AppColors.brand,
-                              shape: BoxShape.circle,
-                              boxShadow: AppShadows.brandGlow,
-                            ),
-                          ),
-                        ),
-                        Row(
-                          children: [
-                            for (var index = 0; index < items.length; index++)
-                              Expanded(
-                                child: _BrokerBottomBarItem(
-                                  item: items[index],
-                                  selected: currentIndex == index,
-                                  onTap: () => onTap(index),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              ),
-            ),
-          ),
+    return AppBottomBar(
+      currentIndex: currentIndex,
+      onTap: onTap,
+      items: [
+        AppBottomBarItem(
+          icon: LucideIcons.inbox,
+          label: l10n.navNewBooking,
+          showDot: pendingRequestsCount > 0,
         ),
-      ),
-    );
-  }
-}
-
-class _BrokerNavItem {
-  const _BrokerNavItem({
-    required this.icon,
-    required this.label,
-    this.showDot = false,
-  });
-
-  final IconData icon;
-  final String label;
-  final bool showDot;
-}
-
-class _BrokerBottomBarItem extends StatelessWidget {
-  const _BrokerBottomBarItem({
-    required this.item,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final _BrokerNavItem item;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final iconColor = selected ? Colors.white : const Color(0xFF64748B);
-
-    return Tooltip(
-      message: item.label,
-      child: GestureDetector(
-        behavior: HitTestBehavior.translucent,
-        onTap: onTap,
-        child: Center(
-          child: SizedBox(
-            width: 50,
-            height: 50,
-            child: Stack(
-              clipBehavior: Clip.none,
-              alignment: Alignment.center,
-              children: [
-                AnimatedScale(
-                  scale: selected ? 1.14 : 1,
-                  duration: const Duration(milliseconds: 260),
-                  curve: Curves.easeOutBack,
-                  child: Icon(item.icon, color: iconColor, size: 22),
-                ),
-                if (item.showDot)
-                  Positioned(
-                    right: 7,
-                    top: 7,
-                    child: Container(
-                      width: 7,
-                      height: 7,
-                      decoration: BoxDecoration(
-                        color: AppColors.brand,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white, width: 1.2),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.brand.withValues(alpha: 0.32),
-                            blurRadius: 7,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
+        AppBottomBarItem(
+          icon: LucideIcons.clipboard_check,
+          label: l10n.navActive,
+          showDot: activeJobsCount > 0,
         ),
-      ),
+        AppBottomBarItem(icon: LucideIcons.truck, label: l10n.navVehicles),
+        AppBottomBarItem(icon: LucideIcons.map_pin, label: l10n.navTracking),
+        AppBottomBarItem(icon: LucideIcons.clock, label: l10n.navHistory),
+      ],
     );
   }
 }
@@ -2930,7 +2772,7 @@ class StatusPill extends StatelessWidget {
             label,
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
               color: textColor,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ],
@@ -2968,8 +2810,7 @@ class BrokerRequestCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(AppRadius.card),
-          border: Border.all(color: AppColors.line),
-          boxShadow: AppShadows.card,
+          boxShadow: AppSpace.cardShadow,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -2997,7 +2838,7 @@ class BrokerRequestCard extends StatelessWidget {
                             ?.copyWith(
                               color: AppColors.textPrimary,
                               fontSize: 15,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                             ),
                       ),
                       const SizedBox(height: 6),
@@ -3015,7 +2856,7 @@ class BrokerRequestCard extends StatelessWidget {
                           style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(
                                 color: statusVisual.textColor,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                                 fontSize: 11,
                               ),
                         ),
@@ -3038,7 +2879,7 @@ class BrokerRequestCard extends StatelessWidget {
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: AppColors.brandInk,
                       fontSize: 12,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -3117,7 +2958,7 @@ class BrokerRequestCard extends StatelessWidget {
                   ),
                   child: Text(
                     AppLocalizations.of(context)!.brokerFlowReviewRequest,
-                    style: TextStyle(fontWeight: FontWeight.w800),
+                    style: TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
               )
@@ -3388,15 +3229,14 @@ class VehicleCard extends StatelessWidget {
     final meta = _vehicleCardMeta(vehicle.status, l10n);
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(12),
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(AppRadius.card),
-          border: Border.all(color: AppColors.line),
-          boxShadow: AppShadows.card,
+          boxShadow: AppSpace.cardShadow,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -3434,7 +3274,7 @@ class VehicleCard extends StatelessWidget {
                                       fontSize: 16,
                                       height: 1.05,
                                       color: AppColors.textPrimary,
-                                      fontWeight: FontWeight.w900,
+                                      fontWeight: FontWeight.w700,
                                     ),
                               ),
                             ),
@@ -3616,7 +3456,7 @@ class _VehicleStatBlock extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                   color: valueColor,
                   fontSize: 12,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -3713,7 +3553,7 @@ class DriverListTile extends StatelessWidget {
           color: visuals.backgroundColor,
           borderRadius: BorderRadius.circular(AppRadius.card),
           border: Border.all(color: visuals.borderColor),
-          boxShadow: AppShadows.card,
+          boxShadow: AppSpace.cardShadow,
         ),
         child: Opacity(
           opacity: visuals.opacity,
@@ -3747,7 +3587,7 @@ class DriverListTile extends StatelessWidget {
                                     ?.copyWith(
                                       fontSize: 15,
                                       color: const Color(0xFF101828),
-                                      fontWeight: FontWeight.w800,
+                                      fontWeight: FontWeight.w700,
                                     ),
                               ),
                             ),
@@ -3934,7 +3774,7 @@ class _DriverAvatar extends StatelessWidget {
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontSize: 13,
                 color: textColor,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -4206,12 +4046,12 @@ class BrokerProfileActionCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(12),
       child: Container(
         height: 86,
         decoration: BoxDecoration(
           color: backgroundColor,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppColors.line),
         ),
         child: Column(
@@ -4272,12 +4112,12 @@ class BrokerMenuTile extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppColors.line),
           boxShadow: [
             BoxShadow(
@@ -4389,7 +4229,7 @@ class OptionTile extends StatelessWidget {
     final selectedColor = AppColors.brand;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(12),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.all(14),
@@ -4397,7 +4237,7 @@ class OptionTile extends StatelessWidget {
           color: selected
               ? selectedColor.withValues(alpha: 0.08)
               : AppColors.fillSubtle,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: selected
                 ? selectedColor.withValues(alpha: 0.28)
@@ -4413,7 +4253,7 @@ class OptionTile extends StatelessWidget {
                 color: selected
                     ? selectedColor.withValues(alpha: 0.12)
                     : Colors.white,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(
                 icon,
@@ -4429,7 +4269,7 @@ class OptionTile extends StatelessWidget {
                     title,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontSize: 14,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: const Color(0xFF101828),
                     ),
                   ),
@@ -4468,13 +4308,13 @@ class VehicleSelectionTile extends StatelessWidget {
     final accent = selected ? AppColors.brand : AppColors.textTertiary;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(12),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: selected ? AppColors.brandFill : Colors.white,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: selected ? AppColors.brand : AppColors.line,
             width: selected ? 1.6 : 1,
@@ -4490,7 +4330,7 @@ class VehicleSelectionTile extends StatelessWidget {
                   height: 50,
                   decoration: BoxDecoration(
                     color: AppColors.brandFill,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   padding: const EdgeInsets.all(5),
                   child: Image.asset(vehicle.assetPath, fit: BoxFit.contain),
@@ -4512,7 +4352,7 @@ class VehicleSelectionTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontSize: 14,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
                 color: AppColors.textPrimary,
               ),
             ),
@@ -4690,7 +4530,7 @@ InputDecoration brokerFieldDecoration({
     floatingLabelStyle: const TextStyle(
       color: AppColors.brand,
       fontSize: 12,
-      fontWeight: FontWeight.w800,
+      fontWeight: FontWeight.w700,
     ),
     hintStyle: const TextStyle(
       color: AppColors.textTertiary,

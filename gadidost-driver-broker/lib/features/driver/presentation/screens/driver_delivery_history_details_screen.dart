@@ -6,6 +6,11 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:gadidost_core/network/api_client.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/widgets/app_page_header.dart';
+import 'package:gadidost_driver_broker/features/driver/presentation/widgets/driver_currency.dart';
+import 'package:gadidost_core/widgets/route_stop_dot.dart';
+import 'package:gadidost_core/widgets/truck_art.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/l10n/app_localizations.dart';
 import 'package:gadidost_core/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:gadidost_driver_broker/features/broker/presentation/screens/broker_settlements_screen.dart';
@@ -72,7 +77,10 @@ class _DriverDeliveryHistoryDetailsScreenState
   String get _statusLabel {
     final booking = _booking;
     if (booking != null) {
-      return bookingStatusDisplay(AppLocalizations.of(context)!, booking.displayStatusLabel);
+      return bookingStatusDisplay(
+        AppLocalizations.of(context)!,
+        booking.displayStatusLabel,
+      );
     }
     return widget.initialSettlement?.status.isNotEmpty == true
         ? _titleCase(widget.initialSettlement!.status)
@@ -232,9 +240,7 @@ class _DriverDeliveryHistoryDetailsScreenState
 
     final session = ref.read(authSessionProvider).valueOrNull;
     if (session == null) {
-      _showSnack(
-        AppLocalizations.of(context)!.historyDetailsSignInToDownload,
-      );
+      _showSnack(AppLocalizations.of(context)!.historyDetailsSignInToDownload);
       return;
     }
 
@@ -372,7 +378,7 @@ class _DriverDeliveryHistoryDetailsScreenState
               )
             : LayoutBuilder(
                 builder: (context, constraints) {
-                  final pagePadding = constraints.maxWidth >= 900 ? 24.0 : 14.0;
+                  final pagePadding = constraints.maxWidth >= 900 ? 24.0 : 16.0;
                   final maxWidth = constraints.maxWidth >= 1024
                       ? 960.0
                       : double.infinity;
@@ -392,9 +398,9 @@ class _DriverDeliveryHistoryDetailsScreenState
                           child: Padding(
                             padding: EdgeInsets.fromLTRB(
                               pagePadding,
-                              12,
+                              4,
                               pagePadding,
-                              16,
+                              24,
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -413,9 +419,7 @@ class _DriverDeliveryHistoryDetailsScreenState
                                   drop:
                                       shipment?.toLocation ??
                                       'Drop unavailable',
-                                  status: _statusLabel,
-                                  truckImage:
-                                      'assets/driver/active_truck_driver.png',
+                                  truckCategory: _booking?.vehicleType ?? '',
                                 ),
                                 const SizedBox(height: 16),
                                 _ActionRow(
@@ -571,7 +575,7 @@ class _DriverDeliveryHistoryDetailsScreenState
         widget.initialSettlement?.netEarnings ??
         widget.initialSettlement?.amount ??
         0;
-    return 'Rs ${amount.toStringAsFixed(amount % 1 == 0 ? 0 : 2)}';
+    return formatDriverCurrency(amount);
   }
 }
 
@@ -636,7 +640,7 @@ class _EmailInvoiceDialogState extends State<_EmailInvoiceDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       title: Text(AppLocalizations.of(context)!.historyDetailsEmailInvoice),
       content: SingleChildScrollView(
         child: Column(
@@ -689,6 +693,8 @@ class _EmailInvoiceDialogState extends State<_EmailInvoiceDialog> {
   }
 }
 
+/// Plain title row like the client trip page: back, "Trip details" with the
+/// booking ref under it, status on the right.
 class _HeaderBar extends StatelessWidget {
   const _HeaderBar({
     required this.bookingRef,
@@ -704,68 +710,21 @@ class _HeaderBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: AppShadows.card,
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          InkWell(
-            onTap: onBack,
-            borderRadius: BorderRadius.circular(16),
-            child: Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(
-                color: AppColors.fillSubtle,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.divider),
-              ),
-              child: const Icon(
-                AppIcons.arrow_back_rounded,
-                color: AppColors.textPrimary,
-                size: 20,
-              ),
-            ),
+    return Row(
+      children: [
+        Expanded(
+          child: AppPageHeader(
+            title: AppLocalizations.of(context)!.historyDetailsTripDetails,
+            subtitle: bookingRef,
+            onBack: onBack,
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'Booking ID',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: AppColors.textTertiary,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  bookingRef,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 12),
-          if (isExpress) ...[
-            const ExpressBadge(compact: true),
-            const SizedBox(width: 8),
-          ],
-          _StatusPill(status: status),
+        ),
+        if (isExpress) ...[
+          const ExpressBadge(compact: true),
+          const SizedBox(width: 8),
         ],
-      ),
+        _StatusPill(status: status),
+      ],
     );
   }
 }
@@ -774,69 +733,52 @@ class _RouteSummaryCard extends StatelessWidget {
   const _RouteSummaryCard({
     required this.pickup,
     required this.drop,
-    required this.status,
-    required this.truckImage,
+    required this.truckCategory,
   });
 
   final String pickup;
   final String drop;
-  final String status;
-  final String truckImage;
+  final String truckCategory;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.divider),
-        boxShadow: AppShadows.card,
-      ),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final narrow = constraints.maxWidth < 360;
-          final truckWidth = constraints.maxWidth < 560
-              ? constraints.maxWidth * 0.22
-              : constraints.maxWidth * 0.28;
-
-          final routeWidget = _PickupDropColumn(pickup: pickup, drop: drop);
-
-          if (narrow) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      padding: const EdgeInsets.all(AppSpace.card),
+      decoration: _cardDecoration(context),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (truckCategory.trim().isNotEmpty) ...[
+            Row(
               children: [
-                routeWidget,
-                const SizedBox(height: 12),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Image.asset(
-                    truckImage,
-                    width: truckWidth.clamp(96.0, 130.0),
-                    fit: BoxFit.contain,
+                TruckArt(category: truckCategory, width: 72, height: 44),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    labelForTruckCategory(truckCategory, truckCategory),
+                    style: AppType.title(context),
                   ),
                 ),
               ],
-            );
-          }
-
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Expanded(child: routeWidget),
-              const SizedBox(width: 14),
-              SizedBox(
-                width: truckWidth.clamp(100.0, 180.0),
-                child: Image.asset(truckImage, fit: BoxFit.contain),
-              ),
-            ],
-          );
-        },
+            ),
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 10),
+              child: Divider(height: 1),
+            ),
+          ],
+          _PickupDropColumn(pickup: pickup, drop: drop),
+        ],
       ),
     );
   }
 }
+
+BoxDecoration _cardDecoration(BuildContext context) => BoxDecoration(
+  color: context.colors.surface,
+  borderRadius: BorderRadius.circular(AppSpace.cardRadius),
+  boxShadow: AppSpace.cardShadow,
+);
 
 class _ActionRow extends StatelessWidget {
   const _ActionRow({
@@ -966,7 +908,7 @@ class _ReassignmentHistoryPanel extends StatelessWidget {
               '${sorted[index].fromDriverName.isEmpty ? l10n.historyDetailsPreviousDriver : sorted[index].fromDriverName} -> ${sorted[index].toDriverName.isEmpty ? l10n.historyDetailsNewDriver : sorted[index].toDriverName}',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: AppColors.textPrimary,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
             if (sorted[index].reason.isNotEmpty) ...[
@@ -1019,44 +961,20 @@ class _ActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 76,
-      child: OutlinedButton(
+      height: AppSpace.buttonHeight,
+      child: OutlinedButton.icon(
         onPressed: onPressed,
+        icon: Icon(icon, size: 16, color: iconColor),
+        label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
         style: OutlinedButton.styleFrom(
-          side: BorderSide(color: border),
-          foregroundColor: AppColors.textPrimary,
-          backgroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+          foregroundColor: context.colors.textPrimary,
+          backgroundColor: context.colors.surface,
+          side: BorderSide(color: context.colors.line),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          textStyle: AppType.label(context),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppSpace.buttonRadius),
           ),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 30,
-              height: 30,
-              decoration: BoxDecoration(
-                color: tint,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: border),
-              ),
-              child: Icon(icon, size: 15, color: iconColor),
-            ),
-            const SizedBox(height: 5),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                fontWeight: FontWeight.w800,
-                fontSize: 11,
-                color: AppColors.textPrimary,
-              ),
-            ),
-          ],
         ),
       ),
     );
@@ -1072,14 +990,9 @@ class _MapPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.divider),
-        boxShadow: AppShadows.card,
-      ),
+      decoration: _cardDecoration(context),
       child: SizedBox(
-        height: 280,
+        height: 220,
         child: Stack(
           children: [
             Positioned.fill(
@@ -1113,7 +1026,7 @@ class _MapPanel extends StatelessWidget {
                     vertical: 10,
                   ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
                 icon: const Icon(AppIcons.navigation_rounded, size: 14),
@@ -1147,36 +1060,12 @@ class _SectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.divider),
-        boxShadow: AppShadows.card,
-      ),
+      padding: const EdgeInsets.all(AppSpace.card),
+      decoration: _cardDecoration(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Container(
-                width: 3,
-                height: 18,
-                decoration: BoxDecoration(
-                  color: accentColor ?? AppColors.brand,
-                  borderRadius: BorderRadius.circular(99),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                title,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-            ],
-          ),
+          Text(title, style: AppType.title(context)),
           const SizedBox(height: 12),
           child,
         ],
@@ -1194,29 +1083,15 @@ class _PickupDropColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Row(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _LocationBlock(
-                label: l10n.pickup,
-                value: pickup,
-                color: AppColors.brand,
-                icon: AppIcons.arrow_upward_rounded,
-              ),
-              const SizedBox(height: 14),
-              _LocationBlock(
-                label: l10n.drop,
-                value: drop,
-                color: AppColors.warningText,
-                icon: AppIcons.location_on_rounded,
-              ),
-            ],
-          ),
+        _LocationBlock(label: l10n.pickup, value: pickup, pickup: true),
+        Padding(
+          padding: const EdgeInsets.only(left: 9, top: 4, bottom: 4),
+          child: Container(width: 2, height: 14, color: context.colors.line),
         ),
+        _LocationBlock(label: l10n.drop, value: drop, pickup: false),
       ],
     );
   }
@@ -1226,49 +1101,31 @@ class _LocationBlock extends StatelessWidget {
   const _LocationBlock({
     required this.label,
     required this.value,
-    required this.color,
-    required this.icon,
+    required this.pickup,
   });
 
   final String label;
   final String value;
-  final Color color;
-  final IconData icon;
+  final bool pickup;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          width: 26,
-          height: 26,
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.14),
-            shape: BoxShape.circle,
-          ),
-          child: Icon(icon, size: 15, color: color),
-        ),
-        const SizedBox(width: 10),
+        RouteStopDot(pickup: pickup),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                label,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: color,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 4),
+              Text(label, style: AppType.caption(context)),
+              const SizedBox(height: 2),
               Text(
                 value,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w600,
-                  height: 1.35,
-                ),
+                style: AppType.body(
+                  context,
+                ).copyWith(color: context.colors.textPrimary),
               ),
             ],
           ),
@@ -1347,7 +1204,7 @@ class _TripDetailsGrid extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
             decoration: BoxDecoration(
               color: sla!.alert ? AppColors.warningFill : AppColors.brandFill,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: sla!.alert
                     ? AppColors.warningBorder
@@ -1415,43 +1272,19 @@ class _TripRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Container(
-          width: 42,
-          height: 42,
-          decoration: BoxDecoration(
-            color: data.tint,
-            borderRadius: BorderRadius.circular(13),
-            border: Border.all(color: data.border),
-          ),
-          child: Icon(data.icon, size: 19, color: data.iconColor),
-        ),
+        Icon(data.icon, size: 18, color: context.colors.textSecondary),
         const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                data.label,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: AppColors.textTertiary,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.3,
-                ),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                data.value,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textPrimary,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  height: 1.3,
-                ),
-              ),
-            ],
+        Expanded(child: Text(data.label, style: AppType.body(context))),
+        const SizedBox(width: 12),
+        Flexible(
+          child: Text(
+            data.value,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.right,
+            style: AppType.label(
+              context,
+            ).copyWith(color: context.colors.textPrimary),
           ),
         ),
       ],
@@ -1470,63 +1303,41 @@ class _EarningsPanel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          decoration: BoxDecoration(
-            color: AppColors.fillSubtle,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: AppColors.fillSubtle),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'Total Earnings',
-                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                'Total Earnings',
+                style: AppType.body(
+                  context,
+                ).copyWith(color: context.colors.textPrimary),
               ),
-              Text(
-                earningsValue,
-                textAlign: TextAlign.right,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: AppColors.brand,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-            ],
-          ),
+            ),
+            Text(earningsValue, style: AppType.price(context)),
+          ],
         ),
         if (isPaid) ...[
           const SizedBox(height: 12),
           Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
-              color: AppColors.brandTint,
-              borderRadius: BorderRadius.circular(16),
+              color: AppColors.brandFill,
+              borderRadius: BorderRadius.circular(AppSpace.buttonRadius),
             ),
             child: Row(
               children: [
-                const Icon(AppIcons.verified_rounded, color: AppColors.brand),
-                const SizedBox(width: 10),
+                const Icon(
+                  AppIcons.verified_rounded,
+                  color: AppColors.brand,
+                  size: 18,
+                ),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     'Paid to Driver',
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      color: AppColors.brand,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-                Text(
-                  earningsValue,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: AppColors.brand,
-                    fontWeight: FontWeight.w900,
+                    style: AppType.label(
+                      context,
+                    ).copyWith(color: AppColors.brandDark),
                   ),
                 ),
               ],
@@ -1558,17 +1369,14 @@ class _StatusPill extends StatelessWidget {
     };
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(999),
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(4),
       ),
       child: Text(
-        status,
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-          color: color,
-          fontWeight: FontWeight.w800,
-        ),
+        status.toUpperCase(),
+        style: AppType.caption(context).copyWith(color: color),
       ),
     );
   }
@@ -1588,8 +1396,8 @@ class _ErrorState extends StatelessWidget {
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: AppColors.divider),
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: AppSpace.cardShadow,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1736,9 +1544,7 @@ String _formatFullDateTime(AppLocalizations l10n, DateTime dateTime) {
   final date = _formatDate(l10n, local);
   final hour = local.hour % 12 == 0 ? 12 : local.hour % 12;
   final minute = local.minute.toString().padLeft(2, '0');
-  final period = local.hour >= 12
-      ? l10n.timePeriodPm
-      : l10n.timePeriodAm;
+  final period = local.hour >= 12 ? l10n.timePeriodPm : l10n.timePeriodAm;
   return '$date, ${hour.toString().padLeft(2, '0')}:$minute $period';
 }
 

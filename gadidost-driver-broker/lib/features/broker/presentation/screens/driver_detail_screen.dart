@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/widgets/app_page_header.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -25,7 +27,8 @@ class _DriverDetailScreenState extends ConsumerState<DriverDetailScreen> {
   bool _openingChat = false;
   bool _resettingSession = false;
 
-  Future<void> _openDirectChat() async {    if (_openingChat) return;
+  Future<void> _openDirectChat() async {
+    if (_openingChat) return;
     final session = ref.read(authSessionProvider).valueOrNull;
     if (session == null) return;
     setState(() => _openingChat = true);
@@ -148,7 +151,7 @@ class _DriverDetailScreenState extends ConsumerState<DriverDetailScreen> {
                       const SizedBox(height: 8),
                       Expanded(
                         child: ClipRRect(
-                          borderRadius: BorderRadius.circular(28),
+                          borderRadius: BorderRadius.circular(12),
                           child: Stack(
                             children: [
                               Positioned.fill(
@@ -186,17 +189,23 @@ class _DriverDetailScreenState extends ConsumerState<DriverDetailScreen> {
                                     ),
                                     const SizedBox(height: 12),
                                     _InfoBlock(
-                                      title: AppLocalizations.of(context)!.driverDetailLocation,
+                                      title: AppLocalizations.of(
+                                        context,
+                                      )!.driverDetailLocation,
                                       value: widget.driver.currentLocation,
                                     ),
                                     const SizedBox(height: 12),
                                     _InfoBlock(
-                                      title: AppLocalizations.of(context)!.driverDetailLicense,
+                                      title: AppLocalizations.of(
+                                        context,
+                                      )!.driverDetailLicense,
                                       value: widget.driver.licenseNo,
                                     ),
                                     const SizedBox(height: 12),
                                     _InfoBlock(
-                                      title: AppLocalizations.of(context)!.driverDetailOnTripSince,
+                                      title: AppLocalizations.of(
+                                        context,
+                                      )!.driverDetailOnTripSince,
                                       value: widget.driver.onTripSince.isEmpty
                                           ? l10n.driverDetailNotOnTrip
                                           : widget.driver.onTripSince,
@@ -218,8 +227,7 @@ class _DriverDetailScreenState extends ConsumerState<DriverDetailScreen> {
                                                     ),
                                               )
                                             : const Icon(
-                                                AppIcons
-                                                    .lock_outline_rounded,
+                                                AppIcons.lock_outline_rounded,
                                                 size: 18,
                                               ),
                                         label: Text(
@@ -228,8 +236,7 @@ class _DriverDetailScreenState extends ConsumerState<DriverDetailScreen> {
                                               : 'Reset login session',
                                         ),
                                         style: OutlinedButton.styleFrom(
-                                          foregroundColor:
-                                              AppColors.dangerIcon,
+                                          foregroundColor: AppColors.dangerIcon,
                                           side: const BorderSide(
                                             color: AppColors.dangerIcon,
                                           ),
@@ -266,7 +273,9 @@ class _DriverDetailScreenState extends ConsumerState<DriverDetailScreen> {
                                       backgroundColor: AppColors.accentBlue,
                                     ),
                                     child: Text(
-                                      AppLocalizations.of(context)!.driverDetailLiveTracking,
+                                      AppLocalizations.of(
+                                        context,
+                                      )!.driverDetailLiveTracking,
                                       style: TextStyle(
                                         fontSize: 15,
                                         fontWeight: FontWeight.w600,
@@ -390,42 +399,9 @@ class _DriverLiveViewState extends ConsumerState<_DriverLiveView>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                InkWell(
-                  onTap: widget.onBack,
-                  borderRadius: BorderRadius.circular(999),
-                  child: Container(
-                    width: 42,
-                    height: 42,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.92),
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.05),
-                          blurRadius: 14,
-                          offset: const Offset(0, 6),
-                        ),
-                      ],
-                    ),
-                    child: const Icon(AppIcons.arrow_back_rounded, size: 20),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    l10n.driverDetailLiveTracking2,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 42),
-              ],
+            AppPageHeader(
+              title: l10n.driverDetailLiveTracking2,
+              onBack: widget.onBack,
             ),
             const SizedBox(height: 14),
             Expanded(
@@ -449,10 +425,7 @@ class _DriverLiveViewState extends ConsumerState<_DriverLiveView>
                         height: 16,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Icon(
-                        AppIcons.lock_outline_rounded,
-                        size: 18,
-                      ),
+                    : const Icon(AppIcons.lock_outline_rounded, size: 18),
                 label: Text(
                   _resettingSession ? 'Resetting…' : 'Reset login session',
                 ),
@@ -460,7 +433,7 @@ class _DriverLiveViewState extends ConsumerState<_DriverLiveView>
                   foregroundColor: AppColors.dangerIcon,
                   side: const BorderSide(color: AppColors.dangerIcon),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   padding: const EdgeInsets.symmetric(vertical: 12),
                 ),
@@ -492,8 +465,8 @@ class _DriverSummaryCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Row(
         children: [
@@ -509,7 +482,7 @@ class _DriverSummaryCard extends StatelessWidget {
               _driverInitials(driver.name),
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: driverAvatarTextColor(driver.status),
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -522,7 +495,7 @@ class _DriverSummaryCard extends StatelessWidget {
                   driver.name,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 3),
@@ -581,7 +554,7 @@ class _InfoBlock extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.fillSubtle,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

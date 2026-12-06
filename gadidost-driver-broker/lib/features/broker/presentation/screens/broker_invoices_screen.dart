@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/widgets/app_page_header.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -52,13 +54,17 @@ class _BrokerInvoicesScreenState extends ConsumerState<BrokerInvoicesScreen> {
               messenger.showSnackBar(
                 SnackBar(
                   content: Text(
-                    AppLocalizations.of(context)!.brokerInvoicesInvoiceFetchedFor(booking.bookingNumber),
+                    AppLocalizations.of(
+                      context,
+                    )!.brokerInvoicesInvoiceFetchedFor(booking.bookingNumber),
                   ),
                 ),
               );
             } catch (error) {
               if (!mounted) return;
-              messenger.showSnackBar(SnackBar(content: Text(userFacingError(error))));
+              messenger.showSnackBar(
+                SnackBar(content: Text(userFacingError(error))),
+              );
             }
           },
           onEmail: () async {
@@ -69,22 +75,28 @@ class _BrokerInvoicesScreenState extends ConsumerState<BrokerInvoicesScreen> {
                     accessToken: session.tokens.accessToken,
                     id: booking.id,
                     to: session.user.email ?? 'broker@ssklogistics.in',
-                    subject: AppLocalizations.of(context)!
-                        .invoiceForBooking(booking.bookingNumber),
-                    message: AppLocalizations.of(context)!
-                        .invoiceEmailMessage(booking.bookingNumber),
+                    subject: AppLocalizations.of(
+                      context,
+                    )!.invoiceForBooking(booking.bookingNumber),
+                    message: AppLocalizations.of(
+                      context,
+                    )!.invoiceEmailMessage(booking.bookingNumber),
                   );
               if (!mounted) return;
               messenger.showSnackBar(
                 SnackBar(
                   content: Text(
-                    AppLocalizations.of(context)!.brokerInvoicesInvoiceEmailedFor(booking.bookingNumber),
+                    AppLocalizations.of(
+                      context,
+                    )!.brokerInvoicesInvoiceEmailedFor(booking.bookingNumber),
                   ),
                 ),
               );
             } catch (error) {
               if (!mounted) return;
-              messenger.showSnackBar(SnackBar(content: Text(userFacingError(error))));
+              messenger.showSnackBar(
+                SnackBar(content: Text(userFacingError(error))),
+              );
             }
           },
         );
@@ -135,8 +147,8 @@ class _BrokerInvoicesScreenState extends ConsumerState<BrokerInvoicesScreen> {
                     child: _EmptyState(
                       icon: AppIcons.receipt_long_rounded,
                       title: l10n.brokerInvoicesNoInvoiceReadyBookingsYet,
-                      subtitle:
-                          l10n.brokerInvoicesCompletedOrDeliveredBookingsWillAppearHere,
+                      subtitle: l10n
+                          .brokerInvoicesCompletedOrDeliveredBookingsWillAppearHere,
                     ),
                   ),
                 ],
@@ -175,52 +187,21 @@ class _BrokerInvoicesScreenState extends ConsumerState<BrokerInvoicesScreen> {
 }
 
 class _InvoicesHeader extends StatelessWidget {
-  _InvoicesHeader();
+  const _InvoicesHeader();
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Container(
-      width: double.infinity,
+    return Padding(
       padding: EdgeInsets.fromLTRB(
-        20,
-        MediaQuery.of(context).padding.top + 18,
-        20,
-        26,
+        16,
+        MediaQuery.of(context).padding.top + 8,
+        16,
+        0,
       ),
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [AppColors.brand, AppColors.brandBright],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(32),
-          bottomRight: Radius.circular(32),
-        ),
-      ),
-      child: Row(
-        children: [
-          IconButton(
-            onPressed: () => context.pop(),
-            icon: const Icon(
-              AppIcons.arrow_back_rounded,
-              color: Colors.white,
-              size: 24,
-            ),
-            padding: const EdgeInsets.all(8),
-            constraints: const BoxConstraints(),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            l10n.brokerInvoicesInvoices,
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ],
+      child: AppPageHeader(
+        title: l10n.brokerInvoicesInvoices,
+        onBack: () => context.pop(),
       ),
     );
   }
@@ -237,22 +218,19 @@ class _InvoiceBookingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final statusColor = _isCompleted
-        ? AppColors.brandInk
-        : AppColors.brand;
+    final statusColor = _isCompleted ? AppColors.brandInk : AppColors.brand;
     final statusBackground = _isCompleted
         ? AppColors.brandFill
         : AppColors.brandFill;
 
-
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppColors.line),
           boxShadow: [
             BoxShadow(
@@ -276,7 +254,10 @@ class _InvoiceBookingCard extends StatelessWidget {
                     color: AppColors.brandFill,
                     shape: BoxShape.circle,
                   ),
-                  child: Image.asset('packages/gadidost_core/assets/package.png', fit: BoxFit.contain),
+                  child: Image.asset(
+                    'packages/gadidost_core/assets/package.png',
+                    fit: BoxFit.contain,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -292,7 +273,7 @@ class _InvoiceBookingCard extends StatelessWidget {
                         style: const TextStyle(
                           color: AppColors.textPrimary,
                           fontSize: 14,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -355,7 +336,7 @@ class _InvoiceBookingCard extends StatelessWidget {
                         style: const TextStyle(
                           color: AppColors.textPrimary,
                           fontSize: 13,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -373,7 +354,7 @@ class _InvoiceBookingCard extends StatelessWidget {
                         style: const TextStyle(
                           color: AppColors.textPrimary,
                           fontSize: 13,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ],
@@ -406,7 +387,7 @@ class _InvoiceBookingCard extends StatelessWidget {
                     style: TextStyle(
                       color: statusColor,
                       fontSize: 12,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(width: 14),
@@ -501,79 +482,81 @@ class _InvoiceActionsSheet extends StatelessWidget {
         top: false,
         child: SingleChildScrollView(
           child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(28),
-        ),
-        padding: EdgeInsets.fromLTRB(18, 18, 18, 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 54,
-                height: 5,
-                decoration: BoxDecoration(
-                  color: AppColors.line,
-                  borderRadius: BorderRadius.circular(999),
-                ),
-              ),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
             ),
-            const SizedBox(height: 16),
-            Text(
-              booking.bookingNumber.isEmpty ? 'Invoice' : booking.bookingNumber,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w800,
-                color: AppColors.textPrimary,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              booking.packageName.isEmpty
-                  ? booking.material
-                  : booking.packageName,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
-            ),
-            SizedBox(height: 18),
-            SizedBox(
-              width: double.infinity,
-              height: 48,
-              child: FilledButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  onDownload();
-                },
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.accentBlue,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+            padding: EdgeInsets.fromLTRB(18, 18, 18, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 54,
+                    height: 5,
+                    decoration: BoxDecoration(
+                      color: AppColors.line,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
                   ),
                 ),
-                child: Text(l10n.brokerInvoicesFetchInvoice),
-              ),
-            ),
-            SizedBox(height: 10),
-            SizedBox(
-              width: double.infinity,
-              height: 48,
-              child: OutlinedButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  onEmail();
-                },
-                style: OutlinedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                const SizedBox(height: 16),
+                Text(
+                  booking.bookingNumber.isEmpty
+                      ? 'Invoice'
+                      : booking.bookingNumber,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
                   ),
                 ),
-                child: Text(l10n.brokerInvoicesEmailInvoice),
-              ),
+                const SizedBox(height: 8),
+                Text(
+                  booking.packageName.isEmpty
+                      ? booking.material
+                      : booking.packageName,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                SizedBox(height: 18),
+                SizedBox(
+                  width: double.infinity,
+                  height: 48,
+                  child: FilledButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      onDownload();
+                    },
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.accentBlue,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: Text(l10n.brokerInvoicesFetchInvoice),
+                  ),
+                ),
+                SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  height: 48,
+                  child: OutlinedButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      onEmail();
+                    },
+                    style: OutlinedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: Text(l10n.brokerInvoicesEmailInvoice),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
           ),
         ),
       ),
@@ -599,8 +582,8 @@ class _EmptyState extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         children: [
@@ -610,7 +593,7 @@ class _EmptyState extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
             ),
           ),

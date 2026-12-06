@@ -257,8 +257,7 @@ class _VehicleOptionTile extends StatelessWidget {
   }
 }
 
-/// Docked bottom navigation: full-width surface, icon + label per tab, and a
-/// short brand-green indicator on the top edge of the active tab.
+/// The client app's tabs on the shared [AppBottomBar].
 class ClientBottomBar extends StatelessWidget {
   const ClientBottomBar({
     super.key,
@@ -271,136 +270,23 @@ class ClientBottomBar extends StatelessWidget {
 
   /// Height of the bar above the system inset. Screens that scroll under the
   /// bar pad their content by this plus the bottom safe-area inset.
-  static const double barHeight = 60;
+  static const double barHeight = AppBottomBar.barHeight;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final items = <_ClientNavItem>[
-      _ClientNavItem(label: l10n.navHome, icon: LucideIcons.house),
-      _ClientNavItem(label: l10n.navActivity, icon: LucideIcons.receipt_text),
-      _ClientNavItem(label: 'Wallet', icon: LucideIcons.wallet),
-      _ClientNavItem(label: l10n.navProfile, icon: LucideIcons.circle_user),
-    ];
-    final selectedIndex = currentIndex.clamp(0, items.length - 1);
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: context.colors.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.07),
-            blurRadius: 16,
-            offset: const Offset(0, -2),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: barHeight,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final itemWidth = constraints.maxWidth / items.length;
-              const indicatorWidth = 44.0;
-              return Stack(
-                children: [
-                  AnimatedPositioned(
-                    duration: const Duration(milliseconds: 280),
-                    curve: Curves.easeOutCubic,
-                    top: 0,
-                    left:
-                        itemWidth * selectedIndex +
-                        (itemWidth - indicatorWidth) / 2,
-                    width: indicatorWidth,
-                    height: 3,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: AppColors.brand,
-                        borderRadius: const BorderRadius.vertical(
-                          bottom: Radius.circular(3),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Row(
-                    children: [
-                      for (var index = 0; index < items.length; index++)
-                        Expanded(
-                          child: _ClientBottomBarItem(
-                            item: items[index],
-                            selected: selectedIndex == index,
-                            onTap: () => onTap(index),
-                          ),
-                        ),
-                    ],
-                  ),
-                ],
-              );
-            },
-          ),
+    return AppBottomBar(
+      currentIndex: currentIndex,
+      onTap: onTap,
+      items: [
+        AppBottomBarItem(label: l10n.navHome, icon: LucideIcons.house),
+        AppBottomBarItem(
+          label: l10n.navActivity,
+          icon: LucideIcons.receipt_text,
         ),
-      ),
-    );
-  }
-}
-
-class _ClientNavItem {
-  const _ClientNavItem({required this.label, required this.icon});
-
-  final String label;
-  final IconData icon;
-}
-
-class _ClientBottomBarItem extends StatelessWidget {
-  const _ClientBottomBarItem({
-    required this.item,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final _ClientNavItem item;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = selected ? AppColors.brand : context.colors.textSecondary;
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: item.label,
-      excludeSemantics: true,
-      child: InkResponse(
-        onTap: () {
-          if (!selected) HapticFeedback.selectionClick();
-          onTap();
-        },
-        radius: 36,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(item.icon, size: 24, color: color),
-            const SizedBox(height: 4),
-            AnimatedDefaultTextStyle(
-              duration: const Duration(milliseconds: 180),
-              style: TextStyle(
-                fontFamily: 'Inter',
-                fontSize: 10,
-                height: 1.2,
-                fontWeight: FontWeight.w600,
-                color: color,
-              ),
-              child: Text(
-                item.label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ],
-        ),
-      ),
+        const AppBottomBarItem(label: 'Wallet', icon: LucideIcons.wallet),
+        AppBottomBarItem(label: l10n.navProfile, icon: LucideIcons.circle_user),
+      ],
     );
   }
 }

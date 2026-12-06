@@ -64,7 +64,7 @@ class BrokerShell extends ConsumerWidget {
     };
 
     return Theme(
-      data: AppTheme.light,
+      data: AppTheme.clientLight,
       child: Scaffold(
         extendBody: true,
         backgroundColor: AppColors.canvas,

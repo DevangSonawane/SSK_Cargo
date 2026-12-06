@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/widgets/app_page_header.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/network/api_client.dart';
 import 'package:gadidost_core/services/app_socket_service.dart';
 import 'package:gadidost_core/l10n/app_localizations.dart';
@@ -219,51 +221,17 @@ class _DriverPodWaitingScreenState
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
           children: [
-            Row(
-              children: [
-                InkWell(
-                  onTap: () => context.pop(),
-                  borderRadius: BorderRadius.circular(999),
-                  child: Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(999),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.06),
-                          blurRadius: 10,
-                          offset: const Offset(0, 3),
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      AppIcons.arrow_back_rounded,
-                      size: 20,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Text(
-                    l10n.podWaitingTitle,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                ),
-              ],
+            AppPageHeader(
+              title: l10n.podWaitingTitle,
+              onBack: () => context.pop(),
             ),
             const SizedBox(height: 24),
             Container(
               padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: AppColors.divider),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: AppSpace.cardShadow,
               ),
               child: Column(
                 children: [
@@ -291,7 +259,7 @@ class _DriverPodWaitingScreenState
                       l10n.podWaitingRejectedTitle,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -314,14 +282,14 @@ class _DriverPodWaitingScreenState
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.brand,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                         child: Text(
                           l10n.podWaitingUploadNew,
                           style: TextStyle(
                             color: Colors.white,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -344,7 +312,7 @@ class _DriverPodWaitingScreenState
                     Text(
                       l10n.podWaitingCouldNotComplete,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -368,14 +336,14 @@ class _DriverPodWaitingScreenState
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.brand,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                         child: Text(
                           l10n.podWaitingTryAgain,
                           style: TextStyle(
                             color: Colors.white,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -401,7 +369,7 @@ class _DriverPodWaitingScreenState
                           : l10n.podWaitingWaitingReview,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 8),

@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/widgets/app_page_header.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -89,7 +91,7 @@ class BrokerAnalyticsScreen extends ConsumerWidget {
                               l10n.brokerAnalyticsTripHistory,
                               style: Theme.of(context).textTheme.titleLarge
                                   ?.copyWith(
-                                    fontWeight: FontWeight.w900,
+                                    fontWeight: FontWeight.w700,
                                     fontSize: 20,
                                     color: AppColors.textPrimary,
                                   ),
@@ -102,7 +104,7 @@ class BrokerAnalyticsScreen extends ConsumerWidget {
                             ),
                             decoration: BoxDecoration(
                               color: Colors.white,
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(12),
                               boxShadow: [
                                 BoxShadow(
                                   color: Color(0x0D10245B),
@@ -120,10 +122,12 @@ class BrokerAnalyticsScreen extends ConsumerWidget {
                                 ),
                                 SizedBox(width: 6),
                                 Text(
-                                  AppLocalizations.of(context)!.brokerAnalyticsFilter,
+                                  AppLocalizations.of(
+                                    context,
+                                  )!.brokerAnalyticsFilter,
                                   style: TextStyle(
                                     color: AppColors.brand,
-                                    fontWeight: FontWeight.w800,
+                                    fontWeight: FontWeight.w700,
                                   ),
                                 ),
                               ],
@@ -135,9 +139,12 @@ class BrokerAnalyticsScreen extends ConsumerWidget {
                       if (tripHistory.isEmpty)
                         _EmptyState(
                           icon: AppIcons.timeline_rounded,
-                          title: AppLocalizations.of(context)!.brokerAnalyticsNoTripHistoryYet,
-                          subtitle:
-                              AppLocalizations.of(context)!.brokerAnalyticsCompletedSettlementsWillAppearHereOnceTrips,
+                          title: AppLocalizations.of(
+                            context,
+                          )!.brokerAnalyticsNoTripHistoryYet,
+                          subtitle: AppLocalizations.of(
+                            context,
+                          )!.brokerAnalyticsCompletedSettlementsWillAppearHereOnceTrips,
                         )
                       else
                         ...tripHistory.asMap().entries.expand(
@@ -167,72 +174,17 @@ class _AnalyticsHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Container(
-      width: double.infinity,
+    return Padding(
       padding: EdgeInsets.fromLTRB(
-        20,
-        MediaQuery.of(context).padding.top + 18,
-        20,
-        26,
+        16,
+        MediaQuery.of(context).padding.top + 8,
+        16,
+        0,
       ),
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [AppColors.brand, AppColors.brandBright],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(28),
-          bottomRight: Radius.circular(28),
-        ),
-      ),
-      child: Row(
-        children: [
-          IconButton(
-            onPressed: onBack ?? () => Navigator.of(context).maybePop(),
-            icon: const Icon(
-              AppIcons.arrow_back_rounded,
-              color: Colors.white,
-              size: 24,
-            ),
-            padding: const EdgeInsets.all(8),
-            constraints: const BoxConstraints(),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.brokerAnalyticsAnalytics,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                SizedBox(height: 3),
-                Text(
-                  l10n.brokerAnalyticsTrackYourEarningsAndTripHistory,
-                  style: TextStyle(color: Color(0xE6FFFFFF), fontSize: 13),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            width: 48,
-            height: 48,
-            decoration: const BoxDecoration(
-              color: Color(0x26FFFFFF),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              AppIcons.calendar_month_outlined,
-              color: Colors.white,
-              size: 24,
-            ),
-          ),
-        ],
+      child: AppPageHeader(
+        title: l10n.brokerAnalyticsAnalytics,
+        subtitle: l10n.brokerAnalyticsTrackYourEarningsAndTripHistory,
+        onBack: onBack,
       ),
     );
   }
@@ -301,7 +253,7 @@ class _MetricCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 16, 14, 12),
       decoration: BoxDecoration(
         color: accent.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: accent.withValues(alpha: 0.12)),
       ),
       child: Stack(
@@ -335,7 +287,7 @@ class _MetricCard extends StatelessWidget {
               Text(
                 value,
                 style: TextStyle(
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: accent,
                   fontSize: 24,
                 ),
@@ -410,7 +362,7 @@ class _SettlementMiniCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.line),
         boxShadow: [
           BoxShadow(
@@ -426,7 +378,7 @@ class _SettlementMiniCard extends StatelessWidget {
           Text(
             settlement.bookingNumber,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
               fontSize: 16,
             ),
@@ -442,7 +394,9 @@ class _SettlementMiniCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            l10n.brokerAnalyticsNetEarnings(settlement.netEarnings.toStringAsFixed(0)),
+            l10n.brokerAnalyticsNetEarnings(
+              settlement.netEarnings.toStringAsFixed(0),
+            ),
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: AppColors.brand,
               fontWeight: FontWeight.w700,
@@ -477,8 +431,8 @@ class _EmptyState extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         children: [
@@ -488,7 +442,7 @@ class _EmptyState extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
             ),
           ),

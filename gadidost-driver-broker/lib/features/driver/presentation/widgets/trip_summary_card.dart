@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/l10n/app_localizations.dart';
 import 'package:gadidost_driver_broker/features/driver/data/driver_dashboard_models.dart';
 import 'package:gadidost_driver_broker/features/driver/presentation/widgets/driver_currency.dart';
@@ -80,18 +81,17 @@ class TripSummaryCard extends StatelessWidget {
 
     return Material(
       color: Colors.transparent,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.fromLTRB(16, 13, 14, 13),
           decoration: BoxDecoration(
             color: AppColors.surface,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.divider),
-            boxShadow: AppShadows.card,
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: AppSpace.cardShadow,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -145,7 +145,7 @@ class TripSummaryCard extends StatelessWidget {
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(
                                 color: AppColors.textHeading,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                               ),
                         ),
                         const SizedBox(height: 10),
@@ -156,7 +156,7 @@ class TripSummaryCard extends StatelessWidget {
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(
                                 color: AppColors.textHeading,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                               ),
                         ),
                       ],
@@ -187,7 +187,7 @@ class TripSummaryCard extends StatelessWidget {
                       color: isCancelled
                           ? AppColors.textTertiary
                           : AppColors.textPrimary,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       fontSize: 19,
                     ),
                   ),
@@ -233,7 +233,7 @@ class _StatusChip extends StatelessWidget {
         style: TextStyle(
           color: textColor,
           fontSize: 10.5,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );

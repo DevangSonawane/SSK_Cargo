@@ -18,6 +18,7 @@ import 'package:gadidost_core/theme/app_icons.dart';
 
 import 'package:gadidost_core/services/app_socket_service.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_driver_broker/features/driver/data/driver_dashboard_models.dart';
 import 'package:gadidost_driver_broker/core/widgets/kyc_gate_dialog.dart';
 import 'package:gadidost_core/l10n/app_localizations.dart';
@@ -117,7 +118,7 @@ class _PartLoadInboxListState extends ConsumerState<PartLoadInboxList> {
         context: context,
         builder: (dialogContext) => AlertDialog(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(12),
           ),
           title: const Text('Decline this part-load request?'),
           content: const Text(
@@ -169,9 +170,9 @@ class _PartLoadInboxListState extends ConsumerState<PartLoadInboxList> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(userFacingError(e))),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(userFacingError(e))));
       }
       ref.invalidate(partLoadInboxProvider);
     } finally {
@@ -233,7 +234,8 @@ class _PartLoadInboxListState extends ConsumerState<PartLoadInboxList> {
           final empty = _PartLoadEmptyStateCard(
             icon: AppIcons.inbox_rounded,
             title: 'No shared-load requests',
-            subtitle: 'New requests appear here instantly once a client picks your truck.',
+            subtitle:
+                'New requests appear here instantly once a client picks your truck.',
           );
           if (widget.embedded) return empty;
           return RefreshIndicator(
@@ -310,9 +312,8 @@ class _PartLoadEmptyStateCard extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.divider),
-        boxShadow: AppShadows.card,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         children: [
@@ -329,7 +330,7 @@ class _PartLoadEmptyStateCard extends StatelessWidget {
           Text(
             title,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
             ),
           ),
@@ -337,8 +338,10 @@ class _PartLoadEmptyStateCard extends StatelessWidget {
           Text(
             subtitle,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyMedium
-                ?.copyWith(color: AppColors.textSecondary, height: 1.4),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: AppColors.textSecondary,
+              height: 1.4,
+            ),
           ),
         ],
       ),
@@ -382,8 +385,7 @@ class _PartLoadRequestTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: AppColors.divider),
-        boxShadow: AppShadows.card,
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -431,7 +433,7 @@ class _PartLoadRequestTile extends StatelessWidget {
                                 style: Theme.of(context).textTheme.labelSmall
                                     ?.copyWith(
                                       color: AppColors.brand,
-                                      fontWeight: FontWeight.w800,
+                                      fontWeight: FontWeight.w700,
                                       fontSize: 10,
                                     ),
                               ),
@@ -447,7 +449,7 @@ class _PartLoadRequestTile extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ],
@@ -460,7 +462,7 @@ class _PartLoadRequestTile extends StatelessWidget {
                     request.amount.isNotEmpty ? '₹${request.amount}' : '—',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   if (dateLabel.isNotEmpty) ...[
@@ -554,7 +556,7 @@ class _PartLoadRequestTile extends StatelessWidget {
                       foregroundColor: AppColors.textOnBrand,
                       padding: const EdgeInsets.symmetric(vertical: 13),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                   ),
@@ -570,7 +572,7 @@ class _PartLoadRequestTile extends StatelessWidget {
                       side: const BorderSide(color: AppColors.dangerBorder),
                       padding: const EdgeInsets.symmetric(vertical: 13),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                   ),
@@ -633,8 +635,9 @@ class _PartLoadRequestTile extends StatelessWidget {
                         : request.clientName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodySmall
-                        ?.copyWith(color: AppColors.textSecondary),
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ),
               ],
@@ -681,7 +684,7 @@ class _PartLoadInfoTile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: AppColors.fillSubtle,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -697,7 +700,7 @@ class _PartLoadInfoTile extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: AppColors.textTertiary,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     fontSize: 10,
                   ),
                 ),
@@ -711,7 +714,7 @@ class _PartLoadInfoTile extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
               color: AppColors.textPrimary,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
@@ -741,9 +744,8 @@ class _PartLoadRoutePoint extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.divider),
-        boxShadow: AppShadows.card,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -763,7 +765,7 @@ class _PartLoadRoutePoint extends StatelessWidget {
                 label,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -775,7 +777,7 @@ class _PartLoadRoutePoint extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: AppColors.textPrimary,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               height: 1.2,
             ),
           ),

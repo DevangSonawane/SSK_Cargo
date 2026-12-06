@@ -10,6 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_driver_broker/core/widgets/upi_qr_code.dart';
 import 'package:gadidost_core/network/api_client.dart';
 import 'package:gadidost_core/services/app_socket_service.dart';
@@ -922,7 +923,7 @@ class _DriverDeliveryCompletionFlowScreenState
           _bookingRef,
           style: Theme.of(
             context,
-          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
         ),
       ),
       body: SafeArea(
@@ -935,7 +936,7 @@ class _DriverDeliveryCompletionFlowScreenState
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: AppColors.divider),
                       boxShadow: [
                         BoxShadow(
@@ -1005,7 +1006,7 @@ class _DriverDeliveryCompletionFlowScreenState
           textAlign: TextAlign.center,
           style: Theme.of(
             context,
-          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900),
+          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
         ),
         if (_dropLocation.isNotEmpty) ...[
           const SizedBox(height: 6),
@@ -1038,7 +1039,7 @@ class _DriverDeliveryCompletionFlowScreenState
           'Upload Proof of Delivery',
           style: Theme.of(
             context,
-          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 4),
         Text(
@@ -1053,7 +1054,7 @@ class _DriverDeliveryCompletionFlowScreenState
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: AppColors.dangerFill,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.dangerBorder),
             ),
             child: Row(
@@ -1072,7 +1073,7 @@ class _DriverDeliveryCompletionFlowScreenState
                       Text(
                         'The customer rejected your last upload',
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.dangerText,
                         ),
                       ),
@@ -1146,7 +1147,7 @@ class _DriverDeliveryCompletionFlowScreenState
               backgroundColor: AppColors.brand,
               disabledBackgroundColor: AppColors.brand.withValues(alpha: 0.4),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(12),
               ),
             ),
             child: _uploading
@@ -1162,7 +1163,7 @@ class _DriverDeliveryCompletionFlowScreenState
                     'Submit Photos/Videos',
                     style: TextStyle(
                       color: Colors.white,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       fontSize: 16,
                     ),
                   ),
@@ -1189,7 +1190,7 @@ class _DriverDeliveryCompletionFlowScreenState
           'Collect Payment',
           style: Theme.of(
             context,
-          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 4),
         Text(
@@ -1205,7 +1206,7 @@ class _DriverDeliveryCompletionFlowScreenState
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             color: AppColors.fillSubtle,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: AppColors.divider),
           ),
           child: Column(
@@ -1224,7 +1225,7 @@ class _DriverDeliveryCompletionFlowScreenState
                 _money(amount),
                 style: Theme.of(
                   context,
-                ).textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w900),
+                ).textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w700),
               ),
             ],
           ),
@@ -1298,7 +1299,7 @@ class _DriverDeliveryCompletionFlowScreenState
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: AppColors.warningFill,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.warningBorder),
             ),
             child: Text(
@@ -1317,7 +1318,7 @@ class _DriverDeliveryCompletionFlowScreenState
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.brand,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
               child: Text(
@@ -1328,7 +1329,7 @@ class _DriverDeliveryCompletionFlowScreenState
                       )!.deliveryFlowPaymentReceivedViaUpi,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),
@@ -1345,14 +1346,14 @@ class _DriverDeliveryCompletionFlowScreenState
               foregroundColor: AppColors.textPrimary,
               side: const BorderSide(color: AppColors.line),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(12),
               ),
             ),
             child: Text(
               _collectingPayment
                   ? AppLocalizations.of(context)!.deliveryFlowRecording
                   : AppLocalizations.of(context)!.deliveryFlowCollectCash,
-              style: const TextStyle(fontWeight: FontWeight.w800),
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
         ),
@@ -1366,7 +1367,7 @@ class _DriverDeliveryCompletionFlowScreenState
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: AppColors.brandTint,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -1379,7 +1380,7 @@ class _DriverDeliveryCompletionFlowScreenState
               )!.deliveryFlowPaymentVerifiedByRazorpay,
               style: const TextStyle(
                 color: AppColors.brand,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],
@@ -1441,7 +1442,7 @@ class _DriverDeliveryCompletionFlowScreenState
             textAlign: TextAlign.center,
             style: Theme.of(
               context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 6),
           Text(
@@ -1459,14 +1460,14 @@ class _DriverDeliveryCompletionFlowScreenState
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.brand,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
               child: const Text(
                 'Back to Trips',
                 style: TextStyle(
                   color: Colors.white,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),
@@ -1495,7 +1496,7 @@ class _DriverDeliveryCompletionFlowScreenState
             'Proof of delivery rejected',
             style: Theme.of(
               context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 6),
           Text(
@@ -1516,14 +1517,14 @@ class _DriverDeliveryCompletionFlowScreenState
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.brand,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
               child: const Text(
                 'Upload New Photos',
                 style: TextStyle(
                   color: Colors.white,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),
@@ -1552,7 +1553,7 @@ class _DriverDeliveryCompletionFlowScreenState
             'Couldn\'t complete the trip',
             style: Theme.of(
               context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 6),
           Text(
@@ -1575,14 +1576,14 @@ class _DriverDeliveryCompletionFlowScreenState
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.brand,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
               child: const Text(
                 'Try Again',
                 style: TextStyle(
                   color: Colors.white,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),
@@ -1613,7 +1614,7 @@ class _DriverDeliveryCompletionFlowScreenState
               : 'Waiting for the customer to review',
           style: Theme.of(
             context,
-          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 6),
         Text(
@@ -1785,7 +1786,7 @@ class _ExistingTile extends StatelessWidget {
       width: 104,
       height: 104,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(12),
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -1853,7 +1854,7 @@ class _NewTile extends StatelessWidget {
       width: 104,
       height: 104,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(12),
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -1965,11 +1966,11 @@ class _AddTile extends StatelessWidget {
                 ),
               )
             : null,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(12),
         child: Container(
           decoration: BoxDecoration(
             color: AppColors.fillSubtle,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: AppColors.brandBorder),
           ),
           child: const Column(
@@ -1982,7 +1983,7 @@ class _AddTile extends StatelessWidget {
                 style: TextStyle(
                   color: AppColors.brand,
                   fontSize: 11,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -2053,8 +2054,8 @@ class _QrFrame extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.divider),
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: AppSpace.cardShadow,
           ),
           child: child,
         ),

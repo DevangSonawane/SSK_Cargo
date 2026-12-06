@@ -8,6 +8,8 @@ import 'package:go_router/go_router.dart';
 import 'package:gadidost_core/network/api_client.dart';
 import 'package:gadidost_core/providers/driver_tracking_state_provider.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/widgets/empty_state_view.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_driver_broker/core/widgets/kyc_gate_dialog.dart';
 import 'package:gadidost_core/l10n/app_localizations.dart';
 import 'package:gadidost_core/features/auth/presentation/controllers/auth_controller.dart';
@@ -529,72 +531,48 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
       top: false,
       child: SingleChildScrollView(
         // Bottom clearance for the floating DriverBottomBar (extendBody shell).
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 96),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 4),
-            Center(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    l10n.driverHomeOffline,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      color: isOnline
-                          ? AppColors.textTertiary
-                          : AppColors.dangerText,
-                    ),
+            _OnlineStatusCard(
+              isOnline: isOnline,
+              label: isOnline ? l10n.driverHomeOnline : l10n.driverHomeOffline,
+              message: isOnline ? null : l10n.goOnlineToReceiveRequests,
+              toggle: Tooltip(
+                message: hasActiveTrip && isOnline
+                    ? l10n.driverHomeCantGoOffline
+                    : isOnline
+                    ? l10n.driverHomeToggleOffline
+                    : l10n.driverHomeToggleOnline,
+                child: Switch(
+                  value: isOnline,
+                  onChanged: (isOnline && hasActiveTrip)
+                      ? null
+                      : (value) {
+                          if (!value && hasActiveTrip) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  l10n.driverHomeCannotGoOfflineSnack,
+                                ),
+                              ),
+                            );
+                            return;
+                          }
+                          ref.read(driverOnlineProvider.notifier).state = value;
+                          // Best-effort: tell the server too, so brokers /
+                          // clients stop seeing a stale `available` after
+                          // the driver goes offline. Never blocks the UI.
+                          unawaited(_syncOnlineStatus(value));
+                        },
+                  activeThumbColor: AppColors.brand,
+                  activeTrackColor: AppColors.brand.withValues(alpha: 0.35),
+                  inactiveThumbColor: AppColors.surface,
+                  inactiveTrackColor: AppColors.dangerIcon.withValues(
+                    alpha: 0.35,
                   ),
-                  const SizedBox(width: 10),
-                  Tooltip(
-                    message: hasActiveTrip && isOnline
-                        ? l10n.driverHomeCantGoOffline
-                        : isOnline
-                        ? l10n.driverHomeToggleOffline
-                        : l10n.driverHomeToggleOnline,
-                    child: Switch(
-                      value: isOnline,
-                      onChanged: (isOnline && hasActiveTrip)
-                          ? null
-                          : (value) {
-                              if (!value && hasActiveTrip) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      l10n.driverHomeCannotGoOfflineSnack,
-                                    ),
-                                  ),
-                                );
-                                return;
-                              }
-                              ref.read(driverOnlineProvider.notifier).state =
-                                  value;
-                              // Best-effort: tell the server too, so brokers /
-                              // clients stop seeing a stale `available` after
-                              // the driver goes offline. Never blocks the UI.
-                              unawaited(_syncOnlineStatus(value));
-                            },
-                      activeThumbColor: AppColors.brand,
-                      activeTrackColor: AppColors.brand.withValues(alpha: 0.35),
-                      inactiveThumbColor: AppColors.surface,
-                      inactiveTrackColor: AppColors.dangerIcon.withValues(
-                        alpha: 0.35,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Text(
-                    l10n.driverHomeOnline,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      color: isOnline
-                          ? AppColors.brand
-                          : AppColors.textTertiary,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
             if (hasActiveTrip) ...[
@@ -602,13 +580,12 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 12,
+                  horizontal: 12,
+                  vertical: 10,
                 ),
                 decoration: BoxDecoration(
                   color: AppColors.brandFill,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.divider),
+                  borderRadius: BorderRadius.circular(AppSpace.buttonRadius),
                 ),
                 child: Text(
                   l10n.driverHomeActiveTripLocksOnline,
@@ -636,18 +613,13 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
                     _toggleAcceptingLoads(assignedTruck),
               ),
             ],
-            const SizedBox(height: 12),
-            const Divider(height: 1, thickness: 1, color: AppColors.divider),
-            const SizedBox(height: 12),
+            const SizedBox(height: 20),
             Row(
               children: [
                 Expanded(
                   child: Text(
                     l10n.deliveries,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w800,
-                    ),
+                    style: AppType.screenTitle(context),
                   ),
                 ),
                 IconButton(
@@ -675,10 +647,7 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
             else ...[
               Text(
                 'Respond within 2 minutes — after that your broker can act on your behalf.',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.textTertiary,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: AppType.body(context),
               ),
               const SizedBox(height: 12),
               requestsAsync.when(
@@ -745,7 +714,7 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
                           style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(
                                 color: AppColors.textPrimary,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                               ),
                         ),
                         const SizedBox(height: 12),
@@ -783,6 +752,73 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Porter-style status card: dot + Online / Offline, a short hint, and the
+/// switch on the right.
+class _OnlineStatusCard extends StatelessWidget {
+  const _OnlineStatusCard({
+    required this.isOnline,
+    required this.label,
+    required this.message,
+    required this.toggle,
+  });
+
+  final bool isOnline;
+  final String label;
+  final String? message;
+  final Widget toggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = isOnline ? AppColors.brand : AppColors.dangerText;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(AppSpace.card, 10, 6, 10),
+      decoration: BoxDecoration(
+        color: context.colors.surface,
+        borderRadius: BorderRadius.circular(AppSpace.cardRadius),
+        boxShadow: AppSpace.cardShadow,
+      ),
+      child: Row(
+        children: [
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              color: color,
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(color: color.withValues(alpha: 0.3), blurRadius: 6),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: AppType.title(context).copyWith(color: color),
+                ),
+                if (message != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    message!,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppType.body(context),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          toggle,
+        ],
       ),
     );
   }
@@ -831,7 +867,7 @@ class _TruckModeCard extends StatelessWidget {
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
             color: AppColors.fillSubtle,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: AppColors.divider),
           ),
           child: Row(
@@ -909,7 +945,7 @@ class _TruckModeCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 textStyle: textTheme.labelLarge?.copyWith(
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   fontSize: 13,
                 ),
               ),
@@ -988,7 +1024,7 @@ class _TruckModeOptionBox extends StatelessWidget {
                       color: selected
                           ? AppColors.textPrimary
                           : AppColors.textSecondary,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       fontSize: 12.5,
                       height: 1.15,
                     ),
@@ -1042,43 +1078,12 @@ class _EmptyStateCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.divider),
-        boxShadow: AppShadows.card,
+        color: context.colors.surface,
+        borderRadius: BorderRadius.circular(AppSpace.cardRadius),
+        boxShadow: AppSpace.cardShadow,
       ),
-      child: Column(
-        children: [
-          Container(
-            width: 72,
-            height: 72,
-            decoration: const BoxDecoration(
-              color: AppColors.fillSubtle,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: AppColors.textTertiary, size: 34),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            title,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-              color: AppColors.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            subtitle,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: AppColors.textSecondary,
-              height: 1.4,
-            ),
-          ),
-        ],
-      ),
+      child: EmptyStateView(icon: icon, title: title, message: subtitle),
     );
   }
 }
@@ -1111,8 +1116,7 @@ class _DeliveryOrderCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: AppColors.divider),
-        boxShadow: AppShadows.card,
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1136,7 +1140,7 @@ class _DeliveryOrderCard extends StatelessWidget {
                       request.displayRef,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     if (request.isPartLoad) ...[
@@ -1150,7 +1154,7 @@ class _DeliveryOrderCard extends StatelessWidget {
                 formatDriverCurrency(amount),
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -1180,7 +1184,7 @@ class _DeliveryOrderCard extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: AppColors.warningFill,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: AppColors.warningBorder),
               ),
               child: Text(
@@ -1286,8 +1290,7 @@ class _DriverRequestCardState extends State<_DriverRequestCard> {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: AppColors.divider),
-        boxShadow: AppShadows.card,
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1303,7 +1306,7 @@ class _DriverRequestCardState extends State<_DriverRequestCard> {
                       request.displayRef,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     if (request.isPartLoad) ...[
@@ -1336,7 +1339,7 @@ class _DriverRequestCardState extends State<_DriverRequestCard> {
                   formatDriverCurrency(amount),
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: AppColors.brand,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -1376,7 +1379,7 @@ class _DriverRequestCardState extends State<_DriverRequestCard> {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: AppColors.warningFill,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: AppColors.warningBorder),
               ),
               child: Text(
@@ -1461,7 +1464,7 @@ class _BrokerAssignedActions extends StatelessWidget {
                   side: const BorderSide(color: AppColors.dangerBorder),
                   padding: const EdgeInsets.symmetric(vertical: 13),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
               ),
@@ -1486,7 +1489,7 @@ class _BrokerAssignedActions extends StatelessWidget {
                   foregroundColor: AppColors.textOnBrand,
                   padding: const EdgeInsets.symmetric(vertical: 13),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
               ),
@@ -1513,7 +1516,7 @@ class _DriverPartLoadBadge extends StatelessWidget {
         'Part Truck',
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
           color: AppColors.brand,
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w700,
           fontSize: 10,
         ),
       ),
@@ -1543,7 +1546,7 @@ class _DriverPartLoadNotice extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.brandFill,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.brandBorder),
       ),
       child: Text(
@@ -1573,7 +1576,7 @@ class _BrokerAssignedNotice extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.brandTint,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.brandBorder),
       ),
       child: Row(
@@ -1593,7 +1596,7 @@ class _BrokerAssignedNotice extends StatelessWidget {
                     )!.driverHomeBrokerAssignedNotice,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: AppColors.brand,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 height: 1.35,
               ),
             ),
@@ -1625,9 +1628,8 @@ class _RoutePointCard extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.divider),
-        boxShadow: AppShadows.card,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1647,7 +1649,7 @@ class _RoutePointCard extends StatelessWidget {
                 label,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -1663,7 +1665,7 @@ class _RoutePointCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: AppColors.textPrimary,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               height: 1.2,
             ),
           ),

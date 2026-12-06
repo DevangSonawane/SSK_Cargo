@@ -232,7 +232,7 @@ class _DriverThankYouScreenState extends ConsumerState<DriverThankYouScreen> {
                         AppLocalizations.of(context)!.thankYouTripCompleted,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: AppColors.textPrimary,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ],
@@ -302,7 +302,7 @@ class _DriverThankYouScreenState extends ConsumerState<DriverThankYouScreen> {
                           style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(
                                 color: AppColors.textPrimary,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w700,
                               ),
                         ),
                         const SizedBox(height: 4),
@@ -331,7 +331,7 @@ class _DriverThankYouScreenState extends ConsumerState<DriverThankYouScreen> {
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(12),
                 boxShadow: AppShadows.float,
               ),
               child: Column(
@@ -353,7 +353,7 @@ class _DriverThankYouScreenState extends ConsumerState<DriverThankYouScreen> {
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(
                                 color: AppColors.textPrimary,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                                 fontSize: 12,
                               ),
                         ),
@@ -372,7 +372,7 @@ class _DriverThankYouScreenState extends ConsumerState<DriverThankYouScreen> {
                           style: TextStyle(
                             color: AppColors.brand,
                             fontSize: 11,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -387,14 +387,14 @@ class _DriverThankYouScreenState extends ConsumerState<DriverThankYouScreen> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.brand,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                       child: Text(
                         AppLocalizations.of(context)!.thankYouBackToTrips,
                         style: TextStyle(
                           color: Colors.white,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           fontSize: 16,
                         ),
                       ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -34,18 +35,12 @@ class _VehiclesHeader extends StatelessWidget {
         children: [
           Text(
             l10n.brokerVehiclesVehicles,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              color: AppColors.textPrimary,
-              fontWeight: FontWeight.w900,
-            ),
+            style: AppType.screenTitle(context),
           ),
-          SizedBox(height: 4),
+          SizedBox(height: 2),
           Text(
             l10n.brokerVehiclesManageYourFleetAndTruckAvailability,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: AppColors.textSecondary,
-              fontWeight: FontWeight.w700,
-            ),
+            style: AppType.body(context),
           ),
           SizedBox(height: 14),
           Container(
@@ -104,7 +99,11 @@ class _BrokerVehiclesScreenState extends ConsumerState<BrokerVehiclesScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(AppLocalizations.of(context)!.brokerVehiclesRemoveTruck),
-        content: Text(AppLocalizations.of(context)!.brokerVehiclesRemoveFromYourFleet(vehicle.plateNumber)),
+        content: Text(
+          AppLocalizations.of(
+            context,
+          )!.brokerVehiclesRemoveFromYourFleet(vehicle.plateNumber),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
@@ -132,9 +131,13 @@ class _BrokerVehiclesScreenState extends ConsumerState<BrokerVehiclesScreen> {
       ref.invalidate(brokerTrucksProvider(BrokerVehiclesScreen._query));
       ref.invalidate(brokerVehiclesProvider);
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.brokerVehiclesTruckRemoved)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.brokerVehiclesTruckRemoved,
+          ),
+        ),
+      );
     } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -233,7 +236,7 @@ class _BrokerVehiclesScreenState extends ConsumerState<BrokerVehiclesScreen> {
                         l10n.brokerVehiclesYourFleet,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           color: AppColors.textPrimary,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       const Spacer(),
@@ -302,7 +305,7 @@ class _BrokerVehiclesScreenState extends ConsumerState<BrokerVehiclesScreen> {
                           style: Theme.of(context).textTheme.titleLarge
                               ?.copyWith(
                                 color: AppColors.textPrimary,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                               ),
                         ),
                         const SizedBox(width: 8),
@@ -320,7 +323,11 @@ class _BrokerVehiclesScreenState extends ConsumerState<BrokerVehiclesScreen> {
                             context.push('/broker/vehicles/add');
                           },
                           icon: const Icon(AppIcons.add),
-                          label: Text(AppLocalizations.of(context)!.brokerVehiclesAddTruck),
+                          label: Text(
+                            AppLocalizations.of(
+                              context,
+                            )!.brokerVehiclesAddTruck,
+                          ),
                           style: FilledButton.styleFrom(
                             backgroundColor: AppColors.brand,
                             padding: const EdgeInsets.symmetric(
@@ -336,8 +343,12 @@ class _BrokerVehiclesScreenState extends ConsumerState<BrokerVehiclesScreen> {
                     if (visibleVehicles.isEmpty)
                       _FleetEmptyState(
                         icon: AppIcons.local_shipping_outlined,
-                        title: AppLocalizations.of(context)!.brokerVehiclesNoMatchingVehicles,
-                        subtitle: AppLocalizations.of(context)!.brokerVehiclesTryADifferentSearchOrAddA,
+                        title: AppLocalizations.of(
+                          context,
+                        )!.brokerVehiclesNoMatchingVehicles,
+                        subtitle: AppLocalizations.of(
+                          context,
+                        )!.brokerVehiclesTryADifferentSearchOrAddA,
                       )
                     else
                       ...visibleVehicles.asMap().entries.expand(
@@ -403,7 +414,7 @@ class _FleetEmptyState extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
             ),
           ),
@@ -465,7 +476,7 @@ class _TruckActionDialog extends StatelessWidget {
                 height: 54,
                 decoration: BoxDecoration(
                   color: AppColors.brandFill,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
                   AppIcons.local_shipping_rounded,
@@ -480,13 +491,11 @@ class _TruckActionDialog extends StatelessWidget {
                   children: [
                     Text(
                       vehicle.plateNumber.isEmpty
-                          ? vehicle.labelDisplay(
-                              AppLocalizations.of(context)!,
-                            )
+                          ? vehicle.labelDisplay(AppLocalizations.of(context)!)
                           : vehicle.plateNumber,
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 5),
@@ -508,7 +517,7 @@ class _TruckActionDialog extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: AppColors.fillSubtle,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.line),
             ),
             child: Column(
@@ -576,7 +585,9 @@ class _TruckActionDialog extends StatelessWidget {
           TextButton.icon(
             onPressed: onRemove,
             icon: const Icon(AppIcons.delete_outline_rounded),
-            label: Text(AppLocalizations.of(context)!.brokerVehiclesRemoveTruck),
+            label: Text(
+              AppLocalizations.of(context)!.brokerVehiclesRemoveTruck,
+            ),
             style: TextButton.styleFrom(
               foregroundColor: AppColors.dangerIcon,
               padding: const EdgeInsets.symmetric(vertical: 12),
@@ -604,13 +615,13 @@ class _TruckDialogAction extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(15),
+      borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(12),
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: AppColors.line),
           ),
           child: Column(
@@ -623,7 +634,7 @@ class _TruckDialogAction extends StatelessWidget {
                 style: const TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: 11,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -664,7 +675,7 @@ class _TruckSummaryRow extends StatelessWidget {
               style: TextStyle(
                 color: danger ? AppColors.dangerIcon : AppColors.textPrimary,
                 fontSize: 12,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -694,7 +705,7 @@ class _VehicleStatusPill extends StatelessWidget {
         style: TextStyle(
           color: color,
           fontSize: 11,
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );

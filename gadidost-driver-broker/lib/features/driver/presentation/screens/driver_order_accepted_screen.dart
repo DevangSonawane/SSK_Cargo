@@ -11,6 +11,7 @@ import 'package:gadidost_core/network/api_client.dart';
 import 'package:gadidost_core/providers/driver_tracking_state_provider.dart';
 import 'package:gadidost_core/services/app_socket_service.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_driver_broker/core/utils/negotiation_timer.dart';
 import 'package:gadidost_driver_broker/core/widgets/kyc_gate_dialog.dart';
 import 'package:gadidost_driver_broker/core/widgets/map_route_card.dart';
@@ -407,7 +408,7 @@ class _DriverOrderAcceptedScreenState
                   child: Container(
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withValues(alpha: 0.18),
@@ -450,7 +451,7 @@ class _DriverOrderAcceptedScreenState
                           textAlign: TextAlign.center,
                           style: Theme.of(overlayContext).textTheme.titleLarge
                               ?.copyWith(
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                                 color: AppColors.textPrimary,
                               ),
                         ),
@@ -493,13 +494,13 @@ class _DriverOrderAcceptedScreenState
                                     vertical: 14,
                                   ),
                                   shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(16),
+                                    borderRadius: BorderRadius.circular(12),
                                   ),
                                 ),
                                 child: Text(
                                   l10n.reject,
                                   style: const TextStyle(
-                                    fontWeight: FontWeight.w800,
+                                    fontWeight: FontWeight.w700,
                                   ),
                                 ),
                               ),
@@ -529,7 +530,7 @@ class _DriverOrderAcceptedScreenState
                                     vertical: 14,
                                   ),
                                   shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(16),
+                                    borderRadius: BorderRadius.circular(12),
                                   ),
                                 ),
                                 child: _submitting
@@ -544,7 +545,7 @@ class _DriverOrderAcceptedScreenState
                                     : Text(
                                         l10n.accept,
                                         style: const TextStyle(
-                                          fontWeight: FontWeight.w800,
+                                          fontWeight: FontWeight.w700,
                                         ),
                                       ),
                               ),
@@ -1214,7 +1215,7 @@ class _DriverOrderAcceptedScreenState
               height: 52,
               decoration: BoxDecoration(
                 color: AppColors.brandTint,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(icon, color: AppColors.brand, size: 26),
             ),
@@ -1225,7 +1226,7 @@ class _DriverOrderAcceptedScreenState
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: AppColors.textPrimary,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 6),
@@ -1272,7 +1273,7 @@ class _DriverOrderAcceptedScreenState
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: AppColors.textPrimary,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: 6),
@@ -1302,7 +1303,7 @@ class _DriverOrderAcceptedScreenState
                   ),
                   child: Text(
                     l10n.driverOrderCheckNow,
-                    style: const TextStyle(fontWeight: FontWeight.w800),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
@@ -1335,8 +1336,7 @@ class _DriverOrderAcceptedScreenState
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: AppColors.divider),
-        boxShadow: AppShadows.card,
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1351,7 +1351,7 @@ class _DriverOrderAcceptedScreenState
                   l10n.driverOrderYourOffer,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 Text(
@@ -1372,7 +1372,7 @@ class _DriverOrderAcceptedScreenState
                   '₹',
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: AppColors.brand,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(width: 2),
@@ -1380,7 +1380,7 @@ class _DriverOrderAcceptedScreenState
                   formatDriverAmount(selectedAmount),
                   style: Theme.of(context).textTheme.displaySmall?.copyWith(
                     color: AppColors.brand,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     height: 1.05,
                   ),
                 ),
@@ -1452,12 +1452,12 @@ class _DriverOrderAcceptedScreenState
                       side: const BorderSide(color: AppColors.dangerBorder),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                     child: Text(
                       l10n.decline,
-                      style: const TextStyle(fontWeight: FontWeight.w800),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
                 ),
@@ -1479,12 +1479,12 @@ class _DriverOrderAcceptedScreenState
                       backgroundColor: AppColors.brand,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                     child: Text(
                       l10n.accept,
-                      style: const TextStyle(fontWeight: FontWeight.w800),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
                 ),
@@ -1534,12 +1534,12 @@ class _DriverOrderAcceptedScreenState
                       side: const BorderSide(color: AppColors.dangerBorder),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                     child: Text(
                       l10n.decline,
-                      style: const TextStyle(fontWeight: FontWeight.w800),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
                 ),
@@ -1561,12 +1561,12 @@ class _DriverOrderAcceptedScreenState
                       backgroundColor: AppColors.brand,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                     child: Text(
                       l10n.accept,
-                      style: const TextStyle(fontWeight: FontWeight.w800),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
                 ),
@@ -1601,7 +1601,7 @@ class _DriverOrderAcceptedScreenState
                   _submitting ? l10n.saving : l10n.changeFare,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
             ),
@@ -1625,12 +1625,12 @@ class _DriverOrderAcceptedScreenState
                       side: const BorderSide(color: AppColors.dangerBorder),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                     child: Text(
                       l10n.decline,
-                      style: const TextStyle(fontWeight: FontWeight.w800),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
                 ),
@@ -1652,12 +1652,12 @@ class _DriverOrderAcceptedScreenState
                       backgroundColor: AppColors.brand,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                     child: Text(
                       l10n.accept,
-                      style: const TextStyle(fontWeight: FontWeight.w800),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
                 ),
@@ -1813,12 +1813,12 @@ class _DriverOrderAcceptedScreenState
                         side: const BorderSide(color: AppColors.dangerBorder),
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                       child: Text(
                         l10n.decline,
-                        style: const TextStyle(fontWeight: FontWeight.w800),
+                        style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                     ),
                   ),
@@ -1840,7 +1840,7 @@ class _DriverOrderAcceptedScreenState
                         backgroundColor: AppColors.brand,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                       child: _submitting
@@ -1855,7 +1855,7 @@ class _DriverOrderAcceptedScreenState
                           : Text(
                               l10n.accept,
                               style: const TextStyle(
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                     ),
@@ -2023,7 +2023,7 @@ class _StatusHero extends StatelessWidget {
                       title,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: textColor,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         height: 1.2,
                       ),
                     ),
@@ -2060,7 +2060,7 @@ class _StatusHero extends StatelessWidget {
                     chipLabel!,
                     style: Theme.of(context).textTheme.labelMedium?.copyWith(
                       color: accent,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -2100,7 +2100,7 @@ class _RequestRefChip extends StatelessWidget {
             text,
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
               color: AppColors.textPrimary,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
@@ -2165,7 +2165,7 @@ class _RouteLabel extends StatelessWidget {
       label.toUpperCase(),
       style: Theme.of(context).textTheme.bodySmall?.copyWith(
         color: AppColors.textTertiary,
-        fontWeight: FontWeight.w800,
+        fontWeight: FontWeight.w700,
         letterSpacing: 0.4,
       ),
     );
@@ -2194,7 +2194,7 @@ class _RouteText extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
             color: AppColors.textPrimary,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             height: 1.25,
           ),
         ),
@@ -2244,8 +2244,7 @@ class _RequestRouteCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: AppColors.divider),
-        boxShadow: AppShadows.card,
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2268,7 +2267,7 @@ class _RequestRouteCard extends StatelessWidget {
                     amountText,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ],
@@ -2511,7 +2510,7 @@ class _CountdownClockState extends State<_CountdownClock>
                       widget.label,
                       style: TextStyle(
                         fontSize: 12.5,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: ringColor,
                         letterSpacing: -0.2,
                       ),

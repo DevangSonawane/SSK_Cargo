@@ -8,6 +8,8 @@ import 'package:gadidost_core/network/api_client.dart';
 import 'package:gadidost_core/services/fcm_message_service.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/widgets/app_page_header.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/l10n/app_localizations.dart';
 import 'package:gadidost_core/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:gadidost_core/features/booking/data/client_booking_models.dart';
@@ -81,11 +83,9 @@ class _DriverNotificationsScreenState
       ref.invalidate(_driverNotificationsProvider);
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(userFacingError(error)),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(userFacingError(error))));
     } finally {
       if (mounted) setState(() => _markingAllRead = false);
     }
@@ -146,44 +146,15 @@ class _DriverNotificationsScreenState
           onRefresh: _refresh,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(20, 14, 20, 96),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
             children: [
-              Row(
-                children: [
-                  IconButton(
-                    onPressed: () => context.pop(),
-                    icon: const Icon(AppIcons.arrow_back_rounded),
-                    color: AppColors.textSecondary,
-                  ),
-                  const SizedBox(width: 4),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.brokerNotifNotifications,
-                          style: Theme.of(context).textTheme.headlineSmall
-                              ?.copyWith(
-                                color: AppColors.textPrimary,
-                                fontWeight: FontWeight.w900,
-                              ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          unreadCount > 0
-                              ? l10n.brokerNotifUnreadCount(unreadCount)
-                              : l10n.brokerNotifTotalCount(
-                                  notifications.length,
-                                ),
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(
-                                color: AppColors.textSecondary,
-                                fontWeight: FontWeight.w700,
-                              ),
-                        ),
-                      ],
-                    ),
-                  ),
+              AppPageHeader(
+                title: l10n.brokerNotifNotifications,
+                subtitle: unreadCount > 0
+                    ? l10n.brokerNotifUnreadCount(unreadCount)
+                    : l10n.brokerNotifTotalCount(notifications.length),
+                onBack: () => context.pop(),
+                trailing: [
                   if (unreadCount > 0)
                     TextButton(
                       onPressed: _markingAllRead ? null : _markAllRead,
@@ -402,7 +373,7 @@ class _FilterSegmentLabel extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: selected ? AppColors.brandDark : AppColors.textSecondary,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),
@@ -420,7 +391,7 @@ class _FilterSegmentLabel extends StatelessWidget {
               '$count',
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                 color: selected ? AppColors.brandDark : AppColors.textSecondary,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -452,13 +423,13 @@ class _NotificationTile extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: isRead ? Colors.white : AppColors.brandTint,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: isRead ? AppColors.line : AppColors.brandBorder,
             ),
@@ -478,7 +449,7 @@ class _NotificationTile extends StatelessWidget {
                 height: 46,
                 decoration: BoxDecoration(
                   color: meta.background,
-                  borderRadius: BorderRadius.circular(15),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(meta.icon, color: meta.color, size: 21),
               ),
@@ -499,8 +470,8 @@ class _NotificationTile extends StatelessWidget {
                               color: AppColors.textPrimary,
                               fontSize: 13.5,
                               fontWeight: isRead
-                                  ? FontWeight.w800
-                                  : FontWeight.w900,
+                                  ? FontWeight.w700
+                                  : FontWeight.w700,
                             ),
                           ),
                         ),
@@ -510,7 +481,7 @@ class _NotificationTile extends StatelessWidget {
                           style: const TextStyle(
                             color: AppColors.textTertiary,
                             fontSize: 10,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                         if (!isRead) ...[
@@ -563,8 +534,8 @@ class _NotificationsSkeleton extends StatelessWidget {
             height: 92,
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.line),
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: AppSpace.cardShadow,
             ),
           ),
           const SizedBox(height: 12),
@@ -596,8 +567,8 @@ class _EmptyState extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         children: [
@@ -609,7 +580,7 @@ class _EmptyState extends StatelessWidget {
             style: const TextStyle(
               color: AppColors.textPrimary,
               fontSize: 15.5,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 7),

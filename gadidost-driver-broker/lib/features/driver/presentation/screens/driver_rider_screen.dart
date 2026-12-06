@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/widgets/app_page_header.dart';
+import 'package:gadidost_core/theme/app_type.dart';
+import 'package:gadidost_core/widgets/empty_state_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -147,58 +150,11 @@ class _AllTripsHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.line),
-      ),
-      child: Row(
-        children: [
-          InkWell(
-            onTap: onBack,
-            borderRadius: BorderRadius.circular(999),
-            child: Container(
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(
-                color: AppColors.fillSubtle,
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: const Icon(
-                AppIcons.arrow_back_rounded,
-                color: AppColors.textPrimary,
-                size: 20,
-              ),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  AppLocalizations.of(context)!.driverRiderAllTripsTitle,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  AppLocalizations.of(context)!
-                      .driverRiderAllTripsSubtitle,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+    final l10n = AppLocalizations.of(context)!;
+    return AppPageHeader(
+      title: l10n.driverRiderAllTripsTitle,
+      subtitle: l10n.driverRiderAllTripsSubtitle,
+      onBack: onBack,
     );
   }
 }
@@ -452,10 +408,12 @@ class _DriverRiderScreenState extends ConsumerState<DriverRiderScreen> {
                             Expanded(
                               child: Text(
                                 showCompleted
-                                    ? AppLocalizations.of(context)!
-                                          .driverRiderRecentlyCompleted
-                                    : AppLocalizations.of(context)!
-                                          .driverRiderPendingDeliveries,
+                                    ? AppLocalizations.of(
+                                        context,
+                                      )!.driverRiderRecentlyCompleted
+                                    : AppLocalizations.of(
+                                        context,
+                                      )!.driverRiderPendingDeliveries,
                                 style: Theme.of(context).textTheme.bodySmall
                                     ?.copyWith(
                                       color: AppColors.textSecondary,
@@ -478,8 +436,9 @@ class _DriverRiderScreenState extends ConsumerState<DriverRiderScreen> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Text(
-                                    AppLocalizations.of(context)!
-                                        .driverRiderViewAll,
+                                    AppLocalizations.of(
+                                      context,
+                                    )!.driverRiderViewAll,
                                     style: const TextStyle(
                                       fontWeight: FontWeight.w700,
                                       fontSize: 14,
@@ -525,10 +484,12 @@ class _DriverRiderScreenState extends ConsumerState<DriverRiderScreen> {
                                   children: [
                                     _InlineEmptyMessage(
                                       message: showCompleted
-                                          ? AppLocalizations.of(context)!
-                                                .driverRiderNoDeliveriesDoneYet
-                                          : AppLocalizations.of(context)!
-                                                .driverRiderNoLatestTripYet,
+                                          ? AppLocalizations.of(
+                                              context,
+                                            )!.driverRiderNoDeliveriesDoneYet
+                                          : AppLocalizations.of(
+                                              context,
+                                            )!.driverRiderNoLatestTripYet,
                                     ),
                                   ],
                                 )
@@ -593,10 +554,7 @@ void _openCompletionFlow(BuildContext context, DriverTripSummary trip) {
       ? trip.bookingId
       : trip.bookingNumber;
   if (bookingId.isEmpty) return;
-  context.push(
-    '/driver/deliveries/$bookingId',
-    extra: trip.toSettlement(),
-  );
+  context.push('/driver/deliveries/$bookingId', extra: trip.toSettlement());
 }
 
 TrackingDemoShipment? _selectCurrentTrip(
@@ -668,7 +626,7 @@ class _SectionHeader extends StatelessWidget {
           title,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
             color: AppColors.textPrimary,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(height: 2),
@@ -821,19 +779,15 @@ class _TripsStatsStrip extends ConsumerWidget {
       width: 1,
       height: 34,
       margin: const EdgeInsets.symmetric(horizontal: 12),
-      color: Colors.white24,
+      color: context.colors.line,
     );
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF15803D), Color(0xFF2FA56E)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: AppShadows.card,
+        color: context.colors.surface,
+        borderRadius: BorderRadius.circular(AppSpace.cardRadius),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Row(
         children: [
@@ -901,11 +855,7 @@ class _StatCell extends StatelessWidget {
             value,
             textAlign: TextAlign.center,
             maxLines: 1,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: Colors.white,
-              fontWeight: FontWeight.w900,
-              fontSize: 18,
-            ),
+            style: AppType.price(context),
           ),
         ),
         const SizedBox(height: 2),
@@ -914,10 +864,9 @@ class _StatCell extends StatelessWidget {
           textAlign: TextAlign.center,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: Colors.white70,
-            fontWeight: FontWeight.w700,
-          ),
+          style: AppType.caption(
+            context,
+          ).copyWith(color: context.colors.textSecondary),
         ),
         if (trend != null) ...[
           const SizedBox(height: 2),
@@ -929,11 +878,7 @@ class _StatCell extends StatelessWidget {
               ),
               textAlign: TextAlign.center,
               maxLines: 1,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: Colors.white,
-                fontSize: 10,
-                fontWeight: FontWeight.w600,
-              ),
+              style: AppType.caption(context).copyWith(color: AppColors.brand),
             ),
           ),
         ],
@@ -966,7 +911,7 @@ class _DayGroupHeader extends StatelessWidget {
             label,
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
               color: AppColors.textPrimary,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),
@@ -981,7 +926,7 @@ class _DayGroupHeader extends StatelessWidget {
             style: const TextStyle(
               color: AppColors.textSecondary,
               fontSize: 11,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),
@@ -1008,13 +953,13 @@ class _TripHistoryCard extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(12),
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: AppColors.divider),
             boxShadow: [
               BoxShadow(
@@ -1060,7 +1005,7 @@ class _TripHistoryCard extends StatelessWidget {
                               : bookingId,
                           style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                                 color: AppColors.textPrimary,
                               ),
                         ),
@@ -1315,42 +1260,12 @@ class _EmptyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.divider),
+        color: context.colors.surface,
+        borderRadius: BorderRadius.circular(AppSpace.cardRadius),
+        boxShadow: AppSpace.cardShadow,
       ),
-      child: Column(
-        children: [
-          Container(
-            width: 72,
-            height: 72,
-            decoration: const BoxDecoration(
-              color: AppColors.fillSubtle,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: AppColors.textTertiary, size: 34),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            title,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-              color: AppColors.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            subtitle,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: AppColors.textSecondary,
-              height: 1.4,
-            ),
-          ),
-        ],
-      ),
+      child: EmptyStateView(icon: icon, title: title, message: subtitle),
     );
   }
 }
@@ -1391,7 +1306,7 @@ class _ActiveTripCard extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(12),
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.all(12),
@@ -1401,7 +1316,7 @@ class _ActiveTripCard extends StatelessWidget {
               end: Alignment.bottomRight,
               colors: [Color(0xFFF4FBF7), Color(0xFFEAF8EF), Colors.white],
             ),
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: const Color(0xFFD7EEDF)),
             boxShadow: [
               BoxShadow(
@@ -1438,7 +1353,7 @@ class _ActiveTripCard extends StatelessWidget {
                               ?.copyWith(
                                 fontSize: 17,
                                 color: AppColors.textPrimary,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w700,
                                 height: 1.02,
                               ),
                         ),
@@ -1777,7 +1692,7 @@ class _ActiveStatusPill extends StatelessWidget {
         label,
         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
           color: textColor,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
           fontSize: 12,
         ),
       ),

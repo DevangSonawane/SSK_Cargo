@@ -3,7 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
-import 'package:gadidost_core/features/fleet/broker_flow_widgets.dart';
+import 'package:gadidost_core/widgets/app_page_header.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -76,29 +77,14 @@ class BrokerEarningsScreen extends ConsumerWidget {
           },
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(20, 14, 20, 96),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
             children: [
-              BrokerBackButton(onTap: () => context.go('/broker/profile')),
-              const SizedBox(height: 12),
-              Text(
-                l10n.brokerEarningsEarnings,
-                style: TextStyle(
-                  color: AppColors.textPrimary,
-                  fontSize: 26,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: -0.3,
-                ),
+              AppPageHeader(
+                title: l10n.brokerEarningsEarnings,
+                subtitle:
+                    l10n.brokerEarningsRevenueMomentumAndSettlementsAtAGlance,
+                onBack: () => context.go('/broker/profile'),
               ),
-              const SizedBox(height: 4),
-              Text(
-                l10n.brokerEarningsRevenueMomentumAndSettlementsAtAGlance,
-                style: TextStyle(
-                  color: AppColors.textSecondary,
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 18),
               earningsAsync.when(
                 loading: () => _EarningsSkeleton(),
                 error: (error, _) => _EarningsStateCard(
@@ -195,7 +181,7 @@ class _EarningsContent extends StatelessWidget {
                 style: TextStyle(
                   color: AppColors.textPrimary,
                   fontSize: 16,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),
@@ -210,7 +196,7 @@ class _EarningsContent extends StatelessWidget {
               ),
               child: Text(
                 l10n.brokerEarningsSeeAll,
-                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
               ),
             ),
           ],
@@ -220,8 +206,9 @@ class _EarningsContent extends StatelessWidget {
           _EarningsStateCard(
             icon: AppIcons.receipt_long_rounded,
             title: AppLocalizations.of(context)!.brokerEarningsNoSettlementsYet,
-            subtitle:
-                AppLocalizations.of(context)!.brokerEarningsCompletedSettlementsWillAppearHereWithRoute,
+            subtitle: AppLocalizations.of(
+              context,
+            )!.brokerEarningsCompletedSettlementsWillAppearHereWithRoute,
           )
         else
           for (final settlement in recent) ...[
@@ -261,7 +248,7 @@ class _NetHeroCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.line),
         boxShadow: [
           BoxShadow(
@@ -272,7 +259,7 @@ class _NetHeroCard extends StatelessWidget {
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -298,7 +285,7 @@ class _NetHeroCard extends StatelessWidget {
                         style: TextStyle(
                           color: AppColors.brandDark,
                           fontSize: 11,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           letterSpacing: 1.4,
                         ),
                       ),
@@ -331,7 +318,7 @@ class _NetHeroCard extends StatelessWidget {
                                 style: TextStyle(
                                   color: trendFg,
                                   fontSize: 12,
-                                  fontWeight: FontWeight.w900,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ],
@@ -345,7 +332,7 @@ class _NetHeroCard extends StatelessWidget {
                     style: const TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 38,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       letterSpacing: -0.8,
                       height: 1.0,
                     ),
@@ -372,14 +359,16 @@ class _NetHeroCard extends StatelessWidget {
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                       child: Text(
-                        AppLocalizations.of(context)!.brokerEarningsViewSettlements,
+                        AppLocalizations.of(
+                          context,
+                        )!.brokerEarningsViewSettlements,
                         style: TextStyle(
                           fontSize: 14,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
@@ -420,7 +409,7 @@ class _MiniStatCard extends StatelessWidget {
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.line),
         boxShadow: [
           BoxShadow(
@@ -451,7 +440,7 @@ class _MiniStatCard extends StatelessWidget {
             style: const TextStyle(
               color: AppColors.textPrimary,
               fontSize: 18,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               letterSpacing: -0.3,
             ),
           ),
@@ -493,7 +482,7 @@ class _MomentumCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.line),
         boxShadow: [
           BoxShadow(
@@ -514,7 +503,7 @@ class _MomentumCard extends StatelessWidget {
                   style: TextStyle(
                     color: AppColors.textPrimary,
                     fontSize: 15,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -581,7 +570,7 @@ class _MonthBar extends StatelessWidget {
           style: const TextStyle(
             color: AppColors.textTertiary,
             fontSize: 11.5,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             letterSpacing: 0.3,
           ),
         ),
@@ -593,7 +582,7 @@ class _MonthBar extends StatelessWidget {
           style: TextStyle(
             color: valueColor,
             fontSize: 19,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
             letterSpacing: -0.3,
           ),
         ),
@@ -663,13 +652,11 @@ class _TrendLine extends StatelessWidget {
                   ? l10n.brokerEarningsFlatVsLastMonth
                   : positive
                   ? l10n.brokerEarningsUpVsLastMonth(change.toString())
-                  : l10n.brokerEarningsDownVsLastMonth(
-                      change.abs().toString(),
-                    ),
+                  : l10n.brokerEarningsDownVsLastMonth(change.abs().toString()),
               style: TextStyle(
                 color: color,
                 fontSize: 12.5,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -704,7 +691,7 @@ class _SettlementCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.line),
         boxShadow: [
           BoxShadow(
@@ -721,7 +708,7 @@ class _SettlementCard extends StatelessWidget {
             height: 44,
             decoration: BoxDecoration(
               color: AppColors.brandFill,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.brandBorder),
             ),
             child: const Icon(
@@ -745,7 +732,7 @@ class _SettlementCard extends StatelessWidget {
                         style: const TextStyle(
                           color: AppColors.textPrimary,
                           fontSize: 14,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
@@ -766,7 +753,7 @@ class _SettlementCard extends StatelessWidget {
                         style: TextStyle(
                           color: pillColor,
                           fontSize: 10.5,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           letterSpacing: 0.3,
                         ),
                       ),
@@ -792,7 +779,7 @@ class _SettlementCard extends StatelessWidget {
                   style: const TextStyle(
                     color: AppColors.brandDark,
                     fontSize: 15,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: -0.2,
                   ),
                 ),
@@ -819,8 +806,8 @@ class _EarningsSkeleton extends StatelessWidget {
         width: width ?? double.infinity,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: AppColors.line),
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: AppSpace.cardShadow,
         ),
       );
     }
@@ -830,7 +817,11 @@ class _EarningsSkeleton extends StatelessWidget {
         block(210),
         const SizedBox(height: 12),
         Row(
-          children: [Expanded(child: block(118)), const SizedBox(width: 12), Expanded(child: block(118))],
+          children: [
+            Expanded(child: block(118)),
+            const SizedBox(width: 12),
+            Expanded(child: block(118)),
+          ],
         ),
         const SizedBox(height: 14),
         block(190),
@@ -866,8 +857,8 @@ class _EarningsStateCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(24, 36, 24, 32),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         children: [
@@ -891,7 +882,7 @@ class _EarningsStateCard extends StatelessWidget {
             style: const TextStyle(
               color: AppColors.textPrimary,
               fontSize: 17,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 7),
@@ -950,7 +941,7 @@ double _readDouble(Object? value) {
 }
 
 String _formatCurrency(double value) {
-  return 'Rs ${value.toStringAsFixed(value % 1 == 0 ? 0 : 2)}';
+  return '₹${value.toStringAsFixed(value % 1 == 0 ? 0 : 2)}';
 }
 
 String _prettyDate(String? raw, [AppLocalizations? l10n]) {
@@ -960,8 +951,18 @@ String _prettyDate(String? raw, [AppLocalizations? l10n]) {
   final parsed = DateTime.tryParse(raw.trim());
   if (parsed == null) return raw.trim();
   const months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
   ];
   return '${parsed.day} ${months[parsed.month - 1]} ${parsed.year}';
 }

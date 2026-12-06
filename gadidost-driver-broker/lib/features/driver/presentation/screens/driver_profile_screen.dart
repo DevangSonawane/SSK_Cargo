@@ -8,7 +8,7 @@ import 'package:gadidost_core/l10n/app_localizations.dart';
 import 'package:gadidost_core/network/api_client.dart';
 import 'package:gadidost_core/providers/locale_provider.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
-import 'package:gadidost_core/widgets/profile_avatar.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/features/auth/data/auth_models.dart';
 import 'package:gadidost_core/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:gadidost_driver_broker/features/driver/data/driver_dashboard_models.dart';
@@ -185,21 +185,8 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
         child: RefreshIndicator(
           onRefresh: _refresh,
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 14, 20, 96),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
             children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  onPressed: () => context.go('/driver/home'),
-                  icon: const Icon(AppIcons.arrow_back_rounded, size: 18),
-                  label: Text(l10n.back),
-                  style: TextButton.styleFrom(
-                    foregroundColor: AppColors.textTertiary,
-                    padding: EdgeInsets.zero,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
               _ProfileCard(
                 user: user,
                 kycApproved: !_loadingKyc && _kycApproved,
@@ -379,96 +366,84 @@ class _ProfileCard extends StatelessWidget {
     final displayName = user?.displayName.trim().isNotEmpty == true
         ? user!.displayName.trim()
         : l10n.driverAccount;
+    final phone = user?.phone.trim() ?? '';
+    final email = user?.email?.trim() ?? '';
+    final contact = [phone, email].where((v) => v.isNotEmpty).join(' · ');
 
+    // Same white hero as the client profile: "View" top-right, centred name,
+    // contact line, then light status chips.
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.fromLTRB(AppSpace.card, 8, 4, 16),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.brand, AppColors.brandDark],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.brandDark.withValues(alpha: 0.16),
-            blurRadius: 22,
-            offset: const Offset(0, 12),
-          ),
-        ],
+        color: context.colors.surface,
+        borderRadius: BorderRadius.circular(AppSpace.cardRadius),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         children: [
-          Container(
-            padding: const EdgeInsets.all(2),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: kycApproved
-                  ? AppColors.brand.withValues(alpha: 0.25)
-                  : AppColors.warningFill,
-              border: Border.all(
-                color: kycApproved
-                    ? Colors.white.withValues(alpha: 0.32)
-                    : AppColors.warningBorder,
-                width: 2,
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: () => context.push('/manage-account'),
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.brand,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                minimumSize: const Size(0, 32),
+              ),
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('View'),
+                  Icon(AppIcons.chevron_right_rounded, size: 18),
+                ],
               ),
             ),
-            child: SskProfileAvatar(
-              imageUrl: user?.profileImage,
-              size: 72,
-              borderColor: kycApproved
-                  ? const Color(0xFFE5EAF0)
-                  : AppColors.warningBorder,
-            ),
           ),
-          const SizedBox(height: 14),
-          Text(
-            displayName,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 20,
-              fontWeight: FontWeight.w900,
-            ),
-          ),
-          const SizedBox(height: 5),
-          Text(
-            user?.phone.trim().isNotEmpty == true
-                ? user!.phone
-                : user?.email ?? l10n.noAccountConnected,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.64),
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              _ProfileChip(
-                icon: kycApproved
-                    ? AppIcons.verified_rounded
-                    : AppIcons.hourglass_top_rounded,
-                label: kycApproved ? l10n.verified : l10n.kycPending,
-              ),
-              _ProfileChip(
-                icon: AppIcons.local_shipping_outlined,
-                label: l10n.driver,
-              ),
-              if (truckType.isNotEmpty)
-                _ProfileChip(
-                  icon: AppIcons.fire_truck_outlined,
-                  label: truckType,
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Column(
+              children: [
+                Text(
+                  displayName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: AppType.display(context),
                 ),
-            ],
+                const SizedBox(height: 2),
+                Text(
+                  contact.isNotEmpty ? contact : l10n.noAccountConnected,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: AppType.body(context),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _ProfileChip(
+                      icon: kycApproved
+                          ? AppIcons.verified_rounded
+                          : AppIcons.hourglass_top_rounded,
+                      label: kycApproved ? l10n.verified : l10n.kycPending,
+                      warning: !kycApproved,
+                    ),
+                    _ProfileChip(
+                      icon: AppIcons.local_shipping_outlined,
+                      label: l10n.driver,
+                    ),
+                    if (truckType.isNotEmpty)
+                      _ProfileChip(
+                        icon: AppIcons.fire_truck_outlined,
+                        label: truckType,
+                      ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -504,7 +479,7 @@ class _LanguageTile extends StatelessWidget {
                   style: const TextStyle(
                     color: AppColors.textSecondary,
                     fontSize: 14,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -526,7 +501,7 @@ class _LanguageTile extends StatelessWidget {
             width: 132,
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.line.withValues(alpha: 0.75)),
               boxShadow: [
                 BoxShadow(
@@ -545,7 +520,7 @@ class _LanguageTile extends StatelessWidget {
               child: DropdownButtonFormField<String>(
                 initialValue: selected,
                 isExpanded: true,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(12),
                 dropdownColor: Colors.white,
                 icon: const Icon(
                   AppIcons.keyboard_arrow_down_rounded,
@@ -554,7 +529,7 @@ class _LanguageTile extends StatelessWidget {
                 ),
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppColors.textSecondary,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
                 decoration: const InputDecoration(
                   isDense: true,
@@ -610,33 +585,32 @@ String _firstTruckValue(Map<String, dynamic> value, List<String> keys) {
 }
 
 class _ProfileChip extends StatelessWidget {
-  const _ProfileChip({required this.icon, required this.label});
+  const _ProfileChip({
+    required this.icon,
+    required this.label,
+    this.warning = false,
+  });
 
   final IconData icon;
   final String label;
+  final bool warning;
 
   @override
   Widget build(BuildContext context) {
+    final fg = warning ? AppColors.warningText : AppColors.brandDark;
+    final bg = warning ? AppColors.warningFill : AppColors.brandFill;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.1),
+        color: bg,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: Colors.white, size: 14),
+          Icon(icon, color: fg, size: 14),
           const SizedBox(width: 6),
-          Text(
-            label,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
+          Text(label, style: AppType.label(context).copyWith(color: fg)),
         ],
       ),
     );
@@ -658,15 +632,15 @@ class _ProfileSection extends StatelessWidget {
           title,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
             color: AppColors.textPrimary,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(height: 10),
         Container(
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: AppColors.line),
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: AppSpace.cardShadow,
           ),
           child: Column(
             children: [
@@ -717,7 +691,7 @@ class _ProfileMenuTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
         decoration: BoxDecoration(
           color: highlighted ? AppColors.warningFill : Colors.transparent,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
           border: highlighted
               ? Border.all(color: AppColors.warningBorder)
               : null,
@@ -743,7 +717,7 @@ class _ProfileMenuTile extends StatelessWidget {
                     style: const TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 14,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 3),
@@ -973,7 +947,7 @@ class _DriverPaymentSectionState extends ConsumerState<_DriverPaymentSection> {
               hintText: 'yourname@upi',
               prefixIcon: const Icon(AppIcons.qr_code_rounded, size: 20),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(12),
               ),
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 14,
@@ -989,7 +963,7 @@ class _DriverPaymentSectionState extends ConsumerState<_DriverPaymentSection> {
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.brand,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 padding: const EdgeInsets.symmetric(vertical: 12),
               ),
@@ -1005,7 +979,7 @@ class _DriverPaymentSectionState extends ConsumerState<_DriverPaymentSection> {
                   style: const TextStyle(
                     color: AppColors.textPrimary,
                     fontSize: 13,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),

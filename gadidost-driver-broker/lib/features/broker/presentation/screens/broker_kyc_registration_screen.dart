@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dio/dio.dart';
 import 'package:image_picker/image_picker.dart';
@@ -605,8 +606,8 @@ class _BrokerKycRegistrationScreenState
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: AppColors.line),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: AppSpace.cardShadow,
               ),
               child: Padding(
                 padding: const EdgeInsets.all(20),
@@ -620,7 +621,7 @@ class _BrokerKycRegistrationScreenState
                         document,
                       ),
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -682,8 +683,8 @@ class _BrokerKycRegistrationScreenState
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: AppColors.line),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: AppSpace.cardShadow,
               ),
               child: Padding(
                 padding: const EdgeInsets.all(20),
@@ -705,7 +706,7 @@ class _BrokerKycRegistrationScreenState
                             )!.brokerKycDocumentPreview,
                             style: Theme.of(context).textTheme.titleLarge
                                 ?.copyWith(
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                   color: AppColors.textPrimary,
                                 ),
                           ),
@@ -717,7 +718,7 @@ class _BrokerKycRegistrationScreenState
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: AppColors.canvas,
-                        borderRadius: BorderRadius.circular(18),
+                        borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: AppColors.line),
                       ),
                       child: Row(
@@ -727,7 +728,7 @@ class _BrokerKycRegistrationScreenState
                             height: 56,
                             decoration: BoxDecoration(
                               color: AppColors.brandFill,
-                              borderRadius: BorderRadius.circular(16),
+                              borderRadius: BorderRadius.circular(12),
                             ),
                             child: const Icon(
                               AppIcons.insert_drive_file_rounded,
@@ -775,12 +776,12 @@ class _BrokerKycRegistrationScreenState
                         foregroundColor: Colors.white,
                         minimumSize: const Size.fromHeight(52),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                       child: Text(
                         AppLocalizations.of(context)!.brokerKycClose,
-                        style: TextStyle(fontWeight: FontWeight.w800),
+                        style: TextStyle(fontWeight: FontWeight.w700),
                       ),
                     ),
                   ],
@@ -937,7 +938,7 @@ class _BrokerKycRegistrationScreenState
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: AppColors.brandTint,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.brandBorder),
             ),
             child: Row(
@@ -1170,7 +1171,7 @@ class _BrokerKycRegistrationScreenState
           padding: const EdgeInsets.fromLTRB(16, 22, 16, 22),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
                 color: AppColors.textPrimary.withValues(alpha: 0.08),
@@ -1218,7 +1219,7 @@ class _BrokerKycRegistrationScreenState
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 12,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: 1.1,
                   ),
                 ),
@@ -1227,21 +1228,13 @@ class _BrokerKycRegistrationScreenState
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: AppColors.textPrimary,
-                  fontSize: 17,
-                  fontWeight: FontWeight.w700,
-                ),
+                style: AppType.screenTitle(context),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 2),
               Text(
                 description,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
-                  fontSize: 12,
-                  height: 1.42,
-                ),
+                style: AppType.body(context),
               ),
             ],
           ),
@@ -1252,7 +1245,7 @@ class _BrokerKycRegistrationScreenState
             padding: const EdgeInsets.fromLTRB(16, 18, 16, 10),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
                   color: AppColors.textPrimary.withValues(alpha: 0.08),
@@ -1335,7 +1328,7 @@ class _BrokerKycRegistrationScreenState
             foregroundColor: Colors.white,
             minimumSize: const Size.fromHeight(48),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
             ),
           ),
           label: Row(
@@ -1359,7 +1352,7 @@ class _BrokerKycRegistrationScreenState
             minimumSize: const Size.fromHeight(48),
             side: const BorderSide(color: AppColors.brand, width: 1.5),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
             ),
           ),
           label: Text(
@@ -1415,7 +1408,7 @@ class _BrokerKycRegistrationScreenState
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.brandFill,
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -1468,8 +1461,8 @@ class _BrokerKycRegistrationScreenState
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: AppColors.line),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: AppSpace.cardShadow,
               ),
               child: Padding(
                 padding: const EdgeInsets.all(20),
@@ -1488,7 +1481,7 @@ class _BrokerKycRegistrationScreenState
                           AppLocalizations.of(context)!.brokerKycMyDocuments,
                           style: Theme.of(context).textTheme.titleLarge
                               ?.copyWith(
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                                 color: AppColors.textPrimary,
                               ),
                         ),
@@ -1500,7 +1493,7 @@ class _BrokerKycRegistrationScreenState
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
                           color: AppColors.canvas,
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: AppColors.line),
                         ),
                         child: Row(
@@ -1556,12 +1549,12 @@ class _BrokerKycRegistrationScreenState
                         foregroundColor: Colors.white,
                         minimumSize: const Size.fromHeight(52),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                       child: Text(
                         AppLocalizations.of(context)!.brokerKycClose,
-                        style: TextStyle(fontWeight: FontWeight.w800),
+                        style: TextStyle(fontWeight: FontWeight.w700),
                       ),
                     ),
                   ],
@@ -1635,7 +1628,7 @@ class _BrokerKycRegistrationScreenState
               backgroundColor: AppColors.brand,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(12),
               ),
             ),
             child: _saving
@@ -1649,7 +1642,7 @@ class _BrokerKycRegistrationScreenState
                   )
                 : Text(
                     label,
-                    style: const TextStyle(fontWeight: FontWeight.w800),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
           ),
         ),
@@ -1770,7 +1763,7 @@ class _KycIconBadge extends StatelessWidget {
       height: 58,
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Icon(icon, color: color, size: 26),
     );
@@ -1863,7 +1856,7 @@ class _StepperItem extends StatelessWidget {
             '${index + 1}',
             style: const TextStyle(
               color: Colors.white,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               fontSize: 13,
             ),
           ),
@@ -1929,22 +1922,9 @@ class _SectionHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-            fontSize: 25,
-            fontWeight: FontWeight.w800,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          subtitle,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: AppColors.textSecondary,
-            height: 1.4,
-          ),
-        ),
+        Text(title, style: AppType.screenTitle(context)),
+        const SizedBox(height: 2),
+        Text(subtitle, style: AppType.body(context)),
       ],
     );
   }
@@ -2074,7 +2054,7 @@ class _KycUploadCard extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: borderColor),
         boxShadow: [
           BoxShadow(
@@ -2463,12 +2443,12 @@ class _SheetAction extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: muted ? AppColors.fillSubtle : AppColors.canvas,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppColors.line),
         ),
         child: Row(

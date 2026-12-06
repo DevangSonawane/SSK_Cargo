@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/widgets/app_page_header.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_driver_broker/core/widgets/upi_qr_code.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -348,7 +350,8 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-              AppLocalizations.of(context)!.driverPaymentSignInUploadQr),
+            AppLocalizations.of(context)!.driverPaymentSignInUploadQr,
+          ),
         ),
       );
       return;
@@ -373,8 +376,7 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content:
-              Text(AppLocalizations.of(context)!.driverPaymentQrUploaded),
+          content: Text(AppLocalizations.of(context)!.driverPaymentQrUploaded),
           backgroundColor: AppColors.brand,
         ),
       );
@@ -520,8 +522,9 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content:
-              Text(AppLocalizations.of(context)!.driverPaymentSignInRecord),
+          content: Text(
+            AppLocalizations.of(context)!.driverPaymentSignInRecord,
+          ),
         ),
       );
       return;
@@ -550,8 +553,11 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!
-              .driverPaymentRecordedAs(mode.toUpperCase())),
+          content: Text(
+            AppLocalizations.of(
+              context,
+            )!.driverPaymentRecordedAs(mode.toUpperCase()),
+          ),
           backgroundColor: AppColors.brand,
         ),
       );
@@ -651,58 +657,10 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
           children: [
-            Row(
-              children: [
-                InkWell(
-                  onTap: () => context.pop(),
-                  borderRadius: BorderRadius.circular(999),
-                  child: Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(999),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.06),
-                          blurRadius: 10,
-                          offset: const Offset(0, 3),
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      AppIcons.arrow_back_rounded,
-                      size: 20,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Collect payment',
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          color: AppColors.textPrimary,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        _bookingId ?? widget.tripId,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.textSecondary,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+            AppPageHeader(
+              title: 'Collect payment',
+              subtitle: _bookingId ?? widget.tripId,
+              onBack: () => context.pop(),
             ),
             const SizedBox(height: 18),
             if (_loadingTrip) ...[
@@ -721,7 +679,7 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                borderRadius: BorderRadius.circular(26),
+                borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
                     color: AppColors.brand.withValues(alpha: 0.28),
@@ -763,7 +721,7 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
                           paymentStatusLabel,
                           style: TextStyle(
                             color: paymentStatusForeground,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                             fontSize: 12,
                           ),
                         ),
@@ -775,7 +733,7 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
                     amountToCollect,
                     style: Theme.of(context).textTheme.displaySmall?.copyWith(
                       color: Colors.white,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 14),
@@ -797,7 +755,7 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
                 color: AppColors.brandDark,
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(12),
               ),
               child: Column(
                 children: [
@@ -809,7 +767,7 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
                     },
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       color: Colors.white,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -829,22 +787,31 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
                           ButtonSegment<String>(
                             value: 'personal',
                             icon: const Icon(AppIcons.person_rounded),
-                            label: Text(AppLocalizations.of(context)!
-                                .driverPaymentPersonal),
+                            label: Text(
+                              AppLocalizations.of(
+                                context,
+                              )!.driverPaymentPersonal,
+                            ),
                           ),
                         if (hasCompanyUpi)
                           ButtonSegment<String>(
                             value: 'company',
                             icon: const Icon(AppIcons.apartment_rounded),
-                            label: Text(AppLocalizations.of(context)!
-                                .driverPaymentCompany),
+                            label: Text(
+                              AppLocalizations.of(
+                                context,
+                              )!.driverPaymentCompany,
+                            ),
                           ),
                         if (hasRazorpayQr)
                           ButtonSegment<String>(
                             value: 'razorpay',
                             icon: const Icon(AppIcons.shield_rounded),
-                            label: Text(AppLocalizations.of(context)!
-                                .driverPaymentVerified),
+                            label: Text(
+                              AppLocalizations.of(
+                                context,
+                              )!.driverPaymentVerified,
+                            ),
                           ),
                       ],
                       selected: {activeQrSource},
@@ -901,7 +868,7 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.brand,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                         child: _savingQr
@@ -917,7 +884,7 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
                                 '+ Add your QR',
                                 style: TextStyle(
                                   color: Colors.white,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                       ),
@@ -940,7 +907,7 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
                       alpha: 0.55,
                     ),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   icon: _collectingPayment
@@ -957,7 +924,7 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
                     _collectingPayment
                         ? 'Confirming...'
                         : 'Payment Received via UPI',
-                    style: const TextStyle(fontWeight: FontWeight.w800),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
@@ -975,7 +942,7 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
                   disabledBackgroundColor: Colors.white.withValues(alpha: 0.7),
                   side: const BorderSide(color: AppColors.line),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
                 icon: _collectingPayment
@@ -987,7 +954,7 @@ class _DriverPaymentScreenState extends ConsumerState<DriverPaymentScreen> {
                     : const Icon(AppIcons.payments_rounded, size: 20),
                 label: Text(
                   _collectingPayment ? 'Recording…' : 'Collect Cash',
-                  style: const TextStyle(fontWeight: FontWeight.w800),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
             ),
@@ -1112,7 +1079,7 @@ class _RazorpayQrView extends StatelessWidget {
             'Payment verified by Razorpay',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: Colors.white,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
@@ -1125,7 +1092,7 @@ class _RazorpayQrView extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
         ),
         child: Text(
@@ -1162,7 +1129,7 @@ class _RazorpayQrView extends StatelessWidget {
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withValues(alpha: 0.18),
@@ -1179,7 +1146,7 @@ class _RazorpayQrView extends StatelessWidget {
                             ),
                           )
                         : ClipRRect(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                             child: Image.network(
                               imageUrl!,
                               fit: BoxFit.contain,
@@ -1224,7 +1191,7 @@ class _RazorpayQrView extends StatelessWidget {
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 10.5,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ],
@@ -1260,7 +1227,7 @@ class _RazorpayQrView extends StatelessWidget {
                 style: TextStyle(
                   color: AppColors.warningText,
                   fontSize: 12,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -1296,10 +1263,10 @@ void _showQrZoom(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               child: Image.network(
                 imageUrl,
                 fit: BoxFit.contain,
@@ -1328,7 +1295,7 @@ void _showQrZoom(
             ),
             child: const Text(
               'Close',
-              style: TextStyle(fontWeight: FontWeight.w800),
+              style: TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
         ],
@@ -1364,8 +1331,8 @@ class _QrPlaceholder extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: AppColors.divider),
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: AppSpace.cardShadow,
         ),
         child: UpiQrCode(data: data),
       );
@@ -1376,7 +1343,7 @@ class _QrPlaceholder extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.brandDark,
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Stack(
         alignment: Alignment.center,
@@ -1384,7 +1351,7 @@ class _QrPlaceholder extends StatelessWidget {
           if (qrUrl != null && accessToken != null)
             Positioned.fill(
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(28),
+                borderRadius: BorderRadius.circular(12),
                 child: Image.network(
                   qrUrl!,
                   fit: BoxFit.cover,

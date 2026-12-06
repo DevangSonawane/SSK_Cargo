@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:gadidost_driver_broker/features/broker/presentation/screens/broker_settlements_screen.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/l10n/app_localizations.dart';
 import 'package:gadidost_driver_broker/features/driver/data/driver_dashboard_models.dart';
 import 'package:gadidost_driver_broker/features/driver/presentation/widgets/driver_currency.dart';
@@ -71,19 +72,16 @@ class _DriverEarningsScreenState extends ConsumerState<DriverEarningsScreen> {
           }
           final deliveredCount = history.isNotEmpty
               ? history.length
-              : dashboard.tripFeed
-                    .where((trip) {
-                      final status = trip.status.trim().toLowerCase();
-                      return status == 'delivered' || status == 'completed';
-                    })
-                    .length;
+              : dashboard.tripFeed.where((trip) {
+                  final status = trip.status.trim().toLowerCase();
+                  return status == 'delivered' || status == 'completed';
+                }).length;
           final average = deliveredCount == 0 ? 0.0 : total / deliveredCount;
           final now = DateTime.now();
           final lastMonthDate = DateTime(now.year, now.month - 1, 1);
           // Web parity: month cards come from /api/analytics/broker; fall back
           // to bucketing settlements client-side when the keys are absent.
-          var thisMonth =
-              dashboard.thisMonth ?? _sumForMonth(history, now);
+          var thisMonth = dashboard.thisMonth ?? _sumForMonth(history, now);
           var lastMonth =
               dashboard.lastMonth ?? _sumForMonth(history, lastMonthDate);
           // Driver tokens often get empty broker analytics — if the cards are
@@ -107,12 +105,12 @@ class _DriverEarningsScreenState extends ConsumerState<DriverEarningsScreen> {
             },
             color: AppColors.brand,
             backgroundColor: Colors.white,
-          child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(
-              parent: BouncingScrollPhysics(),
-            ),
-            // Bottom clearance for the floating DriverBottomBar.
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(
+                parent: BouncingScrollPhysics(),
+              ),
+              // Bottom clearance for the floating DriverBottomBar.
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
               children: [
                 _HeroBalanceCard(total: total, deliveredCount: deliveredCount),
                 const SizedBox(height: 16),
@@ -128,9 +126,11 @@ class _DriverEarningsScreenState extends ConsumerState<DriverEarningsScreen> {
                   onPressed: () => context.push('/driver/all-earnings'),
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.brandDark,
-                    textStyle: const TextStyle(fontWeight: FontWeight.w900),
+                    textStyle: const TextStyle(fontWeight: FontWeight.w700),
                   ),
-                  child: Text(AppLocalizations.of(context)!.driverEarningsViewAll),
+                  child: Text(
+                    AppLocalizations.of(context)!.driverEarningsViewAll,
+                  ),
                 ),
               ],
             ),
@@ -157,9 +157,8 @@ class _HeroBalanceCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.divider),
-        boxShadow: AppShadows.card,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -181,7 +180,7 @@ class _HeroBalanceCard extends StatelessWidget {
                   formatDriverCurrencyCompact(total),
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     fontSize: 28,
                     height: 1.0,
                   ),
@@ -207,7 +206,7 @@ class _HeroBalanceCard extends StatelessWidget {
                         l10n.driverEarningsReadyPayout,
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
                           color: AppColors.brandDark,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           fontSize: 12,
                         ),
                       ),
@@ -333,9 +332,8 @@ class _EarningsStatTile extends StatelessWidget {
         padding: const EdgeInsets.all(13),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: AppColors.divider),
-          boxShadow: AppShadows.card,
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: AppSpace.cardShadow,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -358,7 +356,7 @@ class _EarningsStatTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: AppColors.textPrimary,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],
@@ -376,7 +374,9 @@ class _AveragePerDeliveryText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      AppLocalizations.of(context)!.driverEarningsAvgPerDelivery(formatDriverCurrencyCompact(average)),
+      AppLocalizations.of(
+        context,
+      )!.driverEarningsAvgPerDelivery(formatDriverCurrencyCompact(average)),
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.bodySmall?.copyWith(
         color: AppColors.textSecondary,
@@ -398,10 +398,7 @@ double _sumForMonth(List<BrokerSettlement> history, DateTime month) {
   });
 }
 
-double _sumTripFeedForMonth(
-  List<DriverTripSummary> trips,
-  DateTime month,
-) {
+double _sumTripFeedForMonth(List<DriverTripSummary> trips, DateTime month) {
   return trips.fold<double>(0, (sum, trip) {
     final status = trip.status.trim().toLowerCase();
     if (status != 'delivered' && status != 'completed') return sum;

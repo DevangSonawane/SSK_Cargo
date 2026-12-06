@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:gadidost_core/network/api_client.dart';
@@ -128,142 +129,147 @@ class _BrokerSettlementsScreenState
             top: false,
             child: SingleChildScrollView(
               child: Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(28),
-              border: Border.all(color: AppColors.line),
-              boxShadow: AppShadows.float,
-            ),
-            padding: EdgeInsets.fromLTRB(20, 14, 20, 22),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    width: 44,
-                    height: 5,
-                    decoration: BoxDecoration(
-                      color: AppColors.line,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                  ),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.line),
+                  boxShadow: AppShadows.float,
                 ),
-                const SizedBox(height: 16),
-                Row(
+                padding: EdgeInsets.fromLTRB(20, 14, 20, 22),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Text(
-                        settlement.bookingNumber,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w900,
-                          fontSize: 19,
-                          letterSpacing: -0.2,
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                    ),
-                    _StatusPill(status: settlement.status),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                _SettlementRouteRail(route: settlement.route),
-                if (settlement.truck.isNotEmpty ||
-                    settlement.driver.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  Text(
-                    [
-                      settlement.truck,
-                      settlement.driver,
-                    ].where((part) => part.isNotEmpty).join(' • '),
-                    style: const TextStyle(
-                      color: AppColors.textTertiary,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-                SizedBox(height: 16),
-                _detailLine(
-                  l10n.brokerSettlementsGrossAmount,
-                  '₹${settlement.amount.toStringAsFixed(0)}',
-                ),
-                _detailLine(
-                  l10n.brokerSettlementsPlatformFee,
-                  '₹${settlement.platformFee.toStringAsFixed(2)}',
-                ),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                  decoration: BoxDecoration(
-                    color: AppColors.brandFill,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.brandBorder),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          AppLocalizations.of(
-                            context,
-                          )!.brokerSettlementsNetEarnings,
-                          style: TextStyle(
-                            color: AppColors.brandDark,
-                            fontWeight: FontWeight.w800,
-                            fontSize: 13.5,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        '₹${settlement.netEarnings.toStringAsFixed(2)}',
-                        style: const TextStyle(
-                          color: AppColors.brandDark,
-                          fontWeight: FontWeight.w900,
-                          fontSize: 17,
-                          letterSpacing: -0.3,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 6),
-                const SizedBox(height: 14),
-                SizedBox(
-                  width: double.infinity,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [Color(0xFF2FA56E), Color(0xFF1E7A4C)],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: BorderRadius.circular(999),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Color(0x402FA56E),
-                          blurRadius: 16,
-                          offset: Offset(0, 8),
-                        ),
-                      ],
-                    ),
-                    child: FilledButton(
-                      onPressed: () => Navigator.of(sheetContext).pop(),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: Colors.transparent,
-                        shadowColor: Colors.transparent,
-                        padding: EdgeInsets.symmetric(vertical: 15),
-                        shape: RoundedRectangleBorder(
+                    Center(
+                      child: Container(
+                        width: 44,
+                        height: 5,
+                        decoration: BoxDecoration(
+                          color: AppColors.line,
                           borderRadius: BorderRadius.circular(999),
                         ),
                       ),
-                      child: Text(
-                        AppLocalizations.of(context)!.brokerSettlementsClose,
-                        style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            settlement.bookingNumber,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 19,
+                              letterSpacing: -0.2,
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                        ),
+                        _StatusPill(status: settlement.status),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    _SettlementRouteRail(route: settlement.route),
+                    if (settlement.truck.isNotEmpty ||
+                        settlement.driver.isNotEmpty) ...[
+                      const SizedBox(height: 10),
+                      Text(
+                        [
+                          settlement.truck,
+                          settlement.driver,
+                        ].where((part) => part.isNotEmpty).join(' • '),
+                        style: const TextStyle(
+                          color: AppColors.textTertiary,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                    SizedBox(height: 16),
+                    _detailLine(
+                      l10n.brokerSettlementsGrossAmount,
+                      '₹${settlement.amount.toStringAsFixed(0)}',
+                    ),
+                    _detailLine(
+                      l10n.brokerSettlementsPlatformFee,
+                      '₹${settlement.platformFee.toStringAsFixed(2)}',
+                    ),
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.brandFill,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.brandBorder),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              AppLocalizations.of(
+                                context,
+                              )!.brokerSettlementsNetEarnings,
+                              style: TextStyle(
+                                color: AppColors.brandDark,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13.5,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            '₹${settlement.netEarnings.toStringAsFixed(2)}',
+                            style: const TextStyle(
+                              color: AppColors.brandDark,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 17,
+                              letterSpacing: -0.3,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ),
+                    const SizedBox(height: 6),
+                    const SizedBox(height: 14),
+                    SizedBox(
+                      width: double.infinity,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [Color(0xFF2FA56E), Color(0xFF1E7A4C)],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                          borderRadius: BorderRadius.circular(999),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Color(0x402FA56E),
+                              blurRadius: 16,
+                              offset: Offset(0, 8),
+                            ),
+                          ],
+                        ),
+                        child: FilledButton(
+                          onPressed: () => Navigator.of(sheetContext).pop(),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: Colors.transparent,
+                            shadowColor: Colors.transparent,
+                            padding: EdgeInsets.symmetric(vertical: 15),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                          ),
+                          child: Text(
+                            AppLocalizations.of(
+                              context,
+                            )!.brokerSettlementsClose,
+                            style: TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
               ),
             ),
           ),
@@ -291,7 +297,7 @@ class _TopRow extends StatelessWidget {
             style: TextStyle(
               color: AppColors.textPrimary,
               fontSize: 22,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               letterSpacing: -0.3,
             ),
           ),
@@ -309,7 +315,7 @@ class _TopRow extends StatelessWidget {
               style: const TextStyle(
                 color: AppColors.brandDark,
                 fontSize: 12.5,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -332,13 +338,13 @@ class _SettlementCard extends StatelessWidget {
       settlement.driver,
     ].where((part) => part.isNotEmpty).join(' • ');
     return InkWell(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(12),
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(15),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppColors.line),
           boxShadow: [
             BoxShadow(
@@ -358,7 +364,7 @@ class _SettlementCard extends StatelessWidget {
                   height: 44,
                   decoration: BoxDecoration(
                     color: AppColors.brandFill,
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: AppColors.brandBorder),
                   ),
                   child: const Icon(
@@ -377,7 +383,7 @@ class _SettlementCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           fontSize: 14.5,
                           color: AppColors.textPrimary,
                         ),
@@ -476,7 +482,7 @@ class _MoneyMini extends StatelessWidget {
           style: const TextStyle(
             color: AppColors.textTertiary,
             fontSize: 10.5,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             letterSpacing: 0.4,
           ),
         ),
@@ -488,7 +494,7 @@ class _MoneyMini extends StatelessWidget {
           style: TextStyle(
             color: highlight ? AppColors.brandDark : AppColors.textPrimary,
             fontSize: 14,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
             letterSpacing: -0.2,
           ),
         ),
@@ -604,7 +610,7 @@ class _StatusPill extends StatelessWidget {
         style: TextStyle(
           color: fg,
           fontSize: 11,
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w700,
           letterSpacing: 0.3,
         ),
       ),
@@ -660,7 +666,7 @@ class _SettlementRouteRail extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.fillSubtle,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
         children: [
@@ -728,7 +734,7 @@ class _SettlementRouteRail extends StatelessWidget {
                 style: const TextStyle(
                   color: AppColors.textTertiary,
                   fontSize: 10,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   letterSpacing: 0.8,
                 ),
               ),
@@ -791,8 +797,8 @@ class _SettlementsSkeleton extends StatelessWidget {
           margin: const EdgeInsets.only(bottom: 12),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.line),
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: AppSpace.cardShadow,
           ),
         ),
       ),
@@ -818,8 +824,8 @@ class _EmptyState extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(24, 36, 24, 32),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         children: [
@@ -841,7 +847,7 @@ class _EmptyState extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               fontSize: 17,
               color: AppColors.textPrimary,
             ),

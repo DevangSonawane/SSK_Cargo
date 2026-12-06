@@ -11,6 +11,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:gadidost_core/network/api_client.dart';
 import 'package:gadidost_core/providers/kyc_status_provider.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/widgets/digilocker_verification_card.dart';
 import 'package:gadidost_core/l10n/app_localizations.dart';
 import 'package:gadidost_core/features/auth/presentation/controllers/auth_controller.dart';
@@ -292,7 +293,9 @@ class _DriverKycRegistrationScreenState
       if (mounted) {
         setState(() {
           _initialLoading = false;
-          _errorMessage = AppLocalizations.of(context)!.driverKycNoActiveSession;
+          _errorMessage = AppLocalizations.of(
+            context,
+          )!.driverKycNoActiveSession;
         });
       }
       return;
@@ -422,8 +425,9 @@ class _DriverKycRegistrationScreenState
             content: Text(
               _statusLabel == 'verified'
                   ? AppLocalizations.of(context)!.driverKycVerifiedSnack
-                  : AppLocalizations.of(context)!
-                        .driverKycSubmittedForReviewSnack,
+                  : AppLocalizations.of(
+                      context,
+                    )!.driverKycSubmittedForReviewSnack,
             ),
             backgroundColor: AppColors.brand,
           ),
@@ -501,8 +505,8 @@ class _DriverKycRegistrationScreenState
               ? uploadedName
               : picked.name,
           sourceLabel: source == ImageSource.camera
-            ? AppLocalizations.of(context)!.brokerKycCamera
-            : AppLocalizations.of(context)!.driverKycGallery,
+              ? AppLocalizations.of(context)!.brokerKycCamera
+              : AppLocalizations.of(context)!.driverKycGallery,
           path: picked.path,
           url: uploadedUrl,
         );
@@ -530,8 +534,8 @@ class _DriverKycRegistrationScreenState
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: AppColors.divider),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: AppSpace.cardShadow,
               ),
               child: Padding(
                 padding: const EdgeInsets.all(20),
@@ -542,7 +546,7 @@ class _DriverKycRegistrationScreenState
                     Text(
                       _driverKycDocumentTitle(l10n, document),
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -603,8 +607,8 @@ class _DriverKycRegistrationScreenState
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: AppColors.divider),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: AppSpace.cardShadow,
               ),
               child: Padding(
                 padding: const EdgeInsets.all(20),
@@ -624,7 +628,7 @@ class _DriverKycRegistrationScreenState
                             l10n.driverKycDocumentPreview,
                             style: Theme.of(context).textTheme.titleLarge
                                 ?.copyWith(
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                   color: AppColors.textPrimary,
                                 ),
                           ),
@@ -636,7 +640,7 @@ class _DriverKycRegistrationScreenState
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: AppColors.canvas,
-                        borderRadius: BorderRadius.circular(18),
+                        borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: AppColors.divider),
                       ),
                       child: Row(
@@ -646,7 +650,7 @@ class _DriverKycRegistrationScreenState
                             height: 56,
                             decoration: BoxDecoration(
                               color: AppColors.brandTint,
-                              borderRadius: BorderRadius.circular(16),
+                              borderRadius: BorderRadius.circular(12),
                             ),
                             child: const Icon(
                               AppIcons.insert_drive_file_rounded,
@@ -690,12 +694,12 @@ class _DriverKycRegistrationScreenState
                         foregroundColor: Colors.white,
                         minimumSize: const Size.fromHeight(52),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                       child: Text(
                         l10n.driverKycClose,
-                        style: const TextStyle(fontWeight: FontWeight.w800),
+                        style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                     ),
                   ],
@@ -778,8 +782,9 @@ class _DriverKycRegistrationScreenState
       children: [
         _SectionHeader(
           title: AppLocalizations.of(context)!.driverKycUploadDocumentsTitle,
-          subtitle: AppLocalizations.of(context)!
-              .driverKycUploadDocumentsSubtitle,
+          subtitle: AppLocalizations.of(
+            context,
+          )!.driverKycUploadDocumentsSubtitle,
         ),
         const SizedBox(height: 16),
         for (var i = 0; i < _kycDocuments.length; i++) ...[
@@ -890,10 +895,7 @@ class _DriverKycRegistrationScreenState
           ),
         ),
         const SizedBox(height: 14),
-        _WarningCard(
-          message:
-              l10n.driverKycVerifyCarefully,
-        ),
+        _WarningCard(message: l10n.driverKycVerifyCarefully),
         const SizedBox(height: 14),
         ValueListenableBuilder<bool>(
           valueListenable: _confirmCheckboxController,
@@ -908,8 +910,9 @@ class _DriverKycRegistrationScreenState
                 setState(() {});
               },
               title: Text(
-                AppLocalizations.of(context)!
-                    .driverKycConfirmAccuracyDeclaration,
+                AppLocalizations.of(
+                  context,
+                )!.driverKycConfirmAccuracyDeclaration,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppColors.textPrimary,
                   fontWeight: FontWeight.w600,
@@ -948,7 +951,7 @@ class _DriverKycRegistrationScreenState
           padding: const EdgeInsets.fromLTRB(20, 34, 20, 34),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
                 color: AppColors.brand.withValues(alpha: 0.08),
@@ -996,7 +999,7 @@ class _DriverKycRegistrationScreenState
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 16,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     letterSpacing: 1.1,
                   ),
                 ),
@@ -1029,7 +1032,7 @@ class _DriverKycRegistrationScreenState
           padding: const EdgeInsets.fromLTRB(24, 26, 24, 16),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
                 color: AppColors.brand.withValues(alpha: 0.08),
@@ -1107,7 +1110,7 @@ class _DriverKycRegistrationScreenState
             minimumSize: const Size.fromHeight(60),
             side: const BorderSide(color: AppColors.brand, width: 1.5),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(12),
             ),
           ),
           label: Expanded(
@@ -1162,7 +1165,7 @@ class _DriverKycRegistrationScreenState
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.brandTint,
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -1250,7 +1253,7 @@ class _DriverKycRegistrationScreenState
               backgroundColor: AppColors.brand,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(12),
               ),
             ),
             child: _saving
@@ -1264,7 +1267,7 @@ class _DriverKycRegistrationScreenState
                   )
                 : Text(
                     label,
-                    style: const TextStyle(fontWeight: FontWeight.w800),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
           ),
         ),
@@ -1335,8 +1338,9 @@ class _DriverKycRegistrationScreenState
           if (_digiNeedsFallback) ...[
             const SizedBox(height: 16),
             _CardSection(
-              title: AppLocalizations.of(context)!
-                  .driverKycUploadDocumentsTitle,
+              title: AppLocalizations.of(
+                context,
+              )!.driverKycUploadDocumentsTitle,
               child: Builder(
                 builder: (context) {
                   // Web parity: only the documents DigiLocker couldn't
@@ -1410,17 +1414,19 @@ class _DriverKycRegistrationScreenState
                 _digiAllVerified
                     ? AppLocalizations.of(context)!.driverKycFinish
                     : (_isRejectedStatus(status)
-                          ? AppLocalizations.of(context)!
-                                .driverKycResubmitForReview
-                          : AppLocalizations.of(context)!
-                                .driverKycSubmitForReview),
+                          ? AppLocalizations.of(
+                              context,
+                            )!.driverKycResubmitForReview
+                          : AppLocalizations.of(
+                              context,
+                            )!.driverKycSubmitForReview),
               ),
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.brand,
                 foregroundColor: Colors.white,
-                textStyle: const TextStyle(fontWeight: FontWeight.w900),
+                textStyle: const TextStyle(fontWeight: FontWeight.w700),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
             ),
@@ -1470,12 +1476,12 @@ class _DriverKycRegistrationScreenState
           padding: const EdgeInsets.only(left: 16),
           child: InkWell(
             onTap: () => context.pop(),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(12),
             child: Container(
               margin: const EdgeInsets.symmetric(vertical: 10),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
                     color: AppColors.brand.withValues(alpha: 0.08),
@@ -1497,7 +1503,7 @@ class _DriverKycRegistrationScreenState
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
             fontSize: 22,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
             color: AppColors.textHeading,
           ),
         ),
@@ -1529,7 +1535,7 @@ class _KycIconBadge extends StatelessWidget {
       height: 58,
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Icon(icon, color: color, size: 26),
     );
@@ -1554,7 +1560,7 @@ class _KycStatusSummaryCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.line),
         boxShadow: [
           BoxShadow(
@@ -1588,7 +1594,7 @@ class _KycStatusSummaryCard extends StatelessWidget {
                       style: const TextStyle(
                         color: AppColors.textPrimary,
                         fontSize: 16,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 3),
@@ -1622,7 +1628,7 @@ class _KycStatusSummaryCard extends StatelessWidget {
                   style: TextStyle(
                     color: visuals.color,
                     fontSize: 11,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -1664,7 +1670,7 @@ class _SubmittedDocumentsCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.line),
         boxShadow: [
           BoxShadow(
@@ -1700,7 +1706,7 @@ class _SubmittedDocumentsCard extends StatelessWidget {
                     style: TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 15,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -1710,7 +1716,7 @@ class _SubmittedDocumentsCard extends StatelessWidget {
                   label: Text(AppLocalizations.of(context)!.driverKycEdit),
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.brand,
-                    textStyle: const TextStyle(fontWeight: FontWeight.w900),
+                    textStyle: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
               ],
@@ -1793,7 +1799,7 @@ class _SubmittedFieldTile extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.fillSubtle,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1810,7 +1816,7 @@ class _SubmittedFieldTile extends StatelessWidget {
                   style: const TextStyle(
                     color: AppColors.textTertiary,
                     fontSize: 10,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -1824,7 +1830,7 @@ class _SubmittedFieldTile extends StatelessWidget {
             style: const TextStyle(
               color: AppColors.textPrimary,
               fontSize: 13,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               fontFamily: 'monospace',
             ),
           ),
@@ -1854,7 +1860,7 @@ class _SubmittedDocumentTile extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.fillSubtle,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [
@@ -1877,7 +1883,7 @@ class _SubmittedDocumentTile extends StatelessWidget {
                   style: const TextStyle(
                     color: AppColors.textPrimary,
                     fontSize: 13,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -1901,7 +1907,7 @@ class _SubmittedDocumentTile extends StatelessWidget {
               label: Text(AppLocalizations.of(context)!.driverKycView),
               style: TextButton.styleFrom(
                 foregroundColor: AppColors.brand,
-                textStyle: const TextStyle(fontWeight: FontWeight.w900),
+                textStyle: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
         ],
@@ -2053,7 +2059,7 @@ class _StepperItem extends StatelessWidget {
             '${index + 1}',
             style: const TextStyle(
               color: Colors.white,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               fontSize: 16,
             ),
           ),
@@ -2122,7 +2128,7 @@ class _SectionHeader extends StatelessWidget {
           title,
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
             fontSize: 28,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             color: AppColors.textPrimary,
           ),
         ),
@@ -2249,7 +2255,7 @@ class _KycUploadCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: borderColor),
         boxShadow: [
           BoxShadow(
@@ -2622,12 +2628,12 @@ class _SheetAction extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: muted ? AppColors.fillSubtle : AppColors.canvas,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppColors.divider),
         ),
         child: Row(

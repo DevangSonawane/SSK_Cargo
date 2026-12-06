@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -251,8 +252,8 @@ class _BrokerActiveJobsScreenState
                   if (jobs.isEmpty) {
                     return _ActiveEmptyState(
                       title: l10n.brokerActiveJobsNoActiveJobsFound,
-                      subtitle:
-                          l10n.brokerActiveJobsAssignedAndInTransitJobsWillAppear,
+                      subtitle: l10n
+                          .brokerActiveJobsAssignedAndInTransitJobsWillAppear,
                     );
                   }
                   return LayoutBuilder(
@@ -323,13 +324,17 @@ class _BrokerActiveJobsScreenState
           child: StatefulBuilder(
             builder: (context, setSheetState) {
               return _ActiveSheet(
-                title: AppLocalizations.of(context)!.brokerActiveJobsReportAProblem,
+                title: AppLocalizations.of(
+                  context,
+                )!.brokerActiveJobsReportAProblem,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      AppLocalizations.of(context)!.brokerActiveJobsTo(job.pickup, job.drop),
+                      AppLocalizations.of(
+                        context,
+                      )!.brokerActiveJobsTo(job.pickup, job.drop),
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: AppColors.textSecondary,
                       ),
@@ -348,7 +353,9 @@ class _BrokerActiveJobsScreenState
                         color: AppColors.textSecondary,
                       ),
                       decoration: brokerFieldDecoration(
-                        labelText: AppLocalizations.of(context)!.brokerActiveJobsIssueType,
+                        labelText: AppLocalizations.of(
+                          context,
+                        )!.brokerActiveJobsIssueType,
                         prefixIcon: AppIcons.report_problem_rounded,
                       ),
                       items: [
@@ -369,9 +376,16 @@ class _BrokerActiveJobsScreenState
                       maxLength: 2000,
                       cursorColor: AppColors.brand,
                       style: const TextStyle(color: AppColors.textPrimary),
-                      decoration: _sheetInputDecoration(
-                        AppLocalizations.of(context)!.brokerActiveDescription,
-                      ).copyWith(hintText: AppLocalizations.of(context)!.brokerActiveJobsDescribeWhatWentWrong),
+                      decoration:
+                          _sheetInputDecoration(
+                            AppLocalizations.of(
+                              context,
+                            )!.brokerActiveDescription,
+                          ).copyWith(
+                            hintText: AppLocalizations.of(
+                              context,
+                            )!.brokerActiveJobsDescribeWhatWentWrong,
+                          ),
                     ),
                     const SizedBox(height: 12),
                     Row(
@@ -381,7 +395,11 @@ class _BrokerActiveJobsScreenState
                             onPressed: submitting
                                 ? null
                                 : () => Navigator.of(sheetContext).pop(),
-                            child: Text(AppLocalizations.of(context)!.brokerActiveJobsCancel),
+                            child: Text(
+                              AppLocalizations.of(
+                                context,
+                              )!.brokerActiveJobsCancel,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -409,10 +427,12 @@ class _BrokerActiveJobsScreenState
                             ),
                             child: Text(
                               submitting
-                                  ? AppLocalizations.of(context)!
-                                      .brokerActiveSubmitting
-                                  : AppLocalizations.of(context)!
-                                      .brokerActiveSubmit,
+                                  ? AppLocalizations.of(
+                                      context,
+                                    )!.brokerActiveSubmitting
+                                  : AppLocalizations.of(
+                                      context,
+                                    )!.brokerActiveSubmit,
                             ),
                           ),
                         ),
@@ -447,7 +467,11 @@ class _BrokerActiveJobsScreenState
       if (!mounted) return true;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!.brokerActiveJobsDisputeRaisedOurTeamWillReviewIt),
+          content: Text(
+            AppLocalizations.of(
+              context,
+            )!.brokerActiveJobsDisputeRaisedOurTeamWillReviewIt,
+          ),
           backgroundColor: AppColors.brand,
         ),
       );
@@ -482,17 +506,22 @@ class _BrokerActiveJobsScreenState
           child: StatefulBuilder(
             builder: (context, setSheetState) {
               return _ActiveSheet(
-                title: AppLocalizations.of(context)!.brokerActiveJobsReassignDriver,
+                title: AppLocalizations.of(
+                  context,
+                )!.brokerActiveJobsReassignDriver,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _MiniInfoTile(
                       icon: AppIcons.local_shipping_rounded,
-                      label: AppLocalizations.of(context)!.brokerActiveJobsCurrentlyAssigned,
+                      label: AppLocalizations.of(
+                        context,
+                      )!.brokerActiveJobsCurrentlyAssigned,
                       value: job.driverName.isEmpty
-                          ? AppLocalizations.of(context)!
-                                .brokerActiveJobsNotAssigned
+                          ? AppLocalizations.of(
+                              context,
+                            )!.brokerActiveJobsNotAssigned
                           : job.driverName,
                     ),
                     const SizedBox(height: 12),
@@ -509,7 +538,9 @@ class _BrokerActiveJobsScreenState
                         color: AppColors.textSecondary,
                       ),
                       decoration: brokerFieldDecoration(
-                        labelText: AppLocalizations.of(context)!.brokerActiveJobsReassignTo,
+                        labelText: AppLocalizations.of(
+                          context,
+                        )!.brokerActiveJobsReassignTo,
                         prefixIcon: AppIcons.person_rounded,
                       ),
                       items: [
@@ -539,9 +570,11 @@ class _BrokerActiveJobsScreenState
                       maxLines: 3,
                       cursorColor: AppColors.brand,
                       style: const TextStyle(color: AppColors.textPrimary),
-                      decoration: _sheetInputDecoration(
-                        'Reason',
-                      ).copyWith(hintText: AppLocalizations.of(context)!.brokerActiveJobsOptionalReasonForReassignment),
+                      decoration: _sheetInputDecoration('Reason').copyWith(
+                        hintText: AppLocalizations.of(
+                          context,
+                        )!.brokerActiveJobsOptionalReasonForReassignment,
+                      ),
                     ),
                     const SizedBox(height: 16),
                     SizedBox(
@@ -565,10 +598,12 @@ class _BrokerActiveJobsScreenState
                         ),
                         child: Text(
                           submitting
-                              ? AppLocalizations.of(sheetContext)!
-                                    .brokerFlowReassigning
-                              : AppLocalizations.of(sheetContext)!
-                                    .brokerActiveJobsReassignDriver,
+                              ? AppLocalizations.of(
+                                  sheetContext,
+                                )!.brokerFlowReassigning
+                              : AppLocalizations.of(
+                                  sheetContext,
+                                )!.brokerActiveJobsReassignDriver,
                         ),
                       ),
                     ),
@@ -593,7 +628,9 @@ class _BrokerActiveJobsScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            AppLocalizations.of(context)!.brokerActiveJobsCanTFindTheOriginalJobRequest,
+            AppLocalizations.of(
+              context,
+            )!.brokerActiveJobsCanTFindTheOriginalJobRequest,
           ),
           backgroundColor: AppColors.dangerIcon,
         ),
@@ -615,7 +652,9 @@ class _BrokerActiveJobsScreenState
       if (!mounted) return true;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!.brokerActiveJobsDriverReassigned),
+          content: Text(
+            AppLocalizations.of(context)!.brokerActiveJobsDriverReassigned,
+          ),
           backgroundColor: AppColors.brand,
         ),
       );
@@ -649,18 +688,12 @@ class _ActiveJobsHeader extends StatelessWidget {
             children: [
               Text(
                 l10n.brokerActiveJobsActiveJobs,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w900,
-                ),
+                style: AppType.screenTitle(context),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 2),
               Text(
                 l10n.brokerActiveJobsJobsCurrentlyInProgress(total),
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
-                  fontWeight: FontWeight.w700,
-                ),
+                style: AppType.body(context),
               ),
             ],
           ),
@@ -694,8 +727,7 @@ class _ActiveJobCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: AppColors.line),
-        boxShadow: AppShadows.card,
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -735,7 +767,7 @@ class _ActiveJobCard extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   color: AppColors.textPrimary,
                   fontFamily: 'monospace',
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -747,7 +779,7 @@ class _ActiveJobCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: AppColors.textPrimary,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               height: 1.25,
             ),
           ),
@@ -813,7 +845,7 @@ class _ActiveJobCard extends StatelessWidget {
             AppLocalizations.of(context)!.brokerActiveJobsTRIPPROGRESS,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: AppColors.textTertiary,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               fontSize: 10,
             ),
           ),
@@ -830,13 +862,17 @@ class _ActiveJobCard extends StatelessWidget {
                   children: [
                     _TextAction(
                       icon: AppIcons.flag_rounded,
-                      label: AppLocalizations.of(context)!.brokerActiveJobsReportAProblem,
+                      label: AppLocalizations.of(
+                        context,
+                      )!.brokerActiveJobsReportAProblem,
                       color: AppColors.dangerIcon,
                       onTap: onDispute,
                     ),
                     _TextAction(
                       icon: AppIcons.navigation_rounded,
-                      label: AppLocalizations.of(context)!.brokerActiveJobsTrackLive,
+                      label: AppLocalizations.of(
+                        context,
+                      )!.brokerActiveJobsTrackLive,
                       color: AppColors.brand,
                       onTap: onTrack,
                     ),
@@ -852,7 +888,9 @@ class _ActiveJobCard extends StatelessWidget {
                   children: [
                     _TextAction(
                       icon: AppIcons.repeat_rounded,
-                      label: AppLocalizations.of(context)!.brokerActiveJobsReassignDriver,
+                      label: AppLocalizations.of(
+                        context,
+                      )!.brokerActiveJobsReassignDriver,
                       color: AppColors.brand,
                       onTap: onReassign,
                     ),
@@ -887,7 +925,7 @@ class _ActiveSheet extends StatelessWidget {
       constraints: const BoxConstraints(maxHeight: 560),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.12),
@@ -908,7 +946,7 @@ class _ActiveSheet extends StatelessWidget {
                 title,
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 14),
@@ -950,7 +988,7 @@ class _ActiveEmptyState extends StatelessWidget {
             title,
             style: Theme.of(
               context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 6),
           Text(
@@ -999,7 +1037,7 @@ class _MiniInfoTile extends StatelessWidget {
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: AppColors.textTertiary,
                     fontSize: 10,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 3),
@@ -1009,7 +1047,7 @@ class _MiniInfoTile extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ],
@@ -1055,7 +1093,7 @@ class _RouteLine extends StatelessWidget {
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppColors.textTertiary,
                   fontSize: 10,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 2),
@@ -1095,7 +1133,7 @@ class _StatusPill extends StatelessWidget {
         label,
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
           color: color,
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w700,
           fontSize: 10,
         ),
       ),
@@ -1144,7 +1182,7 @@ class _ProgressDots extends StatelessWidget {
                         ? AppColors.brand
                         : AppColors.textTertiary,
                     fontSize: 9,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ],
@@ -1192,7 +1230,7 @@ class _TextAction extends StatelessWidget {
               label,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                 color: color,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],
@@ -1618,10 +1656,7 @@ String _lead(String value) {
   return value.substring(0, index).trim();
 }
 
-List<TrackingTimelineStep> _timelineFor(
-  AppLocalizations l10n,
-  String status,
-) {
+List<TrackingTimelineStep> _timelineFor(AppLocalizations l10n, String status) {
   const order = [
     'assigned',
     'en_route_pickup',

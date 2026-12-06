@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
-import 'package:gadidost_core/features/fleet/broker_flow_widgets.dart';
+import 'package:gadidost_core/widgets/app_page_header.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:gadidost_core/l10n/app_localizations.dart';
@@ -123,7 +124,10 @@ class _BrokerProfileScreenState extends ConsumerState<BrokerProfileScreen> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 14, 20, 96),
             children: [
-              BrokerBackButton(onTap: () => context.go('/broker/home')),
+              AppPageHeader(
+                title: l10n.navProfile,
+                onBack: () => context.go('/broker/home'),
+              ),
               const SizedBox(height: 10),
               _ProfileCard(
                 user: user,
@@ -258,90 +262,96 @@ class _ProfileCard extends StatelessWidget {
     final displayName = user?.displayName.trim().isNotEmpty == true
         ? user!.displayName.trim()
         : l10n.brokerAccount;
-    final initial = displayName.isEmpty ? 'B' : displayName[0].toUpperCase();
+    final phone = user?.phone.trim() ?? '';
+    final email = user?.email?.trim() ?? '';
+    final contact = [phone, email].where((v) => v.isNotEmpty).join(' · ');
 
+    // Same white hero as the client and driver profiles.
     return Container(
-      padding: const EdgeInsets.all(20),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(AppSpace.card, 8, 4, 16),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.brand, AppColors.brandBright],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        boxShadow: AppShadows.brandGlow,
+        color: context.colors.surface,
+        borderRadius: BorderRadius.circular(AppSpace.cardRadius),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         children: [
-          Container(
-            width: 72,
-            height: 72,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: kycApproved
-                  ? AppColors.brand.withValues(alpha: 0.25)
-                  : AppColors.warningFill,
-              border: Border.all(
-                color: kycApproved
-                    ? Colors.white.withValues(alpha: 0.32)
-                    : AppColors.warningBorder,
-                width: 2,
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: () => context.push('/manage-account'),
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.brand,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                minimumSize: const Size(0, 32),
+              ),
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('View'),
+                  Icon(AppIcons.chevron_right_rounded, size: 18),
+                ],
               ),
             ),
-            child: Center(
-              child: Text(
-                initial,
-                style: TextStyle(
-                  color: kycApproved ? Colors.white : AppColors.warningText,
-                  fontSize: 26,
-                  fontWeight: FontWeight.w900,
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Column(
+              children: [
+                Text(
+                  displayName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: AppType.display(context),
                 ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            displayName,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 20,
-              fontWeight: FontWeight.w900,
-            ),
-          ),
-          const SizedBox(height: 5),
-          Text(
-            user?.email ?? l10n.noEmailConnected,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.64),
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
-            ),
-            child: Text(
-              l10n.standardPlan,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
-              ),
+                const SizedBox(height: 2),
+                Text(
+                  contact.isNotEmpty ? contact : l10n.noEmailConnected,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: AppType.body(context),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _HeroChip(
+                      label: kycApproved ? l10n.verified : l10n.kycPending,
+                      warning: !kycApproved,
+                    ),
+                    _HeroChip(label: l10n.standardPlan),
+                  ],
+                ),
+              ],
             ),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _HeroChip extends StatelessWidget {
+  const _HeroChip({required this.label, this.warning = false});
+
+  final String label;
+  final bool warning;
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = warning ? AppColors.warningText : AppColors.brandDark;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: warning ? AppColors.warningFill : AppColors.brandFill,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(label, style: AppType.label(context).copyWith(color: fg)),
     );
   }
 }
@@ -382,7 +392,7 @@ class _LanguageTile extends StatelessWidget {
                   style: const TextStyle(
                     color: AppColors.textPrimary,
                     fontSize: 14,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 3),
@@ -404,7 +414,7 @@ class _LanguageTile extends StatelessWidget {
             width: 132,
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.line.withValues(alpha: 0.75)),
               boxShadow: [
                 BoxShadow(
@@ -423,7 +433,7 @@ class _LanguageTile extends StatelessWidget {
               child: DropdownButtonFormField<String>(
                 initialValue: selected,
                 isExpanded: true,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(12),
                 dropdownColor: Colors.white,
                 icon: const Icon(
                   AppIcons.keyboard_arrow_down_rounded,
@@ -432,7 +442,7 @@ class _LanguageTile extends StatelessWidget {
                 ),
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppColors.textSecondary,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
                 decoration: const InputDecoration(
                   isDense: true,
@@ -474,15 +484,15 @@ class _ProfileSection extends StatelessWidget {
           title,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
             color: AppColors.textPrimary,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(height: 10),
         Container(
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: AppColors.line),
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: AppSpace.cardShadow,
           ),
           child: Column(
             children: [
@@ -533,7 +543,7 @@ class _ProfileMenuTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
         decoration: BoxDecoration(
           color: highlighted ? AppColors.warningFill : Colors.transparent,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
           border: highlighted
               ? Border.all(color: AppColors.warningBorder)
               : null,
@@ -559,7 +569,7 @@ class _ProfileMenuTile extends StatelessWidget {
                     style: const TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 14,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 3),

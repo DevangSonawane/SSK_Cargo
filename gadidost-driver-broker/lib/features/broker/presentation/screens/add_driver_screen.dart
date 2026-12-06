@@ -333,7 +333,7 @@ class _AddDriverScreenState extends ConsumerState<AddDriverScreen> {
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) => Dialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         backgroundColor: Colors.white,
         insetPadding: const EdgeInsets.symmetric(horizontal: 24),
         child: Padding(
@@ -349,7 +349,7 @@ class _AddDriverScreenState extends ConsumerState<AddDriverScreen> {
                     height: 48,
                     decoration: BoxDecoration(
                       color: AppColors.brandFill,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: AppColors.brandBorder),
                     ),
                     child: const Icon(
@@ -365,7 +365,7 @@ class _AddDriverScreenState extends ConsumerState<AddDriverScreen> {
                       style: const TextStyle(
                         color: AppColors.textPrimary,
                         fontSize: 15,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         height: 1.35,
                       ),
                     ),
@@ -377,7 +377,7 @@ class _AddDriverScreenState extends ConsumerState<AddDriverScreen> {
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
                   color: AppColors.fillSubtle,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -387,7 +387,7 @@ class _AddDriverScreenState extends ConsumerState<AddDriverScreen> {
                       style: const TextStyle(
                         color: AppColors.textPrimary,
                         fontSize: 14,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -396,7 +396,7 @@ class _AddDriverScreenState extends ConsumerState<AddDriverScreen> {
                       style: TextStyle(
                         color: AppColors.textTertiary,
                         fontSize: 10.5,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         letterSpacing: 0.8,
                       ),
                     ),
@@ -412,7 +412,7 @@ class _AddDriverScreenState extends ConsumerState<AddDriverScreen> {
                             style: const TextStyle(
                               color: AppColors.textPrimary,
                               fontSize: 16,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               fontFamily: 'monospace',
                               letterSpacing: 0.5,
                             ),
@@ -451,7 +451,7 @@ class _AddDriverScreenState extends ConsumerState<AddDriverScreen> {
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 12.5,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ),
@@ -485,7 +485,7 @@ class _AddDriverScreenState extends ConsumerState<AddDriverScreen> {
                   ),
                   child: Text(
                     AppLocalizations.of(context)!.addDriverDone,
-                    style: TextStyle(fontWeight: FontWeight.w800),
+                    style: TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
@@ -503,7 +503,7 @@ class _AddDriverScreenState extends ConsumerState<AddDriverScreen> {
       context: context,
       builder: (dialogContext) => Dialog(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: BorderRadius.circular(12),
         ),
         backgroundColor: Colors.white,
         insetPadding: const EdgeInsets.symmetric(horizontal: 24),
@@ -520,7 +520,7 @@ class _AddDriverScreenState extends ConsumerState<AddDriverScreen> {
                     height: 48,
                     decoration: BoxDecoration(
                       color: AppColors.warningFill,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: AppColors.warningBorder),
                     ),
                     child: const Icon(
@@ -536,7 +536,7 @@ class _AddDriverScreenState extends ConsumerState<AddDriverScreen> {
                       style: TextStyle(
                         color: AppColors.textPrimary,
                         fontSize: 17,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         height: 1.25,
                       ),
                     ),
@@ -570,7 +570,7 @@ class _AddDriverScreenState extends ConsumerState<AddDriverScreen> {
                       ),
                       child: Text(
                         AppLocalizations.of(context)!.addDriverKeepEditing,
-                        style: TextStyle(fontWeight: FontWeight.w800),
+                        style: TextStyle(fontWeight: FontWeight.w700),
                       ),
                     ),
                   ),
@@ -588,7 +588,7 @@ class _AddDriverScreenState extends ConsumerState<AddDriverScreen> {
                       ),
                       child: Text(
                         AppLocalizations.of(context)!.addDriverViewDrivers,
-                        style: TextStyle(fontWeight: FontWeight.w800),
+                        style: TextStyle(fontWeight: FontWeight.w700),
                       ),
                     ),
                   ),
@@ -619,7 +619,7 @@ class _AddDriverScreenState extends ConsumerState<AddDriverScreen> {
             : _truckIdForDriver(trucks, driver.assignedVehicle));
 
     return Theme(
-      data: AppTheme.light,
+      data: AppTheme.clientLight,
       child: Scaffold(
         backgroundColor: AppColors.canvas,
         body: SafeArea(
@@ -992,7 +992,7 @@ class _AddDriverScreenState extends ConsumerState<AddDriverScreen> {
                                     _isEditing ? l10n.addDriverUpdateAction : l10n.addDriverAddTitle,
                                     style: const TextStyle(
                                       fontSize: 18,
-                                      fontWeight: FontWeight.w800,
+                                      fontWeight: FontWeight.w700,
                                       color: Colors.white,
                                     ),
                                   ),
@@ -1087,7 +1087,7 @@ class _DriverAvatarHero extends StatelessWidget {
                       : l10n.addDriverAddPhotoTitle,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: Colors.white,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 5),
@@ -1189,7 +1189,7 @@ class _FormSection extends StatelessWidget {
                 title,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -1241,7 +1241,7 @@ class _ReadonlyDriverCard extends StatelessWidget {
                 l10n.addDriverAccountDetails,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -1250,7 +1250,7 @@ class _ReadonlyDriverCard extends StatelessWidget {
           Text(
             driver.name,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
             ),
           ),

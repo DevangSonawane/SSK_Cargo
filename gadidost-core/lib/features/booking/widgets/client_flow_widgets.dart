@@ -18,6 +18,7 @@ import 'package:gadidost_core/network/api_client.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
 import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/widgets/truck_art.dart';
+import 'package:gadidost_core/widgets/app_bottom_bar.dart';
 import 'package:gadidost_core/widgets/fare_editor.dart';
 import 'package:gadidost_core/theme/client_map_theme.dart';
 import 'package:gadidost_core/providers/app_providers.dart';

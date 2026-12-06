@@ -228,7 +228,7 @@ class _BrokerTrackLiveScreenState
                           style: Theme.of(context).textTheme.headlineSmall
                               ?.copyWith(
                                 color: AppColors.textPrimary,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w700,
                               ),
                         ),
                         const SizedBox(height: 4),
@@ -255,7 +255,7 @@ class _BrokerTrackLiveScreenState
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: context.colors.line),
                   boxShadow: [
                     BoxShadow(
@@ -315,7 +315,7 @@ class _BrokerTrackLiveScreenState
                         side: const BorderSide(color: AppColors.brandBorder),
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                     ),
@@ -330,7 +330,7 @@ class _BrokerTrackLiveScreenState
                         backgroundColor: AppColors.brand,
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                     ),
@@ -438,7 +438,7 @@ class _LiveBadgeState extends State<_LiveBadge>
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 11,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   letterSpacing: 0.8,
                 ),
               ),
@@ -469,7 +469,7 @@ class _TrackStatusPill extends StatelessWidget {
         label,
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
           color: color,
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w700,
           fontSize: 11,
         ),
       ),
@@ -491,7 +491,7 @@ class _TrackRouteCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.line),
         boxShadow: [
           BoxShadow(
@@ -509,7 +509,7 @@ class _TrackRouteCard extends StatelessWidget {
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: colors.textPrimary,
               fontSize: 16,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 14),
@@ -517,7 +517,7 @@ class _TrackRouteCard extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: colors.fillSubtle,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: colors.line),
             ),
             child: Column(
@@ -677,7 +677,7 @@ class _TrackMetaTile extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.line),
       ),
       child: Column(
@@ -753,7 +753,7 @@ class _TrackProgressCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.line),
         boxShadow: [
           BoxShadow(
@@ -771,7 +771,7 @@ class _TrackProgressCard extends StatelessWidget {
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: colors.textPrimary,
               fontSize: 16,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 14),
@@ -801,7 +801,7 @@ class _TrackProgressCard extends StatelessWidget {
                               ? AppColors.brand
                               : colors.textTertiary,
                           fontSize: 9,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ],
@@ -851,7 +851,7 @@ class _TrackDriverCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.line),
         boxShadow: [
           BoxShadow(
@@ -875,7 +875,7 @@ class _TrackDriverCard extends StatelessWidget {
               initials.isEmpty ? 'D' : initials,
               style: Theme.of(context).textTheme.labelLarge?.copyWith(
                 color: const Color(0xFF2FA56E),
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -890,7 +890,7 @@ class _TrackDriverCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     color: colors.textPrimary,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 if (phone.isNotEmpty) ...[
@@ -951,7 +951,7 @@ class _TrackTruckCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.line),
         boxShadow: [
           BoxShadow(
@@ -968,7 +968,7 @@ class _TrackTruckCard extends StatelessWidget {
             height: 44,
             decoration: BoxDecoration(
               color: colors.brandFill,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
               AppIcons.local_shipping_outlined,
@@ -996,7 +996,7 @@ class _TrackTruckCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     color: colors.textPrimary,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ],

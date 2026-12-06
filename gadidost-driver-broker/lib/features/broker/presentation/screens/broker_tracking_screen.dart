@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -114,10 +115,12 @@ class _BrokerTrackingScreenState extends ConsumerState<BrokerTrackingScreen> {
                       children: [
                         Expanded(
                           child: Text(
-                            AppLocalizations.of(context)!.brokerTrackingDriverHasNotBegunNegotiation,
+                            AppLocalizations.of(
+                              context,
+                            )!.brokerTrackingDriverHasNotBegunNegotiation,
                             style: Theme.of(dialogContext).textTheme.titleLarge
                                 ?.copyWith(
-                                  fontWeight: FontWeight.w900,
+                                  fontWeight: FontWeight.w700,
                                   color: AppColors.textPrimary,
                                 ),
                           ),
@@ -131,7 +134,9 @@ class _BrokerTrackingScreenState extends ConsumerState<BrokerTrackingScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      AppLocalizations.of(context)!.brokerTrackingClickHereToNegotiateThisTimedOut,
+                      AppLocalizations.of(
+                        context,
+                      )!.brokerTrackingClickHereToNegotiateThisTimedOut,
                       style: Theme.of(dialogContext).textTheme.bodyMedium
                           ?.copyWith(
                             color: AppColors.textSecondary,
@@ -251,7 +256,7 @@ class _BrokerTrackingScreenState extends ConsumerState<BrokerTrackingScreen> {
                     l10n.brokerTrackingRemainingNegotiation,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -279,7 +284,7 @@ class _BrokerTrackingScreenState extends ConsumerState<BrokerTrackingScreen> {
                                       : timedOutRequests[index].bookingNumber,
                                   style: Theme.of(context).textTheme.titleMedium
                                       ?.copyWith(
-                                        fontWeight: FontWeight.w800,
+                                        fontWeight: FontWeight.w700,
                                         color: AppColors.textPrimary,
                                       ),
                                 ),
@@ -331,10 +336,12 @@ class _BrokerTrackingScreenState extends ConsumerState<BrokerTrackingScreen> {
                 if (timedOutRequests.isEmpty &&
                     negotiationNotifications.isNotEmpty) ...[
                   Text(
-                    AppLocalizations.of(context)!.brokerTrackingNegotiationReady,
+                    AppLocalizations.of(
+                      context,
+                    )!.brokerTrackingNegotiationReady,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -355,20 +362,22 @@ class _BrokerTrackingScreenState extends ConsumerState<BrokerTrackingScreen> {
                         children: [
                           Text(
                             negotiationNotifications[index].title.isEmpty
-                                ? AppLocalizations.of(context)!
-                                      .brokerTrackingTimedOutNegotiation
+                                ? AppLocalizations.of(
+                                    context,
+                                  )!.brokerTrackingTimedOutNegotiation
                                 : negotiationNotifications[index].title,
                             style: Theme.of(context).textTheme.titleMedium
                                 ?.copyWith(
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                   color: AppColors.textPrimary,
                                 ),
                           ),
                           const SizedBox(height: 6),
                           Text(
                             negotiationNotifications[index].message.isEmpty
-                                ? AppLocalizations.of(context)!
-                                      .brokerTrackingOpenToContinueNegotiation
+                                ? AppLocalizations.of(
+                                    context,
+                                  )!.brokerTrackingOpenToContinueNegotiation
                                 : negotiationNotifications[index].message,
                             style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(color: AppColors.accentBlue),
@@ -400,18 +409,14 @@ class _BrokerTrackingScreenState extends ConsumerState<BrokerTrackingScreen> {
                 ],
                 Text(
                   AppLocalizations.of(context)!.brokerTrackingDrivers,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w900,
-                  ),
+                  style: AppType.screenTitle(context),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 2),
                 Text(
-                  AppLocalizations.of(context)!.brokerTrackingMonitorYourDriversAndLiveTrips,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  AppLocalizations.of(
+                    context,
+                  )!.brokerTrackingMonitorYourDriversAndLiveTrips,
+                  style: AppType.body(context),
                 ),
                 const SizedBox(height: 14),
                 Container(
@@ -432,7 +437,9 @@ class _BrokerTrackingScreenState extends ConsumerState<BrokerTrackingScreen> {
                         AppIcons.search_rounded,
                         color: AppColors.textTertiary,
                       ),
-                      hintText: AppLocalizations.of(context)!.brokerTrackingSearchDriversPhoneOrVehicle,
+                      hintText: AppLocalizations.of(
+                        context,
+                      )!.brokerTrackingSearchDriversPhoneOrVehicle,
                       hintStyle: const TextStyle(
                         color: AppColors.textTertiary,
                         fontWeight: FontWeight.w600,
@@ -462,14 +469,15 @@ class _BrokerTrackingScreenState extends ConsumerState<BrokerTrackingScreen> {
                         children: [
                           Flexible(
                             child: Text(
-                              AppLocalizations.of(context)!
-                                  .brokerTrackingYourDrivers,
+                              AppLocalizations.of(
+                                context,
+                              )!.brokerTrackingYourDrivers,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(context).textTheme.titleLarge
                                   ?.copyWith(
                                     color: AppColors.textPrimary,
-                                    fontWeight: FontWeight.w800,
+                                    fontWeight: FontWeight.w700,
                                   ),
                             ),
                           ),
@@ -555,23 +563,27 @@ class _BrokerTrackingScreenState extends ConsumerState<BrokerTrackingScreen> {
                           children: [
                             Text(
                               query.isEmpty
-                                  ? AppLocalizations.of(context)!
-                                        .brokerTrackingNoDriversYet
-                                  : AppLocalizations.of(context)!
-                                        .brokerTrackingNoDriversMatch(query),
+                                  ? AppLocalizations.of(
+                                      context,
+                                    )!.brokerTrackingNoDriversYet
+                                  : AppLocalizations.of(
+                                      context,
+                                    )!.brokerTrackingNoDriversMatch(query),
                               style: Theme.of(context).textTheme.titleMedium
                                   ?.copyWith(
-                                    fontWeight: FontWeight.w800,
+                                    fontWeight: FontWeight.w700,
                                     color: AppColors.textPrimary,
                                   ),
                             ),
                             const SizedBox(height: 6),
                             Text(
                               query.isEmpty
-                                  ? AppLocalizations.of(context)!
-                                        .brokerTrackingCreateDriverFromPlus
-                                  : AppLocalizations.of(context)!
-                                        .brokerTrackingTryDifferentQuery,
+                                  ? AppLocalizations.of(
+                                      context,
+                                    )!.brokerTrackingCreateDriverFromPlus
+                                  : AppLocalizations.of(
+                                      context,
+                                    )!.brokerTrackingTryDifferentQuery,
                               style: Theme.of(context).textTheme.bodyMedium
                                   ?.copyWith(color: AppColors.textSecondary),
                             ),
@@ -766,9 +778,7 @@ Future<void> _showDriverActions(
               setDialogState(() => resetting = false);
               ScaffoldMessenger.of(dialogContext).showSnackBar(
                 SnackBar(
-                  content: Text(
-                    userFacingError(error),
-                  ),
+                  content: Text(userFacingError(error)),
                   backgroundColor: AppColors.dangerIcon,
                 ),
               );
@@ -818,7 +828,7 @@ Future<void> _showDriverActions(
                           style: Theme.of(dialogContext).textTheme.titleLarge
                               ?.copyWith(
                                 color: driverAvatarTextColor(driver.status),
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w700,
                               ),
                         ),
                       ),
@@ -831,10 +841,12 @@ Future<void> _showDriverActions(
                               driver.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: Theme.of(dialogContext).textTheme.titleLarge
+                              style: Theme.of(dialogContext)
+                                  .textTheme
+                                  .titleLarge
                                   ?.copyWith(
                                     color: AppColors.textPrimary,
-                                    fontWeight: FontWeight.w900,
+                                    fontWeight: FontWeight.w700,
                                   ),
                             ),
                             const SizedBox(height: 5),
@@ -862,7 +874,7 @@ Future<void> _showDriverActions(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       color: AppColors.fillSubtle,
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: AppColors.line),
                     ),
                     child: Column(
@@ -897,22 +909,19 @@ Future<void> _showDriverActions(
                                 color: Colors.white,
                               ),
                             )
-                          : const Icon(
-                              AppIcons.lock_outline_rounded,
-                              size: 19,
-                            ),
+                          : const Icon(AppIcons.lock_outline_rounded, size: 19),
                       label: Text(
                         resetting ? 'Resetting…' : 'Reset login session',
                         style: const TextStyle(
                           fontSize: 15,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       style: FilledButton.styleFrom(
                         backgroundColor: AppColors.dangerIcon,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                     ),
@@ -921,10 +930,8 @@ Future<void> _showDriverActions(
                   Text(
                     'Signs them out everywhere so they can log in again.',
                     textAlign: TextAlign.center,
-                    style: Theme.of(dialogContext).textTheme.bodySmall?.copyWith(
-                      color: AppColors.textTertiary,
-                      fontSize: 12,
-                    ),
+                    style: Theme.of(dialogContext).textTheme.bodySmall
+                        ?.copyWith(color: AppColors.textTertiary, fontSize: 12),
                   ),
                 ],
               ),
@@ -966,7 +973,7 @@ class _DriverActionRow extends StatelessWidget {
               style: const TextStyle(
                 color: AppColors.textPrimary,
                 fontSize: 12,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -1031,11 +1038,9 @@ Future<void> _confirmDeleteDriver(
     );
   } catch (error) {
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(userFacingError(error)),
-      ),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(userFacingError(error))));
   }
 }
 
@@ -1133,7 +1138,7 @@ class _DriverRequestsSheetState extends ConsumerState<_DriverRequestsSheet> {
         child: Container(
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(12),
           ),
           padding: EdgeInsets.fromLTRB(18, 18, 18, 22),
           child: Column(
@@ -1155,7 +1160,7 @@ class _DriverRequestsSheetState extends ConsumerState<_DriverRequestsSheet> {
                   Text(
                     AppLocalizations.of(context)!.driverRequests,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
                     ),
                   ),
@@ -1175,13 +1180,9 @@ class _DriverRequestsSheetState extends ConsumerState<_DriverRequestsSheet> {
               const SizedBox(height: 12),
               Expanded(
                 child: requestsAsync.when(
-                  loading: () =>
-                      Center(child: CircularProgressIndicator()),
-                  error: (error, _) => Center(
-                    child: Text(
-                      userFacingError(error),
-                    ),
-                  ),
+                  loading: () => Center(child: CircularProgressIndicator()),
+                  error: (error, _) =>
+                      Center(child: Text(userFacingError(error))),
                   data: (requests) {
                     if (requests.isEmpty) {
                       return Center(
@@ -1219,7 +1220,7 @@ class _DriverRequestsSheetState extends ConsumerState<_DriverRequestsSheet> {
                                           .textTheme
                                           .titleMedium
                                           ?.copyWith(
-                                            fontWeight: FontWeight.w800,
+                                            fontWeight: FontWeight.w700,
                                             color: AppColors.textPrimary,
                                           ),
                                     ),
@@ -1327,8 +1328,8 @@ class _DriverRequestsSheetState extends ConsumerState<_DriverRequestsSheet> {
                                                         .counterDriverRequestAsDriver(
                                                           accessToken: token,
                                                           id: request.id,
-                                                          amount: counter
-                                                              .amount,
+                                                          amount:
+                                                              counter.amount,
                                                           // The dialog's note was
                                                           // collected but dropped
                                                           // before — web sends it.
@@ -1344,7 +1345,9 @@ class _DriverRequestsSheetState extends ConsumerState<_DriverRequestsSheet> {
                                                 }
                                               },
                                         child: Text(
-                                          AppLocalizations.of(context)!.brokerTrackingChangeFare,
+                                          AppLocalizations.of(
+                                            context,
+                                          )!.brokerTrackingChangeFare,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                         ),
@@ -1390,7 +1393,7 @@ class _BrokerAssignedInlineBadge extends StatelessWidget {
             : l10n.brokerTrackingBrokerAssignedNoFareChange,
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
           color: AppColors.brand,
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );
@@ -1439,9 +1442,7 @@ class _CounterFareDialogState extends State<_CounterFareDialog> {
               keyboardType: TextInputType.number,
               cursorColor: AppColors.brand,
               style: const TextStyle(color: AppColors.textPrimary),
-              decoration: InputDecoration(
-                labelText: l10n.brokerTrackingAmount,
-              ),
+              decoration: InputDecoration(labelText: l10n.brokerTrackingAmount),
             ),
             const SizedBox(height: 10),
             TextField(
@@ -1619,14 +1620,9 @@ class _BrokerDriverTripSheetState
           'halting_rate_per_hour',
         ]),
         haltingHours:
-            _tripDouble(tripPayload, ['haltingHours', 'halting_hours']) ??
-            0,
+            _tripDouble(tripPayload, ['haltingHours', 'halting_hours']) ?? 0,
         haltingCharge:
-            _tripDouble(tripPayload, [
-              'haltingCharge',
-              'halting_charge',
-            ]) ??
-            0,
+            _tripDouble(tripPayload, ['haltingCharge', 'halting_charge']) ?? 0,
       );
     } catch (_) {
       return _BrokerDriverTripSnapshot.fromDriver(
@@ -1707,11 +1703,9 @@ class _BrokerDriverTripSheetState
       });
     } on ApiException catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(userFacingError(error)),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(userFacingError(error))));
     } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(
@@ -1803,11 +1797,9 @@ class _BrokerDriverTripSheetState
       await _refresh();
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(userFacingError(error)),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(userFacingError(error))));
     }
   }
 
@@ -1863,11 +1855,9 @@ class _BrokerDriverTripSheetState
       await _refresh();
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(userFacingError(error)),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(userFacingError(error))));
     }
   }
 
@@ -1894,11 +1884,9 @@ class _BrokerDriverTripSheetState
       await _refresh();
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(userFacingError(error)),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(userFacingError(error))));
     }
   }
 
@@ -1934,11 +1922,9 @@ class _BrokerDriverTripSheetState
       await _refresh();
     } on ApiException catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(userFacingError(error)),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(userFacingError(error))));
     } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(
@@ -2040,11 +2026,9 @@ class _BrokerDriverTripSheetState
       await _refresh();
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(userFacingError(error)),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(userFacingError(error))));
     }
   }
 
@@ -2073,11 +2057,9 @@ class _BrokerDriverTripSheetState
       await _refresh();
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(userFacingError(error)),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(userFacingError(error))));
     }
   }
 
@@ -2091,7 +2073,7 @@ class _BrokerDriverTripSheetState
         constraints: BoxConstraints(maxHeight: height * 0.9),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(28),
+          borderRadius: BorderRadius.circular(12),
         ),
         child: FutureBuilder<_BrokerDriverTripSnapshot>(
           future: _snapshotFuture,
@@ -2129,7 +2111,7 @@ class _BrokerDriverTripSheetState
                             widget.driver.name,
                             style: Theme.of(context).textTheme.titleLarge
                                 ?.copyWith(
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                   color: AppColors.textPrimary,
                                 ),
                           ),
@@ -2203,14 +2185,25 @@ class _BrokerDriverTripSheetState
                         if (data.shipment.expectedDeliveryHours != null)
                           _TripInfoChip(
                             icon: AppIcons.schedule_rounded,
-                            label:
-                                AppLocalizations.of(context)!.brokerTrackingSLA(_formatTripHours(data.shipment.expectedDeliveryHours!)),
+                            label: AppLocalizations.of(context)!
+                                .brokerTrackingSLA(
+                                  _formatTripHours(
+                                    data.shipment.expectedDeliveryHours!,
+                                  ),
+                                ),
                           ),
                         if (data.shipment.slaOverageCharge > 0)
                           _TripInfoChip(
                             icon: AppIcons.warning_amber_rounded,
-                            label:
-                                AppLocalizations.of(context)!.brokerTrackingDelay(data.shipment.slaOverageCharge.toStringAsFixed(data.shipment.slaOverageCharge % 1 == 0 ? 0 : 2)),
+                            label: AppLocalizations.of(context)!
+                                .brokerTrackingDelay(
+                                  data.shipment.slaOverageCharge
+                                      .toStringAsFixed(
+                                        data.shipment.slaOverageCharge % 1 == 0
+                                            ? 0
+                                            : 2,
+                                      ),
+                                ),
                           ),
                       ],
                     ),
@@ -2231,7 +2224,7 @@ class _BrokerDriverTripSheetState
                     Text(
                       AppLocalizations.of(context)!.tripProgress,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -2306,8 +2299,9 @@ class _BrokerDriverTripSheetState
                               : const Icon(AppIcons.swap_horiz_rounded),
                           label: Text(
                             _reassigning
-                                ? AppLocalizations.of(context)!
-                                      .brokerFlowReassigning
+                                ? AppLocalizations.of(
+                                    context,
+                                  )!.brokerFlowReassigning
                                 : AppLocalizations.of(context)!.reassignDriver,
                           ),
                         ),
@@ -2317,7 +2311,7 @@ class _BrokerDriverTripSheetState
                     Text(
                       AppLocalizations.of(context)!.brokerTrackingIncidents,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -2333,10 +2327,12 @@ class _BrokerDriverTripSheetState
                         ),
                         child: Text(
                           data.tripId.isEmpty
-                              ? AppLocalizations.of(context)!
-                                    .brokerTrackingNoActiveTripIncidentData
-                              : AppLocalizations.of(context)!
-                                    .brokerTrackingNoIncidentsYet,
+                              ? AppLocalizations.of(
+                                  context,
+                                )!.brokerTrackingNoActiveTripIncidentData
+                              : AppLocalizations.of(
+                                  context,
+                                )!.brokerTrackingNoIncidentsYet,
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(color: AppColors.textSecondary),
                         ),
@@ -2476,7 +2472,7 @@ class _BrokerStopsPanel extends StatelessWidget {
             Text(
               l10n.brokerTrackingLoadingUnloadingStops,
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
                 color: AppColors.textPrimary,
               ),
             ),
@@ -2555,7 +2551,7 @@ class _BrokerStopRow extends StatelessWidget {
                 stop.label,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 2),
@@ -2938,7 +2934,7 @@ class _TimelineRow extends StatelessWidget {
                 Text(
                   step.titleDisplay(AppLocalizations.of(context)!),
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
                 ),
@@ -2991,7 +2987,7 @@ class _TripIncidentCard extends StatelessWidget {
                       ? AppLocalizations.of(context)!.brokerTrackingIncident
                       : incident.title,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
                 ),
@@ -3351,6 +3347,7 @@ int? _tripInt(Map<String, dynamic> json, List<String> keys) {
   }
   return null;
 }
+
 bool _tripBool(Map<String, dynamic> json, List<String> keys) {
   for (final key in keys) {
     final value = json[key];

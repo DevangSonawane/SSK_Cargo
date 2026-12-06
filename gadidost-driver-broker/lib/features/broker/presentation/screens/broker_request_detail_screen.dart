@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/widgets/app_page_header.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -859,7 +860,7 @@ class _BrokerRequestDetailScreenState
                 constraints: const BoxConstraints(maxHeight: 560),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(28),
+                  borderRadius: BorderRadius.circular(12),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.12),
@@ -1011,7 +1012,7 @@ class _BrokerRequestDetailScreenState
                                     vertical: 14,
                                   ),
                                   shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(16),
+                                    borderRadius: BorderRadius.circular(12),
                                     side: const BorderSide(
                                       color: AppColors.line,
                                     ),
@@ -1041,7 +1042,7 @@ class _BrokerRequestDetailScreenState
                                     vertical: 14,
                                   ),
                                   shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(16),
+                                    borderRadius: BorderRadius.circular(12),
                                   ),
                                 ),
                                 child: Text(
@@ -1310,7 +1311,7 @@ class _BrokerRequestDetailScreenState
                 context,
               )!.brokerReqDetailAssignedDriverRequest,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 color: AppColors.textPrimary,
               ),
             ),
@@ -1397,19 +1398,19 @@ class _BrokerRequestDetailScreenState
               ),
             )
           else
-          _CounterAmountSlider(
-            label: AppLocalizations.of(context)!.brokerReqDetailFareAmount,
-            amount: _counterAmount,
-            minAmount: (_driverRequest!.amount * 0.75)
-                .clamp(1, double.infinity)
-                .toDouble(),
-            maxAmount: (_driverRequest!.amount * 1.25)
-                .clamp(2, double.infinity)
-                .toDouble(),
-            onChanged: _submitting
-                ? null
-                : (value) => setState(() => _counterAmount = value),
-          ),
+            _CounterAmountSlider(
+              label: AppLocalizations.of(context)!.brokerReqDetailFareAmount,
+              amount: _counterAmount,
+              minAmount: (_driverRequest!.amount * 0.75)
+                  .clamp(1, double.infinity)
+                  .toDouble(),
+              maxAmount: (_driverRequest!.amount * 1.25)
+                  .clamp(2, double.infinity)
+                  .toDouble(),
+              onChanged: _submitting
+                  ? null
+                  : (value) => setState(() => _counterAmount = value),
+            ),
           if (!_driverCounterLimitReached) ...[
             const SizedBox(height: 12),
             CounterNoteField(controller: _counterNote, enabled: !_submitting),
@@ -1498,7 +1499,7 @@ class _BrokerRequestDetailScreenState
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.line),
         boxShadow: [
           BoxShadow(
@@ -1518,7 +1519,7 @@ class _BrokerRequestDetailScreenState
                 height: 42,
                 decoration: BoxDecoration(
                   color: colors.brandFill,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
                   AppIcons.local_shipping_rounded,
@@ -1536,7 +1537,7 @@ class _BrokerRequestDetailScreenState
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: colors.textPrimary,
                         fontSize: 16,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 3),
@@ -1560,7 +1561,7 @@ class _BrokerRequestDetailScreenState
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: colors.fillSubtle,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: colors.line),
             ),
             child: Column(
@@ -1636,7 +1637,7 @@ class _BrokerRequestDetailScreenState
                       side: const BorderSide(color: Color(0xFFF7B4B4)),
                       padding: const EdgeInsets.symmetric(vertical: 13),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                     child: Text(
@@ -1657,7 +1658,7 @@ class _BrokerRequestDetailScreenState
                         ),
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                       child: Text(
@@ -1682,11 +1683,11 @@ class _BrokerRequestDetailScreenState
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.brand,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 textStyle: const TextStyle(
                   fontSize: 15,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               child: Text(
@@ -1926,7 +1927,7 @@ class _StatusBannerCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: borderColor),
         boxShadow: [
           BoxShadow(
@@ -1944,7 +1945,7 @@ class _StatusBannerCard extends StatelessWidget {
             height: 44,
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
                   color: iconColor.withValues(alpha: 0.16),
@@ -1965,7 +1966,7 @@ class _StatusBannerCard extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: colors.textPrimary,
                     fontSize: 16,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -1994,35 +1995,9 @@ class _BookingNavRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Row(
-      children: [
-        IconButton(
-          onPressed: onBack,
-          icon: const Icon(
-            AppIcons.arrow_back_rounded,
-            color: AppColors.textPrimary,
-          ),
-          iconSize: 24,
-          padding: const EdgeInsets.all(8),
-          style: IconButton.styleFrom(
-            backgroundColor: Colors.transparent,
-            minimumSize: const Size(40, 40),
-            shape: const RoundedRectangleBorder(),
-            alignment: Alignment.centerLeft,
-          ),
-        ),
-        const SizedBox(width: 4),
-        Expanded(
-          child: Text(
-            l10n.brokerReqDetailBookingDetails,
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
-            ),
-          ),
-        ),
-      ],
+    return AppPageHeader(
+      title: AppLocalizations.of(context)!.brokerReqDetailBookingDetails,
+      onBack: onBack,
     );
   }
 }
@@ -2049,7 +2024,7 @@ class _BrokerOverviewCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.line),
         boxShadow: [
           BoxShadow(
@@ -2067,7 +2042,7 @@ class _BrokerOverviewCard extends StatelessWidget {
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: colors.textPrimary,
               fontSize: 16,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 6),
@@ -2157,7 +2132,7 @@ class _OverviewDetailRow extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: colors.textPrimary,
                   fontSize: highlight ? 16 : 14,
-                  fontWeight: highlight ? FontWeight.w800 : FontWeight.w600,
+                  fontWeight: highlight ? FontWeight.w700 : FontWeight.w600,
                 ),
               ),
             ],
@@ -2198,7 +2173,7 @@ class _BrokerRouteCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.line),
         boxShadow: [
           BoxShadow(
@@ -2219,7 +2194,7 @@ class _BrokerRouteCard extends StatelessWidget {
                   style: textTheme.titleMedium?.copyWith(
                     color: colors.textPrimary,
                     fontSize: 16,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -2263,7 +2238,7 @@ class _BrokerRouteCard extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: colors.fillSubtle,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: colors.line),
             ),
             child: Column(
@@ -2450,7 +2425,7 @@ class _BrokerMetaTile extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.line),
       ),
       child: Column(
@@ -2576,7 +2551,7 @@ class _DriverInitialsBadge extends StatelessWidget {
         initials.isEmpty ? 'D' : initials,
         style: Theme.of(context).textTheme.labelMedium?.copyWith(
           color: const Color(0xFF2FA56E),
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );
@@ -2840,7 +2815,7 @@ class _BrokerCounterSliderSheetState extends State<_BrokerCounterSliderSheet> {
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(28),
+          borderRadius: BorderRadius.circular(12),
         ),
         padding: EdgeInsets.fromLTRB(18, 18, 18, 20),
         child: Column(
@@ -2936,7 +2911,7 @@ class _CounterAmountSlider extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: colors.fillSubtle,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.line),
       ),
       child: Column(
@@ -2968,7 +2943,7 @@ class _CounterAmountSlider extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                     color: const Color(0xFF2FA56E),
                     fontSize: 15,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -3032,13 +3007,13 @@ class _AssignmentPickerField extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(12),
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
         decoration: BoxDecoration(
           color: AppColors.fillSubtle,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppColors.line),
         ),
         child: Row(
@@ -3116,7 +3091,7 @@ class _AssignmentChoiceSheet<T> extends StatelessWidget {
         constraints: const BoxConstraints(maxHeight: 430),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(28),
+          borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.12),

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:gadidost_core/network/api_client.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:gadidost_core/utils/user_facing_error.dart';
 
@@ -189,11 +190,9 @@ class _BrokerMonthlyHiringScreenState
       });
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(userFacingError(error)),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(userFacingError(error))));
     } finally {
       if (mounted) setState(() => _actingId = null);
     }
@@ -242,11 +241,9 @@ class _BrokerMonthlyHiringScreenState
       );
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(userFacingError(error)),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(userFacingError(error))));
     } finally {
       if (mounted) setState(() => _actingId = null);
     }
@@ -267,7 +264,7 @@ class _BrokerMonthlyHiringScreenState
           ),
           title: const Text(
             'Monthly Vehicle Hiring',
-            style: TextStyle(fontWeight: FontWeight.w900),
+            style: TextStyle(fontWeight: FontWeight.w700),
           ),
         ),
         floatingActionButton: FloatingActionButton.extended(
@@ -317,9 +314,7 @@ class _BrokerMonthlyHiringScreenState
                       : 'List your truck and our team will follow up when a client enquires.',
                   actionLabel: 'List Your First Vehicle',
                   onAction: () async {
-                    final created = await context.push<bool>(
-                      '$_basePath/new',
-                    );
+                    final created = await context.push<bool>('$_basePath/new');
                     if (created == true && mounted) _load();
                   },
                 )
@@ -366,8 +361,8 @@ class _ListingCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -386,7 +381,7 @@ class _ListingCard extends StatelessWidget {
                         if (active.isNotEmpty) active,
                       ].join(' · ').ifEmpty('Truck'),
                       style: const TextStyle(
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         fontSize: 14,
                         color: AppColors.textPrimary,
                       ),
@@ -434,7 +429,7 @@ class _ListingCard extends StatelessWidget {
                   activeListing ? 'Active' : 'Inactive',
                   style: TextStyle(
                     fontSize: 11,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: activeListing
                         ? AppColors.brand
                         : AppColors.textSecondary,
@@ -450,9 +445,7 @@ class _ListingCard extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: busy ? null : onToggle,
                   icon: const Icon(AppIcons.toggle_on_rounded, size: 16),
-                  label: Text(
-                    activeListing ? 'Mark Inactive' : 'Mark Active',
-                  ),
+                  label: Text(activeListing ? 'Mark Inactive' : 'Mark Active'),
                 ),
               ),
               const SizedBox(width: 8),
@@ -492,8 +485,8 @@ class _EmptyState extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         children: [
@@ -502,7 +495,7 @@ class _EmptyState extends StatelessWidget {
             height: 54,
             decoration: BoxDecoration(
               color: const Color(0xFFE0F4E8),
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
               AppIcons.local_shipping_outlined,
@@ -515,7 +508,7 @@ class _EmptyState extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
             ),
           ),
@@ -523,27 +516,20 @@ class _EmptyState extends StatelessWidget {
           Text(
             subtitle,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              height: 1.4,
-            ),
+            style: const TextStyle(color: AppColors.textSecondary, height: 1.4),
           ),
           if (actionLabel != null && onAction != null) ...[
             const SizedBox(height: 18),
             FilledButton(
               onPressed: onAction,
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.brand,
-              ),
+              style: FilledButton.styleFrom(backgroundColor: AppColors.brand),
               child: Text(actionLabel!),
             ),
           ] else if (onRetry != null) ...[
             const SizedBox(height: 18),
             FilledButton(
               onPressed: onRetry,
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.brand,
-              ),
+              style: FilledButton.styleFrom(backgroundColor: AppColors.brand),
               child: const Text('Try again'),
             ),
           ],

@@ -9,6 +9,7 @@ import 'package:gadidost_core/network/api_client.dart';
 import 'package:gadidost_core/services/app_socket_service.dart';
 import 'package:gadidost_driver_broker/core/utils/poll_visibility.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_driver_broker/core/widgets/kyc_gate_dialog.dart';
 import 'package:gadidost_core/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:gadidost_core/features/shared/presentation/widgets/express_badge.dart';
@@ -217,7 +218,9 @@ class _BrokerHomeScreenState extends ConsumerState<BrokerHomeScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            AppLocalizations.of(context)!.brokerHomeDeclinedPickADifferentDriverForThis(name),
+            AppLocalizations.of(
+              context,
+            )!.brokerHomeDeclinedPickADifferentDriverForThis(name),
           ),
           backgroundColor: AppColors.dangerIcon,
         ),
@@ -233,7 +236,9 @@ class _BrokerHomeScreenState extends ConsumerState<BrokerHomeScreen> {
           : AppLocalizations.of(context)!.brokerHomeTheDriver;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!.brokerHomeConfirmedTripCreated(name)),
+          content: Text(
+            AppLocalizations.of(context)!.brokerHomeConfirmedTripCreated(name),
+          ),
           backgroundColor: AppColors.brand,
         ),
       );
@@ -365,8 +370,7 @@ class _BrokerHomeScreenState extends ConsumerState<BrokerHomeScreen> {
           .read(apiClientProvider)
           .acceptJobRequest(accessToken: token, id: request.id)
           .then((_) {}),
-      successMessage:
-          AppLocalizations.of(context)!.brokerHomeRequestAccepted,
+      successMessage: AppLocalizations.of(context)!.brokerHomeRequestAccepted,
     );
   }
 
@@ -377,8 +381,7 @@ class _BrokerHomeScreenState extends ConsumerState<BrokerHomeScreen> {
           .read(apiClientProvider)
           .declineJobRequest(accessToken: token, id: request.id)
           .then((_) {}),
-      successMessage:
-          AppLocalizations.of(context)!.brokerHomeRequestDeclined,
+      successMessage: AppLocalizations.of(context)!.brokerHomeRequestDeclined,
     );
   }
 
@@ -398,8 +401,7 @@ class _BrokerHomeScreenState extends ConsumerState<BrokerHomeScreen> {
             note: result.note,
           )
           .then((_) {}),
-      successMessage:
-          AppLocalizations.of(context)!.brokerHomeFareChangeSent,
+      successMessage: AppLocalizations.of(context)!.brokerHomeFareChangeSent,
     );
   }
 
@@ -459,7 +461,11 @@ class _BrokerHomeScreenState extends ConsumerState<BrokerHomeScreen> {
       if (!mounted) return true;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!.brokerHomeOfferSentToTheDriverWaitingFor),
+          content: Text(
+            AppLocalizations.of(
+              context,
+            )!.brokerHomeOfferSentToTheDriverWaitingFor,
+          ),
           backgroundColor: AppColors.brand,
         ),
       );
@@ -589,7 +595,7 @@ class _BrokerHomeScreenState extends ConsumerState<BrokerHomeScreen> {
                       l10n.brokerHomeBookingRequests,
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
@@ -636,9 +642,7 @@ class _BrokerHomeScreenState extends ConsumerState<BrokerHomeScreen> {
                                 request: request,
                                 busy:
                                     _busyRequestIds.contains(request.id) ||
-                                    _pendingAssignments.containsKey(
-                                      request.id,
-                                    ),
+                                    _pendingAssignments.containsKey(request.id),
                                 pendingOffer: _pendingAssignments[request.id],
                                 onOpenDriverRequests: () =>
                                     context.push('/broker/driver-requests'),
@@ -667,7 +671,9 @@ class _BrokerHomeScreenState extends ConsumerState<BrokerHomeScreen> {
                   child: Center(child: CircularProgressIndicator()),
                 ),
                 error: (error, _) => _EmptyBookingsState(
-                  title: AppLocalizations.of(context)!.brokerHomeCouldNotLoadBookings,
+                  title: AppLocalizations.of(
+                    context,
+                  )!.brokerHomeCouldNotLoadBookings,
                   subtitle: userFacingError(error),
                 ),
               ),
@@ -676,7 +682,9 @@ class _BrokerHomeScreenState extends ConsumerState<BrokerHomeScreen> {
                 child: TextButton.icon(
                   onPressed: _refresh,
                   icon: const Icon(AppIcons.refresh_rounded),
-                  label: Text(AppLocalizations.of(context)!.brokerHomeReloadRequests),
+                  label: Text(
+                    AppLocalizations.of(context)!.brokerHomeReloadRequests,
+                  ),
                 ),
               ),
             ],
@@ -734,7 +742,7 @@ class _HomeCounterSheetState extends State<_HomeCounterSheet> {
         child: SingleChildScrollView(
           child: Material(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(12),
             child: Padding(
               padding: const EdgeInsets.all(18),
               child: Column(
@@ -745,7 +753,7 @@ class _HomeCounterSheetState extends State<_HomeCounterSheet> {
                     l10n.brokerHomeChangeFare,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -753,9 +761,7 @@ class _HomeCounterSheetState extends State<_HomeCounterSheet> {
                     l10n.brokerHomeBookingProposeADifferentAmount(
                       widget.request.id,
                     ),
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.copyWith(
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: AppColors.textSecondary,
                     ),
                   ),
@@ -775,7 +781,7 @@ class _HomeCounterSheetState extends State<_HomeCounterSheet> {
                       filled: true,
                       fillColor: AppColors.fillSubtle,
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(12),
                         borderSide: const BorderSide(color: AppColors.line),
                       ),
                     ),
@@ -843,10 +849,9 @@ class _BrokerHomeTopBar extends StatelessWidget {
         Expanded(
           child: Text(
             l10n.brokerHomeHelloName(greetingName),
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              color: AppColors.textPrimary,
-              fontWeight: FontWeight.w900,
-            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppType.screenTitle(context),
           ),
         ),
         _NotificationButton(onTap: onNotificationsTap, count: 1),
@@ -865,37 +870,28 @@ class _NewBookingsHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    // White card like the client app: tinted icon, title, count badge.
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(AppSpacing.lg),
+      padding: const EdgeInsets.all(AppSpace.card),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.brand, AppColors.brandBright],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: AppRadius.cardRadius,
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.brand.withValues(alpha: 0.28),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        color: context.colors.surface,
+        borderRadius: BorderRadius.circular(AppSpace.cardRadius),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Row(
         children: [
           Container(
-            width: 42,
-            height: 42,
+            width: 40,
+            height: 40,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.18),
-              borderRadius: BorderRadius.circular(14),
+              color: AppColors.brandFill,
+              borderRadius: BorderRadius.circular(AppSpace.buttonRadius),
             ),
             child: const Icon(
               AppIcons.inventory_2_outlined,
-              color: Colors.white,
-              size: 22,
+              color: AppColors.brand,
+              size: 20,
             ),
           ),
           const SizedBox(width: 12),
@@ -903,43 +899,31 @@ class _NewBookingsHero extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  l10n.brokerHomeNewBookings,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                const SizedBox(height: 4),
+                Text(l10n.brokerHomeNewBookings, style: AppType.title(context)),
+                const SizedBox(height: 2),
                 Text(
                   l10n.brokerHomeRequestsNeedAttention(pendingCount),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Colors.white.withValues(alpha: 0.88),
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: AppType.body(context),
                 ),
               ],
             ),
           ),
           const SizedBox(width: 12),
           Container(
-            width: 44,
-            height: 44,
+            constraints: const BoxConstraints(minWidth: 32),
+            height: 32,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.18),
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: Colors.white.withValues(alpha: 0.24),
-                width: 1,
-              ),
+              color: pendingCount > 0 ? AppColors.brand : AppColors.fillSubtle,
+              borderRadius: BorderRadius.circular(999),
             ),
             child: Text(
               pendingCount.toString(),
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: Colors.white,
-                fontFamily: 'monospace',
-                fontWeight: FontWeight.w900,
+              style: AppType.label(context).copyWith(
+                color: pendingCount > 0
+                    ? Colors.white
+                    : context.colors.textSecondary,
               ),
             ),
           ),
@@ -967,8 +951,8 @@ class _SearchField extends StatelessWidget {
       height: 56,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: TextField(
         controller: controller,
@@ -1105,8 +1089,7 @@ class _BookingRequestCard extends StatelessWidget {
       request.from,
       l10n.brokerHomePickupUnavailable,
     );
-    final dropText =
-        _locationText(request.to, l10n.brokerHomeDropUnavailable);
+    final dropText = _locationText(request.to, l10n.brokerHomeDropUnavailable);
     final status = _normalizeStatus(request.status);
     final amountText = _formatRequestAmount(request.value);
     final counterLimitReached =
@@ -1143,8 +1126,7 @@ class _BookingRequestCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(AppRadius.card),
-          border: Border.all(color: AppColors.line),
-          boxShadow: AppShadows.card,
+          boxShadow: AppSpace.cardShadow,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1187,7 +1169,7 @@ class _BookingRequestCard extends StatelessWidget {
                             ?.copyWith(
                               color: AppColors.textPrimary,
                               fontSize: 14.5,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               height: 1.25,
                             ),
                       ),
@@ -1203,7 +1185,7 @@ class _BookingRequestCard extends StatelessWidget {
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: AppColors.textPrimary,
                         fontFamily: 'monospace',
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 3),
@@ -1218,10 +1200,9 @@ class _BookingRequestCard extends StatelessWidget {
                         const SizedBox(width: 4),
                         Text(
                           brokerRelativeTimeDisplay(
-                            AppLocalizations.of(context)!,
-                            request.requestedAt,
-                          )
-                              .isEmpty
+                                AppLocalizations.of(context)!,
+                                request.requestedAt,
+                              ).isEmpty
                               ? l10n.brokerHomeJustNow
                               : brokerRelativeTimeDisplay(
                                   AppLocalizations.of(context)!,
@@ -1296,7 +1277,9 @@ class _BookingRequestCard extends StatelessWidget {
                 child: FilledButton.icon(
                   onPressed: busy ? null : onAssign,
                   icon: const Icon(AppIcons.local_shipping_rounded, size: 17),
-                  label: Text(AppLocalizations.of(context)!.brokerHomeAssignDriverTruck),
+                  label: Text(
+                    AppLocalizations.of(context)!.brokerHomeAssignDriverTruck,
+                  ),
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.brand,
                     padding: const EdgeInsets.symmetric(vertical: 10),
@@ -1369,7 +1352,9 @@ class _BookingRequestCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: _JobActionButton(
-                        label: AppLocalizations.of(context)!.brokerHomeChangeFare2,
+                        label: AppLocalizations.of(
+                          context,
+                        )!.brokerHomeChangeFare2,
                         icon: AppIcons.currency_rupee_rounded,
                         color: AppColors.accentBlue,
                         borderColor: AppColors.accentBlueBorder,
@@ -1401,7 +1386,9 @@ class _BookingRequestCard extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: onTap,
                   icon: const Icon(AppIcons.open_in_new_rounded, size: 16),
-                  label: Text(AppLocalizations.of(context)!.brokerHomeReviewRequest),
+                  label: Text(
+                    AppLocalizations.of(context)!.brokerHomeReviewRequest,
+                  ),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.brand,
                     side: const BorderSide(color: AppColors.brandBorder),
@@ -1482,7 +1469,7 @@ class _HomeAssignmentSheetState extends ConsumerState<_HomeAssignmentSheet> {
       constraints: const BoxConstraints(maxHeight: 560),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.12),
@@ -1547,7 +1534,7 @@ class _HomeAssignmentSheetState extends ConsumerState<_HomeAssignmentSheet> {
               height: 42,
               decoration: BoxDecoration(
                 color: AppColors.brandFill,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(12),
               ),
               child: const Icon(
                 AppIcons.local_shipping_rounded,
@@ -1563,12 +1550,16 @@ class _HomeAssignmentSheetState extends ConsumerState<_HomeAssignmentSheet> {
                     AppLocalizations.of(context)!.brokerHomeAssignDriverTruck,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    AppLocalizations.of(context)!.brokerHomeChooseAnIdleDriverAndTruck(_bookingRef(widget.request)),
+                    AppLocalizations.of(
+                      context,
+                    )!.brokerHomeChooseAnIdleDriverAndTruck(
+                      _bookingRef(widget.request),
+                    ),
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: AppColors.textSecondary,
                     ),
@@ -1621,7 +1612,9 @@ class _HomeAssignmentSheetState extends ConsumerState<_HomeAssignmentSheet> {
         if (!canConfirm) ...[
           const SizedBox(height: 10),
           Text(
-            AppLocalizations.of(context)!.brokerHomeSelectOneIdleDriverAndOneIdle,
+            AppLocalizations.of(
+              context,
+            )!.brokerHomeSelectOneIdleDriverAndOneIdle,
             style: Theme.of(
               context,
             ).textTheme.bodySmall?.copyWith(color: AppColors.dangerText),
@@ -1658,10 +1651,10 @@ class _HomeAssignmentSheetState extends ConsumerState<_HomeAssignmentSheet> {
                     : null,
                 style: FilledButton.styleFrom(backgroundColor: AppColors.brand),
                 child: Text(
-                    _submitting
-                        ? AppLocalizations.of(context)!.brokerHomeSending
-                        : AppLocalizations.of(context)!
-                            .brokerHomeSendAssignment),
+                  _submitting
+                      ? AppLocalizations.of(context)!.brokerHomeSending
+                      : AppLocalizations.of(context)!.brokerHomeSendAssignment,
+                ),
               ),
             ),
           ],
@@ -1817,7 +1810,7 @@ class _AssignmentDropdown<T> extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 color: AppColors.textPrimary,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -1843,7 +1836,7 @@ class _AssignmentDropdown<T> extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: AppColors.textPrimary,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -1899,7 +1892,7 @@ class _AssignmentErrorState extends StatelessWidget {
           l10n.brokerHomeCouldNotLoadAssignmentOptions,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
             color: AppColors.textPrimary,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(height: 8),
@@ -1942,7 +1935,7 @@ class _TruckTypeBadge extends StatelessWidget {
         label.trim().isEmpty ? 'Truck' : label,
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
           color: AppColors.brandInk,
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w700,
           fontSize: 10,
         ),
       ),
@@ -1984,7 +1977,7 @@ class _JobLocationRow extends StatelessWidget {
                 label.toUpperCase(),
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppColors.textTertiary,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   fontSize: 10,
                 ),
               ),
@@ -2033,7 +2026,7 @@ class _JobMetricTile extends StatelessWidget {
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: AppColors.textTertiary,
               fontSize: 10,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 3),
@@ -2043,7 +2036,7 @@ class _JobMetricTile extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: AppColors.textPrimary,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
@@ -2083,7 +2076,7 @@ class _NegotiationHistory extends StatelessWidget {
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppColors.textTertiary,
                   fontSize: 10,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -2107,7 +2100,7 @@ class _NegotiationHistory extends StatelessWidget {
                   _formatRupees(entry.amount),
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ],
@@ -2157,7 +2150,7 @@ class _JobActionButton extends StatelessWidget {
         foregroundColor: color,
         side: BorderSide(color: borderColor),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-        textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+        textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
     );
@@ -2243,8 +2236,8 @@ class _EmptyBookingsState extends StatelessWidget {
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         children: [
@@ -2266,7 +2259,7 @@ class _EmptyBookingsState extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
             ),
           ),

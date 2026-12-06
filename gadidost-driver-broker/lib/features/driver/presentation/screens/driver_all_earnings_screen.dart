@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:gadidost_driver_broker/features/broker/presentation/screens/broker_settlements_screen.dart';
 import 'package:gadidost_core/theme/app_theme.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/widgets/app_page_header.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/l10n/app_localizations.dart';
 import 'package:gadidost_driver_broker/features/driver/data/driver_dashboard_models.dart';
 import 'package:gadidost_driver_broker/features/driver/presentation/widgets/driver_currency.dart';
@@ -18,7 +20,7 @@ class DriverAllEarningsScreen extends ConsumerWidget {
     final dashboardAsync = ref.watch(driverDashboardProvider);
 
     return Theme(
-      data: AppTheme.light,
+      data: AppTheme.clientLight,
       child: Scaffold(
         backgroundColor: AppColors.canvas,
         body: SafeArea(
@@ -51,9 +53,7 @@ class DriverAllEarningsScreen extends ConsumerWidget {
                   _EmptyHistory(
                     icon: AppIcons.payments_outlined,
                     title: AppLocalizations.of(context)!.allEarningsLoadFailed,
-                    subtitle: error
-                        .toString()
-                        .replaceFirst('Exception: ', ''),
+                    subtitle: error.toString().replaceFirst('Exception: ', ''),
                   ),
                 ],
               ),
@@ -110,7 +110,7 @@ class DriverAllEarningsScreen extends ConsumerWidget {
                       style: TextStyle(
                         color: AppColors.textPrimary,
                         fontSize: 16,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         letterSpacing: -0.2,
                       ),
                     ),
@@ -118,10 +118,12 @@ class DriverAllEarningsScreen extends ConsumerWidget {
                     if (grouped.isEmpty)
                       _EmptyHistory(
                         icon: AppIcons.payments_rounded,
-                        title: AppLocalizations.of(context)!
-                            .allEarningsEmptyTitle,
-                        subtitle: AppLocalizations.of(context)!
-                            .allEarningsEmptySubtitle,
+                        title: AppLocalizations.of(
+                          context,
+                        )!.allEarningsEmptyTitle,
+                        subtitle: AppLocalizations.of(
+                          context,
+                        )!.allEarningsEmptySubtitle,
                       )
                     else
                       for (final entry in grouped.entries) ...[
@@ -147,46 +149,13 @@ class _TopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        InkWell(
-          onTap: () => context.pop(),
-          borderRadius: BorderRadius.circular(999),
-          child: Container(
-            width: 42,
-            height: 42,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
-              border: Border.all(color: AppColors.line),
-              boxShadow: AppShadows.card,
-            ),
-            child: const Icon(
-              AppIcons.arrow_back_rounded,
-              color: AppColors.textPrimary,
-              size: 20,
-            ),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(
-            AppLocalizations.of(context)!.allEarningsTitle,
-            style: TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 22,
-              fontWeight: FontWeight.w900,
-              letterSpacing: -0.3,
-            ),
-          ),
-        ),
-      ],
+    return AppPageHeader(
+      title: AppLocalizations.of(context)!.allEarningsTitle,
+      onBack: () => context.pop(),
     );
   }
 }
 
-/// Light hero: white card, green accent strip, dark amount —
-/// total earned dominates without the heavy dark block.
 class _HeroCard extends StatelessWidget {
   const _HeroCard({
     required this.total,
@@ -205,7 +174,7 @@ class _HeroCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.line),
         boxShadow: [
           BoxShadow(
@@ -216,7 +185,7 @@ class _HeroCard extends StatelessWidget {
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -251,7 +220,7 @@ class _HeroCard extends StatelessWidget {
                         style: TextStyle(
                           color: AppColors.brandDark,
                           fontSize: 11,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           letterSpacing: 1.4,
                         ),
                       ),
@@ -263,7 +232,7 @@ class _HeroCard extends StatelessWidget {
                     style: const TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 40,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       letterSpacing: -1.0,
                       height: 1.0,
                     ),
@@ -276,39 +245,35 @@ class _HeroCard extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.fillSubtle,
-                      borderRadius: BorderRadius.circular(15),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
                       children: [
                         Expanded(
                           child: _HeroMeta(
-                            label: AppLocalizations.of(context)!
-                                .allEarningsPerDelivery,
+                            label: AppLocalizations.of(
+                              context,
+                            )!.allEarningsPerDelivery,
                             value: formatDriverCurrency(average),
                           ),
                         ),
-                        Container(
-                          width: 1,
-                          height: 30,
-                          color: AppColors.line,
-                        ),
+                        Container(width: 1, height: 30, color: AppColors.line),
                         Expanded(
                           child: _HeroMeta(
-                            label: AppLocalizations.of(context)!
-                                .allEarningsDeliveries,
+                            label: AppLocalizations.of(
+                              context,
+                            )!.allEarningsDeliveries,
                             value: '$deliveries',
                           ),
                         ),
-                        Container(
-                          width: 1,
-                          height: 30,
-                          color: AppColors.line,
-                        ),
+                        Container(width: 1, height: 30, color: AppColors.line),
                         Expanded(
                           child: _HeroMeta(
-                              label: AppLocalizations.of(context)!
-                                  .allEarningsMonths,
-                              value: '$months'),
+                            label: AppLocalizations.of(
+                              context,
+                            )!.allEarningsMonths,
+                            value: '$months',
+                          ),
                         ),
                       ],
                     ),
@@ -341,7 +306,7 @@ class _HeroMeta extends StatelessWidget {
           style: const TextStyle(
             color: AppColors.textPrimary,
             fontSize: 15,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(height: 3),
@@ -434,7 +399,7 @@ class _KpiCard extends StatelessWidget {
       padding: const EdgeInsets.all(13),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.line),
         boxShadow: [
           BoxShadow(
@@ -465,7 +430,7 @@ class _KpiCard extends StatelessWidget {
             style: const TextStyle(
               color: AppColors.textPrimary,
               fontSize: 15,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               letterSpacing: -0.2,
             ),
           ),
@@ -502,7 +467,7 @@ class _TrendCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.line),
         boxShadow: [
           BoxShadow(
@@ -520,7 +485,7 @@ class _TrendCard extends StatelessWidget {
             style: TextStyle(
               color: AppColors.textPrimary,
               fontSize: 15,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 4),
@@ -551,10 +516,8 @@ class _TrendCard extends StatelessWidget {
                             height: 110 * progress,
                             alignment: Alignment.bottomCenter,
                             child: Container(
-                              height:
-                                  (110 *
-                                          (monthlyTotals[i].total / max))
-                                      .clamp(6.0, 110.0),
+                              height: (110 * (monthlyTotals[i].total / max))
+                                  .clamp(6.0, 110.0),
                               decoration: BoxDecoration(
                                 gradient: monthlyTotals[i].total >= max
                                     ? const LinearGradient(
@@ -585,7 +548,7 @@ class _TrendCard extends StatelessWidget {
                                   ? AppColors.brandDark
                                   : AppColors.textTertiary,
                               fontSize: 10.5,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ],
@@ -620,7 +583,7 @@ class _MonthlyEarningsSection extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.line),
         boxShadow: [
           BoxShadow(
@@ -659,12 +622,13 @@ class _MonthlyEarningsSection extends StatelessWidget {
                       style: const TextStyle(
                         color: AppColors.textPrimary,
                         fontSize: 15,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     Text(
-                      AppLocalizations.of(context)!
-                          .allEarningsTripCount(deliveries.length),
+                      AppLocalizations.of(
+                        context,
+                      )!.allEarningsTripCount(deliveries.length),
                       style: const TextStyle(
                         color: AppColors.textSecondary,
                         fontSize: 12,
@@ -679,7 +643,7 @@ class _MonthlyEarningsSection extends StatelessWidget {
                 style: const TextStyle(
                   color: AppColors.brandDark,
                   fontSize: 17,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   letterSpacing: -0.3,
                 ),
               ),
@@ -745,7 +709,7 @@ class _DeliveryEarningRow extends StatelessWidget {
           style: const TextStyle(
             color: AppColors.textPrimary,
             fontSize: 13.5,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
           ),
         ),
       ],
@@ -771,8 +735,8 @@ class _EmptyHistory extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(24, 38, 24, 34),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         children: [
@@ -796,7 +760,7 @@ class _EmptyHistory extends StatelessWidget {
             style: const TextStyle(
               color: AppColors.textPrimary,
               fontSize: 17,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 7),
@@ -826,8 +790,8 @@ class _EarningsSkeleton extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: AppColors.line),
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: AppSpace.cardShadow,
         ),
       );
     }

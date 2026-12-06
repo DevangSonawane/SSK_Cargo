@@ -298,7 +298,7 @@ class _MapRouteCardState extends State<MapRouteCard> {
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 11,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ],

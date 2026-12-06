@@ -10,6 +10,8 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/widgets/app_page_header.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/network/api_client.dart';
 import 'package:gadidost_core/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:gadidost_core/providers/driver_tracking_state_provider.dart';
@@ -227,7 +229,9 @@ class _DriverDeliveryPhotoUploadScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            AppLocalizations.of(context)!.photoUploadImagePickerError(userFacingError(error)),
+            AppLocalizations.of(
+              context,
+            )!.photoUploadImagePickerError(userFacingError(error)),
           ),
           backgroundColor: AppColors.dangerIcon,
         ),
@@ -269,7 +273,9 @@ class _DriverDeliveryPhotoUploadScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            AppLocalizations.of(context)!.photoUploadVideoCameraError(userFacingError(error)),
+            AppLocalizations.of(
+              context,
+            )!.photoUploadVideoCameraError(userFacingError(error)),
           ),
           backgroundColor: AppColors.dangerIcon,
         ),
@@ -443,55 +449,10 @@ class _DriverDeliveryPhotoUploadScreenState
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
           children: [
-            Row(
-              children: [
-                InkWell(
-                  onTap: () => context.pop(),
-                  borderRadius: BorderRadius.circular(999),
-                  child: Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(999),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.06),
-                          blurRadius: 10,
-                          offset: const Offset(0, 3),
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      AppIcons.arrow_back_rounded,
-                      size: 20,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Delivery proof',
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          color: AppColors.textPrimary,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        'Capture proof of the delivered item',
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+            AppPageHeader(
+              title: 'Delivery proof',
+              subtitle: 'Capture proof of the delivered item',
+              onBack: () => context.pop(),
             ),
             const SizedBox(height: 18),
             Container(
@@ -502,7 +463,7 @@ class _DriverDeliveryPhotoUploadScreenState
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
                     color: AppColors.brand.withValues(alpha: 0.28),
@@ -521,7 +482,7 @@ class _DriverDeliveryPhotoUploadScreenState
                         height: 48,
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: 0.18),
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Icon(
                           AppIcons.verified_rounded,
@@ -539,7 +500,7 @@ class _DriverDeliveryPhotoUploadScreenState
                               style: Theme.of(context).textTheme.titleMedium
                                   ?.copyWith(
                                     color: Colors.white,
-                                    fontWeight: FontWeight.w900,
+                                    fontWeight: FontWeight.w700,
                                   ),
                             ),
                             const SizedBox(height: 2),
@@ -563,7 +524,7 @@ class _DriverDeliveryPhotoUploadScreenState
                             style: Theme.of(context).textTheme.titleLarge
                                 ?.copyWith(
                                   color: Colors.white,
-                                  fontWeight: FontWeight.w900,
+                                  fontWeight: FontWeight.w700,
                                 ),
                           ),
                           Text(
@@ -607,8 +568,8 @@ class _DriverDeliveryPhotoUploadScreenState
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: AppColors.divider),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: AppSpace.cardShadow,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -619,7 +580,7 @@ class _DriverDeliveryPhotoUploadScreenState
                       margin: const EdgeInsets.only(bottom: 14),
                       decoration: BoxDecoration(
                         color: AppColors.dangerFill,
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: AppColors.dangerBorder),
                       ),
                       child: Row(
@@ -639,7 +600,7 @@ class _DriverDeliveryPhotoUploadScreenState
                                   'The customer rejected your last upload',
                                   style: Theme.of(context).textTheme.bodyMedium
                                       ?.copyWith(
-                                        fontWeight: FontWeight.w800,
+                                        fontWeight: FontWeight.w700,
                                         color: AppColors.dangerText,
                                       ),
                                 ),
@@ -710,7 +671,7 @@ class _DriverDeliveryPhotoUploadScreenState
                               '$_totalMediaCount added',
                               style: TextStyle(
                                 fontSize: 12,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                                 color: _totalMediaCount >= _effectiveMin
                                     ? AppColors.brand
                                     : AppColors.warningText,
@@ -751,7 +712,7 @@ class _DriverDeliveryPhotoUploadScreenState
                           alpha: 0.4,
                         ),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                       child: AnimatedSwitcher(
@@ -774,7 +735,7 @@ class _DriverDeliveryPhotoUploadScreenState
                                     'Uploading…',
                                     style: TextStyle(
                                       color: Colors.white,
-                                      fontWeight: FontWeight.w800,
+                                      fontWeight: FontWeight.w700,
                                     ),
                                   ),
                                 ],
@@ -784,7 +745,7 @@ class _DriverDeliveryPhotoUploadScreenState
                                 'Submit proof',
                                 style: TextStyle(
                                   color: Colors.white,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                   fontSize: 16,
                                 ),
                               ),
@@ -856,12 +817,12 @@ class _PhotoTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(12),
       child: SizedBox(
         width: 104,
         height: 104,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(12),
           child: Stack(
             fit: StackFit.expand,
             children: [
@@ -992,7 +953,7 @@ class _AddPhotoTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: isEmptyState ? null : () => _showSourceSheet(context),
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(12),
       child: SizedBox(
         width: isEmptyState ? 220 : 104,
         height: 104,
@@ -1055,7 +1016,7 @@ class _AddPhotoTile extends StatelessWidget {
                           style: TextStyle(
                             color: AppColors.brand,
                             fontSize: 11,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ],
@@ -1079,7 +1040,7 @@ class _RemoteMediaTile extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: AppColors.brandTint,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppColors.brandBorder),
         ),
         child: const Center(
@@ -1109,7 +1070,7 @@ class _MediaPickButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(12),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
         child: Column(
@@ -1122,7 +1083,7 @@ class _MediaPickButton extends StatelessWidget {
               style: const TextStyle(
                 color: AppColors.brand,
                 fontSize: 10,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],

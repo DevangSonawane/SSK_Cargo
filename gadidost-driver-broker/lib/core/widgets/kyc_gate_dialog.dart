@@ -96,7 +96,7 @@ Future<void> showKycGateDialog({
     context: context,
     builder: (dialogContext) {
       return AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
         contentPadding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
         actionsPadding: const EdgeInsets.fromLTRB(24, 18, 24, 24),
@@ -107,7 +107,7 @@ Future<void> showKycGateDialog({
               height: 58,
               decoration: BoxDecoration(
                 color: copy.background,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(copy.icon, color: copy.color, size: 30),
             ),
@@ -117,7 +117,7 @@ Future<void> showKycGateDialog({
               textAlign: TextAlign.center,
               style: const TextStyle(
                 color: AppColors.textPrimary,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],

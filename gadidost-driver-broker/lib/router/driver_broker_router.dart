@@ -104,7 +104,13 @@ Widget _slideFadeTransition(
   );
 }
 
-Widget _lightFlow(Widget child) => Theme(data: AppTheme.light, child: child);
+Widget _lightFlow(Widget child) =>
+    Theme(data: AppTheme.clientLight, child: child);
+
+/// Driver screens use the client app's theme (Porter type scale, 8 radius
+/// 48 high buttons) so both apps look the same.
+Widget _driverFlow(Widget child) =>
+    Theme(data: AppTheme.clientLight, child: child);
 
 /// Routes of the Gadidost Partner app (drivers / lorry owners and brokers).
 /// Client screens are not part of this app.
@@ -219,24 +225,19 @@ final driverBrokerRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/driver/help-support',
         pageBuilder: (context, state) => NoTransitionPage(
-          child: _lightFlow(const DriverHelpSupportScreen()),
+          child: _driverFlow(const DriverHelpSupportScreen()),
         ),
-      ),
-      GoRoute(
-        path: '/driver/profile',
-        pageBuilder: (context, state) =>
-            NoTransitionPage(child: _lightFlow(const DriverProfileScreen())),
       ),
       GoRoute(
         path: '/driver/kyc-registration',
         pageBuilder: (context, state) => NoTransitionPage(
-          child: _lightFlow(const DriverKycRegistrationScreen()),
+          child: _driverFlow(const DriverKycRegistrationScreen()),
         ),
       ),
       GoRoute(
         path: '/driver/request',
         pageBuilder: (context, state) => NoTransitionPage(
-          child: _lightFlow(
+          child: _driverFlow(
             DriverOrderAcceptedScreen(initialRequest: state.extra),
           ),
         ),
@@ -250,7 +251,7 @@ final driverBrokerRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/driver/order-accepted',
         pageBuilder: (context, state) => NoTransitionPage(
-          child: _lightFlow(
+          child: _driverFlow(
             DriverOrderAcceptedScreen(initialRequest: state.extra),
           ),
         ),
@@ -260,7 +261,7 @@ final driverBrokerRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) {
           final tripId = state.pathParameters['tripId'] ?? '';
           return NoTransitionPage(
-            child: _lightFlow(DriverDeliveryDetailsScreen(tripId: tripId)),
+            child: _driverFlow(DriverDeliveryDetailsScreen(tripId: tripId)),
           );
         },
       ),
@@ -272,7 +273,7 @@ final driverBrokerRouterProvider = Provider<GoRouter>((ref) {
               ? state.extra as BrokerSettlement
               : null;
           return NoTransitionPage(
-            child: _lightFlow(
+            child: _driverFlow(
               DriverDeliveryHistoryDetailsScreen(
                 bookingId: bookingId,
                 initialSettlement: settlement,
@@ -288,7 +289,7 @@ final driverBrokerRouterProvider = Provider<GoRouter>((ref) {
           final paymentMode = state.uri.queryParameters['payment'];
           final requiresPayment = paymentMode != 'paid';
           return NoTransitionPage(
-            child: _lightFlow(
+            child: _driverFlow(
               DriverDeliveryPhotoUploadScreen(
                 tripId: tripId,
                 requiresPayment: requiresPayment,
@@ -302,7 +303,7 @@ final driverBrokerRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) {
           final tripId = state.pathParameters['tripId'] ?? '';
           return NoTransitionPage(
-            child: _lightFlow(DriverPaymentScreen(tripId: tripId)),
+            child: _driverFlow(DriverPaymentScreen(tripId: tripId)),
           );
         },
       ),
@@ -311,7 +312,7 @@ final driverBrokerRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) {
           final tripId = state.pathParameters['tripId'] ?? '';
           return NoTransitionPage(
-            child: _lightFlow(
+            child: _driverFlow(
               DriverDeliveryCompletionFlowScreen(tripId: tripId),
             ),
           );
@@ -322,7 +323,7 @@ final driverBrokerRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) {
           final tripId = state.pathParameters['tripId'] ?? '';
           return NoTransitionPage(
-            child: _lightFlow(DriverPodWaitingScreen(tripId: tripId)),
+            child: _driverFlow(DriverPodWaitingScreen(tripId: tripId)),
           );
         },
       ),
@@ -331,37 +332,37 @@ final driverBrokerRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) {
           final tripId = state.pathParameters['tripId'] ?? '';
           return NoTransitionPage(
-            child: _lightFlow(DriverThankYouScreen(tripId: tripId)),
+            child: _driverFlow(DriverThankYouScreen(tripId: tripId)),
           );
         },
       ),
       GoRoute(
         path: '/driver/all-earnings',
         pageBuilder: (context, state) => NoTransitionPage(
-          child: _lightFlow(const DriverAllEarningsScreen()),
+          child: _driverFlow(const DriverAllEarningsScreen()),
         ),
       ),
       GoRoute(
         path: '/driver/all-trips',
         pageBuilder: (context, state) =>
-            NoTransitionPage(child: _lightFlow(const DriverAllTripsScreen())),
+            NoTransitionPage(child: _driverFlow(const DriverAllTripsScreen())),
       ),
       GoRoute(
         path: '/driver/monthly-hiring',
         pageBuilder: (context, state) => NoTransitionPage(
-          child: _lightFlow(const BrokerMonthlyHiringScreen()),
+          child: _driverFlow(const BrokerMonthlyHiringScreen()),
         ),
       ),
       GoRoute(
         path: '/driver/monthly-hiring/new',
         pageBuilder: (context, state) => NoTransitionPage(
-          child: _lightFlow(const BrokerMonthlyHiringFormScreen()),
+          child: _driverFlow(const BrokerMonthlyHiringFormScreen()),
         ),
       ),
       GoRoute(
         path: '/driver/notifications',
         pageBuilder: (context, state) => NoTransitionPage(
-          child: _lightFlow(const DriverNotificationsScreen()),
+          child: _driverFlow(const DriverNotificationsScreen()),
         ),
       ),
       GoRoute(
@@ -373,7 +374,7 @@ final driverBrokerRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/driver/signup',
         pageBuilder: (context, state) => NoTransitionPage(
-          child: _lightFlow(const SignupScreen(role: AppRole.driver)),
+          child: _driverFlow(const SignupScreen(role: AppRole.driver)),
         ),
       ),
       GoRoute(
@@ -441,7 +442,7 @@ final driverBrokerRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/driver/wallet',
         pageBuilder: (context, state) =>
-            NoTransitionPage(child: _lightFlow(const EarningsWalletScreen())),
+            NoTransitionPage(child: _driverFlow(const EarningsWalletScreen())),
       ),
       GoRoute(
         path: '/broker/wallet',
@@ -657,6 +658,15 @@ final driverBrokerRouterProvider = Provider<GoRouter>((ref) {
                 path: '/driver/earnings',
                 pageBuilder: (context, state) =>
                     const NoTransitionPage(child: DriverEarningsScreen()),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/driver/profile',
+                pageBuilder: (context, state) =>
+                    const NoTransitionPage(child: DriverProfileScreen()),
               ),
             ],
           ),

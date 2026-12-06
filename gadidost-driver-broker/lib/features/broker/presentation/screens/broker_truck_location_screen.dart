@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -115,8 +116,8 @@ class _TruckLocationContent extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: AppColors.line),
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: AppSpace.cardShadow,
           ),
           child: Row(
             children: [
@@ -125,7 +126,7 @@ class _TruckLocationContent extends StatelessWidget {
                 height: 50,
                 decoration: BoxDecoration(
                   color: AppColors.brandFill,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
                   AppIcons.local_shipping_rounded,
@@ -143,17 +144,18 @@ class _TruckLocationContent extends StatelessWidget {
                           : snapshot.truck.plateNumber,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 3),
                     Text(
                       snapshot.truck.assignedDriverName.isEmpty
                           ? AppLocalizations.of(context)!.unassigned
-                          : AppLocalizations.of(context)!
-                                .brokerTruckLocationDriverLabel(
-                                  snapshot.truck.assignedDriverName,
-                                ),
+                          : AppLocalizations.of(
+                              context,
+                            )!.brokerTruckLocationDriverLabel(
+                              snapshot.truck.assignedDriverName,
+                            ),
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: AppColors.textSecondary,
                         fontWeight: FontWeight.w700,
@@ -183,20 +185,28 @@ class _TruckLocationContent extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: AppColors.line),
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: AppSpace.cardShadow,
           ),
           child: hasLocation
               ? LiveLocationMapView(
                   latitude: snapshot.currentLat,
                   longitude: snapshot.currentLng,
                   label: snapshot.truck.plateNumber,
-                  emptyTitle: AppLocalizations.of(context)!.brokerTruckLocationLiveLocationPending,
-                  emptySubtitle: AppLocalizations.of(context)!.brokerTruckLocationThisTruckHasNotReportedALocation,
+                  emptyTitle: AppLocalizations.of(
+                    context,
+                  )!.brokerTruckLocationLiveLocationPending,
+                  emptySubtitle: AppLocalizations.of(
+                    context,
+                  )!.brokerTruckLocationThisTruckHasNotReportedALocation,
                 )
               : _LocationEmptyState(
-                  title: AppLocalizations.of(context)!.brokerTruckLocationLiveLocationPending,
-                  subtitle: AppLocalizations.of(context)!.brokerTruckLocationThisTruckHasNotReportedALocation,
+                  title: AppLocalizations.of(
+                    context,
+                  )!.brokerTruckLocationLiveLocationPending,
+                  subtitle: AppLocalizations.of(
+                    context,
+                  )!.brokerTruckLocationThisTruckHasNotReportedALocation,
                 ),
         ),
       ],
@@ -230,7 +240,7 @@ class _LocationEmptyState extends StatelessWidget {
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: AppColors.textPrimary,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 5),

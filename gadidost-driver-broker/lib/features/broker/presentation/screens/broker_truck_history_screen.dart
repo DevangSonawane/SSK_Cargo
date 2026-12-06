@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -121,8 +122,8 @@ class _BrokerTruckHistoryScreenState
                           title: bundle.trips.isEmpty
                               ? l10n.noTripsYet
                               : l10n.brokerTruckHistoryNoTripsMatchSearch,
-                          subtitle:
-                              l10n.brokerTruckHistoryTruckTripsWillAppearHereOnceJobs,
+                          subtitle: l10n
+                              .brokerTruckHistoryTruckTripsWillAppearHereOnceJobs,
                         )
                       else
                         for (final trip in trips) ...[
@@ -161,8 +162,8 @@ class _HistoryHeader extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Row(
         children: [
@@ -171,7 +172,7 @@ class _HistoryHeader extends StatelessWidget {
             height: 48,
             decoration: BoxDecoration(
               color: AppColors.brandFill,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
               AppIcons.local_shipping_rounded,
@@ -187,7 +188,7 @@ class _HistoryHeader extends StatelessWidget {
                   truck.plateNumber.isEmpty ? truck.label : truck.plateNumber,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 3),
@@ -223,15 +224,18 @@ class _HistorySearchField extends StatelessWidget {
       height: 52,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: TextField(
         controller: controller,
         onChanged: onChanged,
         decoration: InputDecoration(
           border: InputBorder.none,
-          prefixIcon: Icon(AppIcons.search_rounded, color: AppColors.textTertiary),
+          prefixIcon: Icon(
+            AppIcons.search_rounded,
+            color: AppColors.textTertiary,
+          ),
           hintText: l10n.brokerTruckHistorySearchByBookingIDRoute,
           hintStyle: TextStyle(
             color: AppColors.textTertiary,
@@ -254,14 +258,14 @@ class _TripHistoryCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(12),
         child: Container(
           padding: const EdgeInsets.all(15),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: AppColors.line),
           ),
           child: Column(
@@ -279,7 +283,7 @@ class _TripHistoryCard extends StatelessWidget {
                       style: const TextStyle(
                         color: AppColors.textSecondary,
                         fontSize: 12,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
@@ -292,7 +296,7 @@ class _TripHistoryCard extends StatelessWidget {
                 style: const TextStyle(
                   color: AppColors.textPrimary,
                   fontSize: 14,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 10),
@@ -351,7 +355,7 @@ class _TripMetric extends StatelessWidget {
             style: const TextStyle(
               color: AppColors.textSecondary,
               fontSize: 11,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
@@ -387,7 +391,7 @@ class _TripStatusPill extends StatelessWidget {
         style: TextStyle(
           color: color,
           fontSize: 11,
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );
@@ -407,8 +411,8 @@ class _HistoryEmptyState extends StatelessWidget {
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         children: [
@@ -423,7 +427,7 @@ class _HistoryEmptyState extends StatelessWidget {
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: AppColors.textPrimary,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 5),

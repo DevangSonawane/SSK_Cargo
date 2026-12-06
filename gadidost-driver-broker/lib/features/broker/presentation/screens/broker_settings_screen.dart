@@ -88,7 +88,7 @@ class _LanguageCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.line),
         boxShadow: [
           BoxShadow(
@@ -104,7 +104,7 @@ class _LanguageCard extends StatelessWidget {
           Text(
             l10n.language,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
             ),
           ),
@@ -119,7 +119,7 @@ class _LanguageCard extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.line.withValues(alpha: 0.75)),
               boxShadow: [
                 BoxShadow(
@@ -138,7 +138,7 @@ class _LanguageCard extends StatelessWidget {
               child: DropdownButtonFormField<String>(
                 initialValue: selected,
                 isExpanded: true,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(12),
                 dropdownColor: Colors.white,
                 icon: const Icon(
                   AppIcons.keyboard_arrow_down_rounded,
@@ -147,7 +147,7 @@ class _LanguageCard extends StatelessWidget {
                 ),
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppColors.textSecondary,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
                 decoration: const InputDecoration(
                   isDense: true,
@@ -191,7 +191,7 @@ class _SectionCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.line),
         boxShadow: [
           BoxShadow(
@@ -207,7 +207,7 @@ class _SectionCard extends StatelessWidget {
           Text(
             title,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
             ),
           ),
@@ -243,12 +243,12 @@ class _SettingsTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: AppColors.canvas,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppColors.line),
         ),
         child: Row(

@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -255,7 +256,8 @@ class _BrokerNotificationsScreenState
   Map<_NotificationTab, int> _tabsEnabled(List<ClientNotification> all) {
     final counts = {for (final tab in _NotificationTab.values) tab: 0};
     for (final notification in all) {
-      counts[_categoryFor(notification)] = counts[_categoryFor(notification)]! + 1;
+      counts[_categoryFor(notification)] =
+          counts[_categoryFor(notification)]! + 1;
     }
     counts[_NotificationTab.all] = all.length;
     return counts;
@@ -273,19 +275,19 @@ class _BrokerNotificationsScreenState
     // Only show skeletons on the very first load. Background refreshes keep
     // the existing list on screen so "mark all read" never collapses the UI.
     if (notificationsAsync.isLoading && !notificationsAsync.hasValue) {
-      return [
-        _NotificationSkeletonList(),
-        SizedBox(height: 24),
-      ];
+      return [_NotificationSkeletonList(), SizedBox(height: 24)];
     }
     if (notificationsAsync.hasError && !hasData) {
       return [
         _NotificationEmptyState(
           icon: AppIcons.inbox_outlined,
-          title: AppLocalizations.of(context)!.brokerNotifCouldnTLoadYourNotifications,
-          subtitle: notificationsAsync.error
-              .toString()
-              .replaceFirst('Exception: ', ''),
+          title: AppLocalizations.of(
+            context,
+          )!.brokerNotifCouldnTLoadYourNotifications,
+          subtitle: notificationsAsync.error.toString().replaceFirst(
+            'Exception: ',
+            '',
+          ),
           actionLabel: AppLocalizations.of(context)!.brokerNotifRetryAction,
           onAction: _refresh,
         ),
@@ -297,7 +299,9 @@ class _BrokerNotificationsScreenState
         _NotificationEmptyState(
           icon: AppIcons.notifications_none_rounded,
           title: AppLocalizations.of(context)!.brokerNotifNoNotifications,
-          subtitle: AppLocalizations.of(context)!.brokerNotifNewAlertsWillAppearHere,
+          subtitle: AppLocalizations.of(
+            context,
+          )!.brokerNotifNewAlertsWillAppearHere,
         ),
         SizedBox(height: 24),
       ];
@@ -309,15 +313,19 @@ class _BrokerNotificationsScreenState
       const gap = SizedBox(height: 6);
       widgets.add(gap);
       for (final notification in group.items) {
-        widgets.add(_NotificationCard(
-          key: ValueKey('broker-notif-${notification.id}'),
-          notification: notification,
-          effectiveRead: _isEffectivelyRead(notification),
-          onTap: () => _openNotification(notification),
-          onAction: _actionLabel(notification, AppLocalizations.of(context)!) == null
-              ? null
-              : () => _openNotification(notification),
-        ));
+        widgets.add(
+          _NotificationCard(
+            key: ValueKey('broker-notif-${notification.id}'),
+            notification: notification,
+            effectiveRead: _isEffectivelyRead(notification),
+            onTap: () => _openNotification(notification),
+            onAction:
+                _actionLabel(notification, AppLocalizations.of(context)!) ==
+                    null
+                ? null
+                : () => _openNotification(notification),
+          ),
+        );
         widgets.add(const SizedBox(height: 12));
       }
       widgets.add(const SizedBox(height: 18));
@@ -359,19 +367,10 @@ class _NotificationsHeader extends StatelessWidget {
             children: [
               Text(
                 l10n.brokerNotifNotifications,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w900,
-                ),
+                style: AppType.screenTitle(context),
               ),
-              const SizedBox(height: 4),
-              Text(
-                subtitle,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+              const SizedBox(height: 2),
+              Text(subtitle, style: AppType.body(context)),
             ],
           ),
         ),
@@ -385,8 +384,9 @@ class _NotificationsHeader extends StatelessWidget {
             child: Text(
               markingAllRead
                   ? AppLocalizations.of(context)!.saving
-                  : AppLocalizations.of(context)!
-                        .brokerNotificationsMarkAllRead,
+                  : AppLocalizations.of(
+                      context,
+                    )!.brokerNotificationsMarkAllRead,
             ),
           ),
       ],
@@ -432,9 +432,7 @@ class _NotificationTabs extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.55),
             borderRadius: BorderRadius.circular(999),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.7),
-            ),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.7)),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.06),
@@ -535,7 +533,7 @@ class _NotificationTabLabel extends StatelessWidget {
             style: TextStyle(
               color: selected ? AppColors.brandDark : AppColors.textSecondary,
               fontSize: 12,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),
@@ -552,11 +550,9 @@ class _NotificationTabLabel extends StatelessWidget {
             child: Text(
               '$count',
               style: TextStyle(
-                color: selected
-                    ? AppColors.brandDark
-                    : AppColors.textSecondary,
+                color: selected ? AppColors.brandDark : AppColors.textSecondary,
                 fontSize: 10,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -581,7 +577,7 @@ class _NotificationSectionHeader extends StatelessWidget {
         style: const TextStyle(
           color: AppColors.textTertiary,
           fontSize: 12,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
           letterSpacing: 0.3,
         ),
       ),
@@ -618,124 +614,125 @@ class _NotificationCard extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(12),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 250),
           curve: Curves.easeOutCubic,
           padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: isRead ? Colors.white : AppColors.brandTint,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: isRead ? AppColors.line : AppColors.brandBorder,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.04),
-                  blurRadius: 18,
-                  offset: const Offset(0, 6),
-                ),
-              ],
+          decoration: BoxDecoration(
+            color: isRead ? Colors.white : AppColors.brandTint,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: isRead ? AppColors.line : AppColors.brandBorder,
             ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _NotificationIconChip(meta: meta, isRead: isRead),
-                const SizedBox(width: 13),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: Text(
-                              title,
-                              style: TextStyle(
-                                color: AppColors.textPrimary,
-                                fontSize: 13.5,
-                                fontWeight: isRead
-                                    ? FontWeight.w800
-                                    : FontWeight.w900,
-                              ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.04),
+                blurRadius: 18,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _NotificationIconChip(meta: meta, isRead: isRead),
+              const SizedBox(width: 13),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            title,
+                            style: TextStyle(
+                              color: AppColors.textPrimary,
+                              fontSize: 13.5,
+                              fontWeight: isRead
+                                  ? FontWeight.w700
+                                  : FontWeight.w700,
                             ),
                           ),
-                          const SizedBox(width: 8),
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              AnimatedContainer(
-                                duration: const Duration(milliseconds: 250),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 3,
+                        ),
+                        const SizedBox(width: 8),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            AnimatedContainer(
+                              duration: const Duration(milliseconds: 250),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: isRead
+                                    ? AppColors.fillSubtle
+                                    : Colors.white,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                _timeAgo(
+                                  AppLocalizations.of(context)!,
+                                  notification.createdAt,
                                 ),
-                                decoration: BoxDecoration(
-                                  color: isRead
-                                      ? AppColors.fillSubtle
-                                      : Colors.white,
-                                  borderRadius: BorderRadius.circular(999),
-                                ),
-                                child: Text(
-                                  _timeAgo(
-                                    AppLocalizations.of(context)!,
-                                    notification.createdAt,
-                                  ),
-                                  style: TextStyle(
-                                    color: AppColors.textTertiary,
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w800,
-                                  ),
+                                style: TextStyle(
+                                  color: AppColors.textTertiary,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
-                              if (!isRead) ...[
-                                const SizedBox(width: 5),
-                                Container(
-                                  width: 8,
-                                  height: 8,
-                                  decoration: const BoxDecoration(
-                                    color: AppColors.brand,
-                                    shape: BoxShape.circle,
-                                  ),
+                            ),
+                            if (!isRead) ...[
+                              const SizedBox(width: 5),
+                              Container(
+                                width: 8,
+                                height: 8,
+                                decoration: const BoxDecoration(
+                                  color: AppColors.brand,
+                                  shape: BoxShape.circle,
                                 ),
-                              ],
+                              ),
                             ],
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 5),
-                      if (message.isNotEmpty)
-                        Text(
-                          message,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppColors.textSecondary,
-                            fontSize: 12,
-                            height: 1.4,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      if (actionLabel != null && onAction != null) ...[
-                        const SizedBox(height: 12),
-                        _NotificationActionButton(
-                          label: actionLabel,
-                          onPressed: () => onAction!(),
+                          ],
                         ),
                       ],
+                    ),
+                    const SizedBox(height: 5),
+                    if (message.isNotEmpty)
+                      Text(
+                        message,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 12,
+                          height: 1.4,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    if (actionLabel != null && onAction != null) ...[
+                      const SizedBox(height: 12),
+                      _NotificationActionButton(
+                        label: actionLabel,
+                        onPressed: () => onAction!(),
+                      ),
                     ],
-                  ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
-      );
+      ),
+    );
   }
 }
 
-class _NotificationIconChip extends StatelessWidget {  _NotificationIconChip({required this.meta, required this.isRead});
+class _NotificationIconChip extends StatelessWidget {
+  _NotificationIconChip({required this.meta, required this.isRead});
 
   final _NotificationMeta meta;
   final bool isRead;
@@ -754,7 +751,7 @@ class _NotificationIconChip extends StatelessWidget {  _NotificationIconChip({re
               ? [meta.background, meta.background]
               : [meta.background, meta.selected ?? meta.background],
         ),
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
             color: meta.color.withValues(alpha: 0.16),
@@ -797,7 +794,7 @@ class _NotificationActionButton extends StatelessWidget {
               style: const TextStyle(
                 color: AppColors.brandInk,
                 fontSize: 11.5,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(width: 5),
@@ -855,8 +852,8 @@ class _NotificationSkeletonListState extends State<_NotificationSkeletonList>
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.line),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: AppSpace.cardShadow,
               ),
               child: Row(
                 children: [
@@ -865,7 +862,7 @@ class _NotificationSkeletonListState extends State<_NotificationSkeletonList>
                     height: 46,
                     decoration: BoxDecoration(
                       color: AppColors.fillSubtle,
-                      borderRadius: BorderRadius.circular(15),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   const SizedBox(width: 13),
@@ -937,8 +934,8 @@ class _NotificationEmptyState extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         children: [
@@ -969,7 +966,7 @@ class _NotificationEmptyState extends StatelessWidget {
             style: const TextStyle(
               color: AppColors.textPrimary,
               fontSize: 15.5,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 7),
@@ -998,7 +995,7 @@ class _NotificationEmptyState extends StatelessWidget {
                 ),
                 textStyle: const TextStyle(
                   fontSize: 12.5,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(999),
@@ -1046,9 +1043,7 @@ List<_NotificationGroup> _groupByDate(
   final grouped = <String, List<ClientNotification>>{};
   for (final item in items) {
     final date = item.createdAt?.toLocal();
-    final day = date == null
-        ? null
-        : DateTime(date.year, date.month, date.day);
+    final day = date == null ? null : DateTime(date.year, date.month, date.day);
     // Keys stay as stable internal identifiers; only the rendered title is localized.
     const keyEarlier = 'earlier';
     const keyToday = 'today';

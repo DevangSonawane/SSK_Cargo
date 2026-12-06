@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:gadidost_core/network/api_client.dart';
@@ -270,7 +271,7 @@ class _BrokerDriverRequestsScreenState
                         l10n.brokerDriverReqNegotiationCards,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           color: AppColors.textPrimary,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
@@ -364,7 +365,7 @@ class _BrokerRequestTile extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.line),
         boxShadow: [
           BoxShadow(
@@ -388,7 +389,7 @@ class _BrokerRequestTile extends StatelessWidget {
                       l10n.brokerDriverReqBookingID,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         color: AppColors.textSecondary,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         letterSpacing: 0.4,
                       ),
                     ),
@@ -396,7 +397,7 @@ class _BrokerRequestTile extends StatelessWidget {
                     Text(
                       bookingText,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -437,7 +438,7 @@ class _BrokerRequestTile extends StatelessWidget {
                         color: request.driverTimedOut
                             ? AppColors.warningText
                             : AppColors.accentBlue,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
@@ -465,7 +466,7 @@ class _BrokerRequestTile extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: AppColors.fillSubtle,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.line),
             ),
             child: Row(
@@ -492,7 +493,7 @@ class _BrokerRequestTile extends StatelessWidget {
                             ? request.driverName
                             : 'Driver',
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.textPrimary,
                         ),
                       ),
@@ -659,7 +660,7 @@ class _BrokerPartLoadBadge extends StatelessWidget {
         'Part Truck',
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
           color: const Color(0xFF167247),
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );
@@ -688,7 +689,7 @@ class _BrokerPartLoadNotice extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: const Color(0xFFEFFDF6),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFFB9E8D0)),
       ),
       child: Column(
@@ -698,7 +699,7 @@ class _BrokerPartLoadNotice extends StatelessWidget {
             'Second shared load on this truck',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: const Color(0xFF167247),
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
           if (metrics.isNotEmpty) ...[
@@ -764,7 +765,7 @@ class _BrokerAssignedBadge extends StatelessWidget {
             : l10n.brokerDriverReqBrokerAssigned,
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
           color: AppColors.brand,
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );
@@ -807,7 +808,7 @@ class _RouteRow extends StatelessWidget {
                 label.toUpperCase(),
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppColors.textSecondary,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   letterSpacing: 0.4,
                 ),
               ),
@@ -855,7 +856,7 @@ class _ActionButton extends StatelessWidget {
           disabledBackgroundColor: AppColors.fillSubtle,
           disabledForegroundColor: AppColors.textTertiary,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 8),
         ),
@@ -871,7 +872,7 @@ class _ActionButton extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
             ),
@@ -933,7 +934,7 @@ class _BrokerCounterSheetState extends State<_BrokerCounterSheet> {
           child: Container(
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(12),
             ),
             padding: EdgeInsets.fromLTRB(18, 18, 18, 20),
             child: Column(
@@ -954,7 +955,7 @@ class _BrokerCounterSheetState extends State<_BrokerCounterSheet> {
                 Text(
                   l10n.brokerDriverReqChangeFare2,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
                 ),
@@ -974,7 +975,7 @@ class _BrokerCounterSheetState extends State<_BrokerCounterSheet> {
                   padding: EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: AppColors.fillSubtle,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: AppColors.line),
                   ),
                   child: Column(
@@ -983,7 +984,7 @@ class _BrokerCounterSheetState extends State<_BrokerCounterSheet> {
                       Text(
                         l10n.brokerDriverReqSetFareAmount,
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.textPrimary,
                         ),
                       ),
@@ -992,7 +993,7 @@ class _BrokerCounterSheetState extends State<_BrokerCounterSheet> {
                         '₹${clamped.toStringAsFixed(0)}',
                         style: Theme.of(context).textTheme.displaySmall
                             ?.copyWith(
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.accentBlue,
                             ),
                       ),
@@ -1075,8 +1076,8 @@ class _EmptyState extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.line),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: AppSpace.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1084,7 +1085,7 @@ class _EmptyState extends StatelessWidget {
           Text(
             title,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
             ),
           ),

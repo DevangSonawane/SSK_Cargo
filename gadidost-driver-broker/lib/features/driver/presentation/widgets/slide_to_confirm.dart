@@ -261,7 +261,7 @@ class SlideToConfirmState extends State<SlideToConfirm>
                                       .labelLarge
                                       ?.copyWith(
                                         color: Colors.white,
-                                        fontWeight: FontWeight.w800,
+                                        fontWeight: FontWeight.w700,
                                         letterSpacing: 0.3,
                                       ),
                                 ),

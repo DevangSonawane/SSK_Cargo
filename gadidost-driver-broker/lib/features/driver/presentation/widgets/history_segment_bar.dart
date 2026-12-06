@@ -150,7 +150,7 @@ class _SegmentLabel extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: selected ? AppColors.brandDark : AppColors.textSecondary,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),
@@ -167,7 +167,7 @@ class _SegmentLabel extends StatelessWidget {
             '$count',
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: selected ? AppColors.brandDark : AppColors.textSecondary,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),

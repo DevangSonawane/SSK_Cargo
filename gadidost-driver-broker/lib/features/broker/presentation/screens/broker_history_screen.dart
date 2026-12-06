@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -97,9 +98,13 @@ class _BrokerHistoryScreenState extends ConsumerState<BrokerHistoryScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(AppLocalizations.of(context)!.brokerHistoryRemoveFromMyList),
+        title: Text(
+          AppLocalizations.of(context)!.brokerHistoryRemoveFromMyList,
+        ),
         content: Text(
-          AppLocalizations.of(context)!.brokerHistoryThisOnlyRemovesItFromYourOwn,
+          AppLocalizations.of(
+            context,
+          )!.brokerHistoryThisOnlyRemovesItFromYourOwn,
         ),
         actions: [
           TextButton(
@@ -130,7 +135,11 @@ class _BrokerHistoryScreenState extends ConsumerState<BrokerHistoryScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!.brokerHistoryBookingRemovedFromYourList),
+          content: Text(
+            AppLocalizations.of(
+              context,
+            )!.brokerHistoryBookingRemovedFromYourList,
+          ),
           backgroundColor: AppColors.brand,
         ),
       );
@@ -210,7 +219,8 @@ class _BrokerHistoryScreenState extends ConsumerState<BrokerHistoryScreen> {
                   if (visibleBookings.isEmpty) {
                     return _HistoryEmptyState(
                       title: l10n.brokerHistoryNoBookingsFound,
-                      subtitle: l10n.brokerHistoryCompletedAndCancelledBookingsAppearHere,
+                      subtitle: l10n
+                          .brokerHistoryCompletedAndCancelledBookingsAppearHere,
                     );
                   }
                   return LayoutBuilder(
@@ -265,18 +275,12 @@ class _HistoryHeader extends StatelessWidget {
             children: [
               Text(
                 l10n.brokerHistoryJobHistory,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w900,
-                ),
+                style: AppType.screenTitle(context),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 2),
               Text(
                 l10n.brokerHistoryCompletedAndCancelledBookings(count),
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
-                  fontWeight: FontWeight.w700,
-                ),
+                style: AppType.body(context),
               ),
             ],
           ),
@@ -311,7 +315,10 @@ class _HistorySearchField extends StatelessWidget {
         decoration: InputDecoration(
           border: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(vertical: 15),
-          prefixIcon: Icon(AppIcons.search_rounded, color: AppColors.textTertiary),
+          prefixIcon: Icon(
+            AppIcons.search_rounded,
+            color: AppColors.textTertiary,
+          ),
           hintText: l10n.brokerHistorySearchBookingsRoutesDrivers,
           hintStyle: TextStyle(
             color: AppColors.textTertiary,
@@ -363,9 +370,7 @@ class _HistoryTabs extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.55),
             borderRadius: BorderRadius.circular(AppRadius.pill),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.7),
-            ),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.7)),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.06),
@@ -466,7 +471,7 @@ class _HistorySegmentLabel extends StatelessWidget {
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: selected ? AppColors.brandDark : AppColors.textSecondary,
               fontSize: 12.5,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),
@@ -483,7 +488,7 @@ class _HistorySegmentLabel extends StatelessWidget {
             '$count',
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: selected ? AppColors.brandDark : AppColors.textSecondary,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),
@@ -519,7 +524,7 @@ class _NetEarningsCard extends StatelessWidget {
               l10n.brokerHistoryTotalNetEarningsFiltered,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: AppColors.brandInk,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -527,7 +532,7 @@ class _NetEarningsCard extends StatelessWidget {
             _formatRupees(amount),
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: AppColors.brandInk,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
@@ -567,8 +572,7 @@ class _HistoryBookingCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(AppRadius.card),
-          border: Border.all(color: AppColors.line),
-          boxShadow: AppShadows.card,
+          boxShadow: AppSpace.cardShadow,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -605,7 +609,7 @@ class _HistoryBookingCard extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: AppColors.textPrimary,
                     fontFamily: 'monospace',
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ],
@@ -620,7 +624,7 @@ class _HistoryBookingCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: AppColors.textPrimary,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
                 height: 1.25,
               ),
             ),
@@ -676,7 +680,9 @@ class _HistoryBookingCard extends StatelessWidget {
                   onPressed: deleting ? null : onOpen,
                   icon: const Icon(AppIcons.visibility_rounded),
                   color: AppColors.brand,
-                  tooltip: AppLocalizations.of(context)!.brokerHistoryViewDetails,
+                  tooltip: AppLocalizations.of(
+                    context,
+                  )!.brokerHistoryViewDetails,
                 ),
                 IconButton(
                   onPressed: deleting ? null : onDelete,
@@ -727,7 +733,7 @@ class _HistoryRouteLine extends StatelessWidget {
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppColors.textTertiary,
                   fontSize: 10,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 2),
@@ -772,7 +778,7 @@ class _HistoryMetric extends StatelessWidget {
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: AppColors.textTertiary,
               fontSize: 10,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 4),
@@ -782,7 +788,7 @@ class _HistoryMetric extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: AppColors.textPrimary,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
@@ -814,14 +820,14 @@ class _HistoryAmountLine extends StatelessWidget {
           l10n.brokerHistoryFee(_formatRupees(fee)),
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
             color: AppColors.dangerIcon,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
           ),
         ),
         Text(
           l10n.brokerHistoryNet(_formatRupees(net)),
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
             color: AppColors.brandInk,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
           ),
         ),
         _HistoryPill(
@@ -854,7 +860,7 @@ class _HistoryPill extends StatelessWidget {
         label,
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
           color: color,
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w700,
           fontSize: 10,
         ),
       ),
@@ -892,7 +898,7 @@ class _HistoryEmptyState extends StatelessWidget {
             textAlign: TextAlign.center,
             style: Theme.of(
               context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 6),
           Text(

@@ -226,7 +226,7 @@ class _SlideToActionState extends State<SlideToAction>
                                   style: Theme.of(context).textTheme.bodyMedium
                                       ?.copyWith(
                                         color: AppColors.textSecondary,
-                                        fontWeight: FontWeight.w800,
+                                        fontWeight: FontWeight.w700,
                                         letterSpacing: 0.2,
                                       ),
                                 ),

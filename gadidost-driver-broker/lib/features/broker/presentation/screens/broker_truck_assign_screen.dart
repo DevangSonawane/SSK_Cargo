@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -45,7 +46,11 @@ class _BrokerTruckAssignScreenState
       context.go('/broker/vehicles');
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!.brokerTruckAssignDriverAssignedToTruck),
+          content: Text(
+            AppLocalizations.of(
+              context,
+            )!.brokerTruckAssignDriverAssignedToTruck,
+          ),
           backgroundColor: AppColors.brand,
         ),
       );
@@ -89,8 +94,8 @@ class _BrokerTruckAssignScreenState
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: AppColors.line),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: AppSpace.cardShadow,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,7 +105,7 @@ class _BrokerTruckAssignScreenState
                     style: TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 22,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -109,7 +114,7 @@ class _BrokerTruckAssignScreenState
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       color: AppColors.fillSubtle,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,7 +124,7 @@ class _BrokerTruckAssignScreenState
                           style: TextStyle(
                             color: AppColors.textTertiary,
                             fontSize: 11,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -130,7 +135,7 @@ class _BrokerTruckAssignScreenState
                           style: const TextStyle(
                             color: AppColors.textPrimary,
                             fontSize: 15,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ],
@@ -155,7 +160,9 @@ class _BrokerTruckAssignScreenState
                           .toList();
                       if (activeDrivers.isEmpty) {
                         return Text(
-                          AppLocalizations.of(context)!.brokerTruckAssignNoActiveDriversAvailableRightNow,
+                          AppLocalizations.of(
+                            context,
+                          )!.brokerTruckAssignNoActiveDriversAvailableRightNow,
                           style: TextStyle(
                             color: AppColors.textSecondary,
                             fontWeight: FontWeight.w700,
@@ -175,7 +182,9 @@ class _BrokerTruckAssignScreenState
                           color: AppColors.textSecondary,
                         ),
                         decoration: brokerFieldDecoration(
-                          labelText: AppLocalizations.of(context)!.brokerTruckAssignDriver,
+                          labelText: AppLocalizations.of(
+                            context,
+                          )!.brokerTruckAssignDriver,
                           prefixIcon: AppIcons.person_rounded,
                         ),
                         items: [
@@ -206,7 +215,11 @@ class _BrokerTruckAssignScreenState
                           onPressed: _submitting
                               ? null
                               : () => context.go('/broker/vehicles'),
-                          child: Text(AppLocalizations.of(context)!.brokerTruckAssignCancel),
+                          child: Text(
+                            AppLocalizations.of(
+                              context,
+                            )!.brokerTruckAssignCancel,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -220,10 +233,12 @@ class _BrokerTruckAssignScreenState
                           ),
                           child: Text(
                             _submitting
-                                ? AppLocalizations.of(context)!
-                                      .brokerTruckAssignAssigning
-                                : AppLocalizations.of(context)!
-                                      .brokerTruckAssignAssignDriver,
+                                ? AppLocalizations.of(
+                                    context,
+                                  )!.brokerTruckAssignAssigning
+                                : AppLocalizations.of(
+                                    context,
+                                  )!.brokerTruckAssignAssignDriver,
                           ),
                         ),
                       ),

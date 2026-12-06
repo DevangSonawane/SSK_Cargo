@@ -25,7 +25,6 @@ import 'package:gadidost_core/services/notification_destination_resolver.dart';
 import 'package:gadidost_core/providers/driver_location_tracker_provider.dart';
 import 'package:gadidost_core/providers/driver_tracking_state_provider.dart';
 import 'package:gadidost_core/theme/app_theme.dart';
-import 'package:gadidost_core/app/app_variant.dart';
 import 'package:gadidost_core/features/auth/data/auth_models.dart';
 import 'package:gadidost_core/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:gadidost_core/features/auth/presentation/screens/session_expired_sheet.dart';
@@ -769,14 +768,6 @@ class _SSKAppState extends ConsumerState<SSKApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    // Client gets Porter-style component defaults; tests that don't set an
-    // app variant fall back to the shared theme.
-    var isClientApp = false;
-    try {
-      isClientApp = ref.watch(appVariantProvider) == AppVariant.client;
-    } on UnimplementedError {
-      isClientApp = false;
-    }
     ref.listen<AsyncValue<AuthSession?>>(authSessionProvider, (previous, next) {
       // Invalidate any model resolution immediately at an auth boundary.
       _pushMessages.setSession(next.valueOrNull, navigationReady: false);
@@ -829,8 +820,8 @@ class _SSKAppState extends ConsumerState<SSKApp> with WidgetsBindingObserver {
         GlobalCupertinoLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
       ],
-      theme: isClientApp ? AppTheme.clientLight : AppTheme.light,
-      darkTheme: isClientApp ? AppTheme.clientDark : AppTheme.dark,
+      theme: AppTheme.clientLight,
+      darkTheme: AppTheme.clientDark,
       themeMode: themeMode,
       scaffoldMessengerKey: _messengerKey,
       routerConfig: router,

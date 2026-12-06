@@ -490,7 +490,7 @@ class _BrokerHistoryDetailScreenState
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         title: Text(AppLocalizations.of(context)!.forceTripStatus),
         content: Text(
           AppLocalizations.of(context)!.forceTripStatusDescription(effective),
@@ -826,7 +826,7 @@ class _DetailTopCard extends StatelessWidget {
             ),
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
               color: AppColors.textPrimary,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               height: 1.22,
             ),
           ),
@@ -939,7 +939,7 @@ class _WrapAction extends StatelessWidget {
                 style: TextStyle(
                   color: color,
                   fontSize: 12,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -1194,7 +1194,7 @@ class _TakeoverCard extends StatelessWidget {
                       l10n.driverTakeoverTitle,
                       style: const TextStyle(
                         fontSize: 14,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -1254,7 +1254,7 @@ class _TakeoverCard extends StatelessWidget {
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(
                           color: AppColors.textTertiary,
                           fontSize: 10,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -1280,7 +1280,7 @@ class _TakeoverCard extends StatelessWidget {
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         color: AppColors.textTertiary,
                         fontSize: 10,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -1391,7 +1391,7 @@ class _TakeoverStopRow extends StatelessWidget {
               l10n.done,
               style: const TextStyle(
                 fontSize: 11,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 color: AppColors.brandInk,
               ),
             )
@@ -1417,7 +1417,7 @@ class _TakeoverStopRow extends StatelessWidget {
                     : l10n.markUnloaded,
                 style: const TextStyle(
                   fontSize: 11,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),
@@ -1476,7 +1476,7 @@ class _StopsCard extends StatelessWidget {
                     stop.isDone ? l10n.done : l10n.pending,
                     style: TextStyle(
                       fontSize: 11,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       color: stop.isDone
                           ? AppColors.brandInk
                           : AppColors.textTertiary,
@@ -1554,7 +1554,7 @@ class _BrokerPodCard extends StatelessWidget {
                         backgroundColor: Colors.transparent,
                         insetPadding: const EdgeInsets.all(16),
                         child: ClipRRect(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(12),
                           child: Image.network(
                             media.url,
                             fit: BoxFit.contain,
@@ -1642,7 +1642,7 @@ class _PodBadge extends StatelessWidget {
         label,
         style: TextStyle(
           fontSize: 11,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
           color: foreground,
         ),
       ),
@@ -1702,7 +1702,7 @@ class _InvoiceEmailDialogState extends State<_InvoiceEmailDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       title: Text(l10n.sendInvoiceByEmail),
       content: SingleChildScrollView(
         child: Column(
@@ -1790,7 +1790,7 @@ class _ReassignmentCard extends StatelessWidget {
                       '${entry.fromDriverName.isEmpty ? l10n.unassigned : entry.fromDriverName} → ${entry.toDriverName.isEmpty ? l10n.unknown : entry.toDriverName}',
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     if (entry.reason.isNotEmpty)
@@ -1846,7 +1846,7 @@ class _DetailSection extends StatelessWidget {
             title.toUpperCase(),
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: AppColors.textTertiary,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               fontSize: 10,
             ),
           ),
@@ -1887,7 +1887,7 @@ class _DetailRow extends StatelessWidget {
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: AppColors.textTertiary,
                     fontSize: 10,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -1897,7 +1897,7 @@ class _DetailRow extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ],
@@ -1941,7 +1941,7 @@ class _MoneyTile extends StatelessWidget {
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: AppColors.textTertiary,
               fontSize: 10,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 4),
@@ -1949,7 +1949,7 @@ class _MoneyTile extends StatelessWidget {
             value,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: color,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
           if (footnote != null && footnote!.isNotEmpty) ...[
@@ -1988,7 +1988,7 @@ class _DetailPill extends StatelessWidget {
         label,
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
           color: color,
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w700,
           fontSize: 10,
         ),
       ),
@@ -2023,7 +2023,7 @@ class _DetailEmptyState extends StatelessWidget {
             title,
             style: Theme.of(
               context,
-            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 6),
           Text(

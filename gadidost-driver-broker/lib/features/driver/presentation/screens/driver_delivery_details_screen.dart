@@ -97,7 +97,7 @@ class _TripStopTile extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: stop.done ? AppColors.brandTint : AppColors.fillSubtle,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: stop.done ? AppColors.brandBorder : AppColors.fillSubtle,
         ),
@@ -122,7 +122,7 @@ class _TripStopTile extends StatelessWidget {
                   stop.label(AppLocalizations.of(context)!),
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -165,7 +165,7 @@ class _TripStopTile extends StatelessWidget {
                       stop.actionLabel(AppLocalizations.of(context)!),
                       style: const TextStyle(
                         fontSize: 11,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
             ),
@@ -1474,7 +1474,7 @@ class _DriverDeliveryDetailsScreenState
           AppLocalizations.of(context)!.loadingUnloadingStopsTitle,
           style: Theme.of(context).textTheme.titleSmall?.copyWith(
             color: AppColors.textPrimary,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(height: 10),
@@ -1543,7 +1543,7 @@ class _DriverDeliveryDetailsScreenState
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(12),
           boxShadow: AppShadows.float,
         ),
         child: Column(
@@ -1580,7 +1580,7 @@ class _DriverDeliveryDetailsScreenState
                         panelTitle,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           color: AppColors.textPrimary,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       if (_shipment?.isExpress == true) ...[
@@ -1603,7 +1603,7 @@ class _DriverDeliveryDetailsScreenState
                     panelBadge,
                     style: const TextStyle(
                       color: AppColors.brand,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -1758,7 +1758,7 @@ class _DriverDeliveryDetailsScreenState
                                 backgroundColor: AppColors.brand,
                                 disabledBackgroundColor: AppColors.fillSubtle,
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(16),
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
                               ),
                               child: Text(
@@ -1768,7 +1768,7 @@ class _DriverDeliveryDetailsScreenState
                                     ? l10n.deliveryDetailsSyncingTrip
                                     : _actionLabelForCurrentTrip(l10n),
                                 style: const TextStyle(
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ),
@@ -1814,7 +1814,7 @@ class _DriverDeliveryDetailsScreenState
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         title: Text(AppLocalizations.of(context)!.declineThisTrip),
         content: Text(AppLocalizations.of(context)!.declineTripDescription),
         actions: [
@@ -2361,7 +2361,7 @@ class _DriverDeliveryDetailsScreenState
     final proceed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         title: Text(AppLocalizations.of(context)!.allowDisplayOverApps),
         content: Text(AppLocalizations.of(context)!.allowDisplayOverAppsText),
         actions: [
@@ -2460,7 +2460,7 @@ class _DriverDeliveryDetailsScreenState
               padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(28),
+                borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.14),
@@ -2480,7 +2480,7 @@ class _DriverDeliveryDetailsScreenState
                         height: 44,
                         decoration: BoxDecoration(
                           color: AppColors.dangerFill,
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Icon(
                           AppIcons.shield_outlined,
@@ -2497,7 +2497,7 @@ class _DriverDeliveryDetailsScreenState
                           style: Theme.of(sheetContext).textTheme.titleLarge
                               ?.copyWith(
                                 color: AppColors.textPrimary,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w700,
                               ),
                         ),
                       ),
@@ -2822,7 +2822,7 @@ class _DriverDeliveryDetailsScreenState
                               style: Theme.of(context).textTheme.bodyMedium
                                   ?.copyWith(
                                     color: AppColors.textPrimary,
-                                    fontWeight: FontWeight.w900,
+                                    fontWeight: FontWeight.w700,
                                     fontSize: 13,
                                   ),
                             ),
@@ -2956,7 +2956,7 @@ class _TruckFullActionButton extends StatelessWidget {
           ),
           textStyle: Theme.of(
             context,
-          ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w900),
+          ).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700),
         ),
       ),
     );
@@ -2996,7 +2996,7 @@ class _IncomingDriverRequestSheet extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: AppColors.surface,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(12),
             boxShadow: AppShadows.float,
           ),
           child: Column(
@@ -3023,7 +3023,7 @@ class _IncomingDriverRequestSheet extends StatelessWidget {
                           : 'New Delivery Request',
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
@@ -3040,7 +3040,7 @@ class _IncomingDriverRequestSheet extends StatelessWidget {
                       amount,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: AppColors.brand,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
@@ -3064,7 +3064,7 @@ class _IncomingDriverRequestSheet extends StatelessWidget {
                       'Part Truck',
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         color: const Color(0xFF167247),
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
@@ -3103,7 +3103,7 @@ class _IncomingDriverRequestSheet extends StatelessWidget {
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                       child: const Text('Later'),
@@ -3117,7 +3117,7 @@ class _IncomingDriverRequestSheet extends StatelessWidget {
                         backgroundColor: AppColors.brand,
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                       child: const Text('Open Request'),
@@ -3161,7 +3161,7 @@ class _IncomingRouteLine extends StatelessWidget {
                 label,
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppColors.textTertiary,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 2),
@@ -3292,7 +3292,7 @@ class _DualTripPagerState extends State<_DualTripPager> {
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
               color: AppColors.fillSubtle,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.divider),
             ),
             child: SingleChildScrollView(
@@ -3396,7 +3396,7 @@ class _LoadPill extends StatelessWidget {
                       color: selected
                           ? AppColors.textPrimary
                           : AppColors.textSecondary,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       fontSize: 12,
                       height: 1.15,
                     ),
@@ -3602,7 +3602,7 @@ class _PickupOtpDialogState extends State<_PickupOtpDialog> {
     final theme = Theme.of(context);
 
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       backgroundColor: Colors.white,
       clipBehavior: Clip.antiAlias,
       child: ConstrainedBox(
@@ -3636,7 +3636,7 @@ class _PickupOtpDialogState extends State<_PickupOtpDialog> {
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                           ),
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                           boxShadow: [
                             BoxShadow(
                               color: AppColors.brand.withValues(alpha: 0.30),
@@ -3662,7 +3662,7 @@ class _PickupOtpDialogState extends State<_PickupOtpDialog> {
                               )!.deliveryDetailsEnterPickupCode,
                               style: theme.textTheme.titleLarge?.copyWith(
                                 color: AppColors.textPrimary,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                             const SizedBox(height: 3),
@@ -3762,7 +3762,7 @@ class _PickupOtpDialogState extends State<_PickupOtpDialog> {
                           size: 18,
                         ),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                     ),
@@ -3808,7 +3808,7 @@ class _PickupOtpDialogState extends State<_PickupOtpDialog> {
                           alpha: 0.35,
                         ),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                         shadowColor: AppColors.brand,
                         elevation: 3,
@@ -3828,7 +3828,7 @@ class _PickupOtpDialogState extends State<_PickupOtpDialog> {
                               )!.deliveryDetailsConfirmPickup,
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                                 fontSize: 15,
                               ),
                             ),
@@ -3917,7 +3917,7 @@ class _OtpFieldState extends State<_OtpField> {
         ],
         style: const TextStyle(
           fontSize: 26,
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w700,
           color: AppColors.brandDark,
           height: 1,
         ),
@@ -3929,15 +3929,15 @@ class _OtpFieldState extends State<_OtpField> {
           fillColor: fill,
           contentPadding: EdgeInsets.zero,
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: borderColor, width: borderWidth),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(color: AppColors.brand, width: 2),
           ),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: borderColor, width: borderWidth),
           ),
         ),
@@ -4003,7 +4003,7 @@ class _DeliverySlaCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: hasCharge ? AppColors.warningFill : AppColors.fillSubtle,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: hasCharge ? AppColors.warningBorder : AppColors.line,
         ),
@@ -4028,7 +4028,7 @@ class _DeliverySlaCard extends StatelessWidget {
                       : AppLocalizations.of(context)!.deliveryDetailsSla,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -4199,7 +4199,7 @@ class _IncidentReportDialogState extends ConsumerState<_IncidentReportDialog> {
           padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.18),
@@ -4220,7 +4220,7 @@ class _IncidentReportDialogState extends ConsumerState<_IncidentReportDialog> {
                       height: 44,
                       decoration: BoxDecoration(
                         color: AppColors.warningFill,
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                       child: const Icon(
                         AppIcons.report_gmailerrorred_outlined,
@@ -4234,7 +4234,7 @@ class _IncidentReportDialogState extends ConsumerState<_IncidentReportDialog> {
                         AppLocalizations.of(context)!.reportIncident,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           color: AppColors.textPrimary,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
@@ -4285,15 +4285,15 @@ class _IncidentReportDialogState extends ConsumerState<_IncidentReportDialog> {
                     filled: true,
                     fillColor: Colors.white,
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(12),
                       borderSide: const BorderSide(color: AppColors.line),
                     ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(12),
                       borderSide: const BorderSide(color: AppColors.line),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(12),
                       borderSide: const BorderSide(
                         color: AppColors.warningText,
                         width: 1.4,
@@ -4312,7 +4312,7 @@ class _IncidentReportDialogState extends ConsumerState<_IncidentReportDialog> {
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                     child: AnimatedSwitcher(
@@ -4331,7 +4331,7 @@ class _IncidentReportDialogState extends ConsumerState<_IncidentReportDialog> {
                               AppLocalizations.of(context)!.submitReport,
                               key: const ValueKey('submit-label'),
                               style: const TextStyle(
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                                 fontSize: 16,
                               ),
                             ),
@@ -4369,7 +4369,7 @@ class _DriverBookingChatSheet extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(18, 12, 18, 18 + bottomInset),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(12),
           ),
           child: Column(
             children: [
@@ -4389,7 +4389,7 @@ class _DriverBookingChatSheet extends StatelessWidget {
                       AppLocalizations.of(context)!.deliveryDetailsBookingChat,
                       style: const TextStyle(
                         fontSize: 18,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -4490,7 +4490,7 @@ class _MechanicStatusDialogState extends ConsumerState<_MechanicStatusDialog> {
           padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.18),
@@ -4510,7 +4510,7 @@ class _MechanicStatusDialogState extends ConsumerState<_MechanicStatusDialog> {
                     height: 44,
                     decoration: BoxDecoration(
                       color: AppColors.brandTint,
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(
                       AppIcons.build_circle_outlined,
@@ -4526,7 +4526,7 @@ class _MechanicStatusDialogState extends ConsumerState<_MechanicStatusDialog> {
                       )!.deliveryDetailsMechanicStatus,
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
@@ -4620,7 +4620,7 @@ class _MechanicIncidentCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.fillSubtle,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.divider),
       ),
       child: Column(
@@ -4631,7 +4631,7 @@ class _MechanicIncidentCard extends StatelessWidget {
                 ? AppLocalizations.of(context)!.deliveryDetailsIncident
                 : reason,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
             ),
           ),
@@ -4768,15 +4768,15 @@ class _IncidentTypeChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: selected ? option.background : AppColors.fillSubtle,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(12),
         child: Container(
           width: 125,
           height: 80,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: selected ? option.accent : AppColors.line,
               width: selected ? 1.4 : 1,
@@ -4824,10 +4824,10 @@ class _EmergencyAssistanceTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: backgroundColor,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(12),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
           child: Row(
@@ -4850,7 +4850,7 @@ class _EmergencyAssistanceTile extends StatelessWidget {
                       title,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 2),

@@ -308,7 +308,7 @@ class _AddVehicleScreenState extends ConsumerState<AddVehicleScreen> {
                   itemHeight: 56,
                   dropdownColor: Colors.white,
                   menuMaxHeight: 320,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(12),
                   icon: const Icon(
                     AppIcons.keyboard_arrow_down_rounded,
                     color: AppColors.textSecondary,
@@ -585,7 +585,7 @@ class _DriverAvatar extends StatelessWidget {
         initials,
         style: const TextStyle(
           color: Colors.white,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
           letterSpacing: 0.2,
           fontSize: 12,
         ),

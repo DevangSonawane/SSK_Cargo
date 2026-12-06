@@ -4,6 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import 'package:gadidost_core/app/app_variant.dart';
 import 'package:gadidost_core/providers/app_providers.dart';
+import 'package:gadidost_core/theme/app_icons.dart';
+import 'package:gadidost_core/theme/app_tokens.dart';
+import 'package:gadidost_core/theme/app_type.dart';
 
 /// The original asset-based access-control presentation, connected to the
 /// current safe role-specific login routes.
@@ -12,10 +15,9 @@ class RoleLoginScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
     final variant = ref.watch(appVariantProvider);
     return Scaffold(
-      backgroundColor: const Color(0xFFF7FAFC),
+      backgroundColor: context.colors.canvas,
       body: Stack(
         children: [
           const _BackgroundDecor(),
@@ -23,121 +25,141 @@ class RoleLoginScreen extends ConsumerWidget {
             top: false,
             child: LayoutBuilder(
               builder: (context, constraints) {
-                final bannerHeight = (constraints.maxHeight * 0.36).clamp(
-                  270.0,
-                  330.0,
-                );
-                return Center(
+                // Whole picture at its own shape (1529x1028), no cropping.
+                final topInset = MediaQuery.paddingOf(context).top;
+                final bannerHeight =
+                    topInset + constraints.maxWidth.clamp(0.0, 460.0) / 1.487;
+                return Align(
+                  alignment: Alignment.topCenter,
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 460),
                     child: SingleChildScrollView(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Transform.translate(
-                            offset: const Offset(0, -18),
-                            child: SizedBox(
-                              height: bannerHeight,
-                              child: Stack(
-                                fit: StackFit.expand,
-                                children: [
-                                  Image.asset(
-                                    'packages/gadidost_core/assets/Delivering Trust Across Miles.png',
-                                    fit: BoxFit.cover,
-                                    alignment: Alignment.center,
-                                  ),
-                                  Align(
-                                    alignment: Alignment.bottomCenter,
-                                    child: Container(
-                                      height: 132,
-                                      decoration: BoxDecoration(
+                          SizedBox(
+                            height: bannerHeight,
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                Column(
+                                  children: [
+                                    // Sky colours sampled from the image's
+                                    // top row, so the status bar strip
+                                    // continues the picture.
+                                    Container(
+                                      height: topInset,
+                                      decoration: const BoxDecoration(
                                         gradient: LinearGradient(
-                                          begin: Alignment.topCenter,
-                                          end: Alignment.bottomCenter,
                                           colors: [
-                                            Colors.transparent,
-                                            const Color(
-                                              0xFFF7FAFC,
-                                            ).withValues(alpha: 0.14),
-                                            const Color(0xFFF7FAFC),
+                                            Color(0xFFE1F0FC),
+                                            Color(0xFFC6E1FB),
+                                            Color(0xFF7BB3E6),
+                                            Color(0xFF4E9CDB),
+                                            Color(0xFF3D87CB),
                                           ],
+                                          stops: [0, 0.2, 0.5, 0.78, 1],
                                         ),
                                       ),
                                     ),
+                                    Expanded(
+                                      child: Image.asset(
+                                        'packages/gadidost_core/assets/Delivering Trust Across Miles.png',
+                                        fit: BoxFit.cover,
+                                        alignment: Alignment.topCenter,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                Align(
+                                  alignment: Alignment.bottomCenter,
+                                  child: Container(
+                                    height: 132,
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        colors: [
+                                          Colors.transparent,
+                                          context.colors.canvas.withValues(
+                                            alpha: 0.14,
+                                          ),
+                                          context.colors.canvas,
+                                        ],
+                                      ),
+                                    ),
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
                           ),
                           Padding(
-                            padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
+                            padding: const EdgeInsets.fromLTRB(
+                              AppSpace.page,
+                              0,
+                              AppSpace.page,
+                              24,
+                            ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 Text(
-                                  'Welcome!',
-                                  style: theme.textTheme.headlineMedium
-                                      ?.copyWith(
-                                        fontSize: 28,
-                                        fontWeight: FontWeight.w900,
-                                        color: const Color(0xFF111827),
-                                      ),
+                                  'Welcome',
+                                  style: AppType.display(
+                                    context,
+                                  ).copyWith(fontSize: 24, height: 1.3),
                                 ),
-                                const SizedBox(height: 4),
+                                const SizedBox(height: 2),
                                 Text(
                                   'Choose how you want to continue',
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    fontSize: 14,
-                                    height: 1.2,
-                                    fontWeight: FontWeight.w400,
-                                    color: const Color(0xFF4B5563),
-                                  ),
+                                  style: AppType.body(
+                                    context,
+                                  ).copyWith(fontSize: 14),
                                 ),
-                                const SizedBox(height: 18),
-                                if (variant.allows(AppRole.client)) ...[
-                                  _AccessChoiceCard(
-                                    title: 'Client',
-                                    description:
-                                        'Book truck, manage shipments & more',
-                                    imagePath:
-                                        'packages/gadidost_core/assets/client/Smart Logistics Booking at Gadidost.png',
-                                    onTap: () => _continueAs(
-                                      context,
-                                      ref,
-                                      AppRole.client,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 12),
-                                ],
-                                if (variant.allows(AppRole.broker)) ...[
-                                  _AccessChoiceCard(
-                                    title: 'Broker',
-                                    description:
-                                        'Connect with transporters, grow your business',
-                                    imagePath:
-                                        'packages/gadidost_core/assets/selectionscreen/broker.png',
-                                    onTap: () => _continueAs(
-                                      context,
-                                      ref,
-                                      AppRole.broker,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 12),
-                                ],
-                                if (variant.allows(AppRole.driver)) ...[
-                                  _AccessChoiceCard(
-                                    title: 'Lorry Owner',
-                                    description:
-                                        'View assigned trips and delivery tasks',
-                                    imagePath:
-                                        'packages/gadidost_core/assets/driverloginscreen.png',
-                                    onTap: () => _continueAs(
-                                      context,
-                                      ref,
-                                      AppRole.driver,
-                                    ),
-                                  ),
-                                ],
+                                const SizedBox(height: 20),
+                                _RoleChoices(
+                                  cards: [
+                                    if (variant.allows(AppRole.client))
+                                      _AccessChoiceCard(
+                                        title: 'Client',
+                                        description:
+                                            'Book trucks and track shipments',
+                                        imagePath:
+                                            'packages/gadidost_core/assets/client/Smart Logistics Booking at Gadidost.png',
+                                        onTap: () => _continueAs(
+                                          context,
+                                          ref,
+                                          AppRole.client,
+                                        ),
+                                      ),
+                                    if (variant.allows(AppRole.broker))
+                                      _AccessChoiceCard(
+                                        title: 'Broker',
+                                        description:
+                                            'Connect with transporters, grow your business',
+                                        imagePath:
+                                            'packages/gadidost_core/assets/selectionscreen/broker.png',
+                                        onTap: () => _continueAs(
+                                          context,
+                                          ref,
+                                          AppRole.broker,
+                                        ),
+                                      ),
+                                    if (variant.allows(AppRole.driver))
+                                      _AccessChoiceCard(
+                                        title: 'Lorry Owner',
+                                        description:
+                                            'View assigned trips and delivery tasks',
+                                        imagePath:
+                                            'packages/gadidost_core/assets/driverloginscreen.png',
+                                        onTap: () => _continueAs(
+                                          context,
+                                          ref,
+                                          AppRole.driver,
+                                        ),
+                                      ),
+                                  ],
+                                ),
                               ],
                             ),
                           ),
@@ -165,6 +187,38 @@ class RoleLoginScreen extends ConsumerWidget {
   }
 }
 
+/// Two choices sit side by side as tiles; one or three stack full width.
+class _RoleChoices extends StatelessWidget {
+  const _RoleChoices({required this.cards});
+
+  final List<Widget> cards;
+
+  @override
+  Widget build(BuildContext context) {
+    if (cards.length == 2) {
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: cards[0]),
+            const SizedBox(width: 12),
+            Expanded(child: cards[1]),
+          ],
+        ),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < cards.length; i++) ...[
+          if (i > 0) const SizedBox(height: 12),
+          cards[i],
+        ],
+      ],
+    );
+  }
+}
+
 class _AccessChoiceCard extends StatelessWidget {
   const _AccessChoiceCard({
     required this.title,
@@ -180,110 +234,82 @@ class _AccessChoiceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const accent = Color(0xFF6AAE5B);
-    return Material(
-      color: Colors.transparent,
-      borderRadius: BorderRadius.circular(20),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
-        child: Container(
-          height: 110,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: const Color(0xFFE3E8EF)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.14),
-                blurRadius: 24,
-                offset: const Offset(0, 10),
-              ),
-            ],
+    const radius = BorderRadius.all(Radius.circular(20));
+    // White tile: photo inset at the top, then title, a short line and a
+    // green "Continue" call to action.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.06),
+            blurRadius: 24,
+            offset: const Offset(0, 8),
           ),
-          child: Row(
-            children: [
-              Expanded(
-                flex: 10,
-                child: ClipRRect(
-                  borderRadius: const BorderRadius.horizontal(
-                    left: Radius.circular(18.8),
+        ],
+      ),
+      child: Material(
+        color: context.colors.surface,
+        borderRadius: radius,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ClipRRect(
+                  borderRadius: const BorderRadius.all(Radius.circular(14)),
+                  child: AspectRatio(
+                    aspectRatio: 1.15,
+                    child: Image.asset(imagePath, fit: BoxFit.cover),
                   ),
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Image.asset(
-                        imagePath,
-                        fit: BoxFit.cover,
-                        alignment: Alignment.centerLeft,
-                      ),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: Container(
-                          width: 124,
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [
-                                Colors.transparent,
-                                Colors.white.withValues(alpha: 0.22),
-                                Colors.white,
-                              ],
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 12, 8, 6),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: AppType.title(
+                            context,
+                          ).copyWith(fontSize: 16, fontWeight: FontWeight.w700),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          description,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppType.body(context).copyWith(height: 1.4),
+                        ),
+                        const SizedBox(height: 12),
+                        // Keeps "Continue" level across tiles of one row.
+                        const Spacer(),
+                        Row(
+                          children: [
+                            Text(
+                              'Continue',
+                              style: AppType.label(
+                                context,
+                              ).copyWith(color: AppColors.brand, fontSize: 13),
                             ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Expanded(
-                flex: 10,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: Theme.of(context).textTheme.headlineSmall
-                            ?.copyWith(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                              color: const Color(0xFF111827),
+                            const SizedBox(width: 4),
+                            const Icon(
+                              AppIcons.arrow_forward_rounded,
+                              color: AppColors.brand,
+                              size: 16,
                             ),
-                      ),
-                      const SizedBox(height: 2),
-                      Container(
-                        width: 22,
-                        height: 3,
-                        decoration: BoxDecoration(
-                          color: accent,
-                          borderRadius: BorderRadius.circular(10),
+                          ],
                         ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        description,
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          fontSize: 10,
-                          height: 1.15,
-                          color: const Color(0xFF4B5563),
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              const Padding(
-                padding: EdgeInsets.only(right: 8),
-                child: Icon(
-                  Icons.chevron_right_rounded,
-                  color: accent,
-                  size: 28,
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -306,7 +332,7 @@ class _BackgroundDecor extends StatelessWidget {
           shape: BoxShape.circle,
           gradient: RadialGradient(
             colors: [
-              const Color(0xFF6AAE5B).withValues(alpha: 0.10),
+              AppColors.brand.withValues(alpha: 0.08),
               Colors.transparent,
             ],
           ),
