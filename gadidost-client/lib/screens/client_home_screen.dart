@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:gadidost_core/features/booking/controllers/client_bookings_controller.dart';
 import 'package:gadidost_core/features/booking/widgets/client_flow_widgets.dart';
@@ -13,12 +12,11 @@ import 'package:gadidost_core/theme/app_icons.dart';
 import 'package:gadidost_core/theme/app_tokens.dart';
 import 'package:gadidost_core/theme/app_type.dart';
 import 'package:gadidost_core/widgets/truck_art.dart';
-import 'package:gadidost_client/widgets/book_again.dart';
-import 'package:gadidost_client/widgets/booking_order_card.dart';
+import 'package:gadidost_client/widgets/home_offer_banners.dart';
 import 'package:gadidost_client/widgets/home_schedule_sheet.dart';
 import 'package:gadidost_client/widgets/home_service_sheet.dart';
 
-/// Client home: pickup bar, our trucks as cards, and previous trips.
+/// Client home: pickup bar, our trucks as cards, and offer banners.
 ///
 /// Tapping a truck opens "Choose your service" (Full truck / Part truck /
 /// Book later). The truck picked here is pre-selected in the booking flow.
@@ -86,6 +84,19 @@ class _ClientHomeScreenState extends ConsumerState<ClientHomeScreen> {
           : localizedVehicleOptionLabel(l10n, vehicle),
     );
     if (service == null || !mounted) return;
+    await _startBooking(service, vehicleIndex: index);
+  }
+
+  /// Opens the booking flow for [service]. Book later asks for the pickup
+  /// time first. Used by the service sheet and the offer banners.
+  Future<void> _startBooking(HomeService service, {int? vehicleIndex}) async {
+    if (_bookingLocked) return;
+    final l10n = AppLocalizations.of(context)!;
+    final index = vehicleIndex ?? _selectedVehicleIndex;
+    final vehicles = _vehicles(l10n);
+    final vehicle = index != null && index < vehicles.length
+        ? vehicles[index]
+        : null;
 
     DateTime? scheduled;
     if (service == HomeService.bookLater) {
@@ -140,13 +151,6 @@ class _ClientHomeScreenState extends ConsumerState<ClientHomeScreen> {
         .valueOrNull
         ?.address
         .trim();
-    final recentBookings = ref
-        .watch(clientBookingsProvider((status: null, page: 1, limit: 3)))
-        .valueOrNull
-        ?.bookings
-        .where(canBookAgain)
-        .take(2)
-        .toList(growable: false);
     final bottomPadding =
         ClientBottomBar.barHeight + MediaQuery.paddingOf(context).bottom + 20;
 
@@ -188,32 +192,19 @@ class _ClientHomeScreenState extends ConsumerState<ClientHomeScreen> {
                 ),
               ),
             ),
-            if (recentBookings?.isNotEmpty == true) ...[
-              const SizedBox(height: 24),
-              _SectionHeader(
-                title: 'Previous trips',
-                actionLabel: 'View all',
-                onAction: () => context.go('/client/delivery'),
-              ),
-              const SizedBox(height: 12),
-              Opacity(
-                opacity: bookingLocked ? 0.42 : 1,
-                child: IgnorePointer(
-                  ignoring: bookingLocked,
-                  child: Column(
-                    children: [
-                      for (final booking in recentBookings!) ...[
-                        BookingOrderCard(
-                          booking: booking,
-                          onBookAgain: () => bookAgain(context, ref, booking),
-                        ),
-                        const SizedBox(height: 12),
-                      ],
-                    ],
-                  ),
+            const SizedBox(height: 24),
+            _SectionHeader(title: 'Offers for you'),
+            const SizedBox(height: 12),
+            Opacity(
+              opacity: bookingLocked ? 0.42 : 1,
+              child: IgnorePointer(
+                ignoring: bookingLocked,
+                child: HomeOfferBanners(
+                  onPartTruck: () => _startBooking(HomeService.partTruck),
+                  onBookLater: () => _startBooking(HomeService.bookLater),
                 ),
               ),
-            ],
+            ),
           ],
         ),
       ),
@@ -297,43 +288,13 @@ class _PickupBar extends StatelessWidget {
 }
 
 class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({required this.title, this.actionLabel, this.onAction});
+  const _SectionHeader({required this.title});
 
   final String title;
-  final String? actionLabel;
-  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(child: Text(title, style: AppType.title(context))),
-        if (actionLabel != null)
-          InkWell(
-            onTap: onAction,
-            borderRadius: BorderRadius.circular(8),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    actionLabel!,
-                    style: AppType.title(
-                      context,
-                    ).copyWith(color: context.colors.brandEmphasis),
-                  ),
-                  Icon(
-                    AppIcons.chevron_right_rounded,
-                    size: 18,
-                    color: context.colors.brandEmphasis,
-                  ),
-                ],
-              ),
-            ),
-          ),
-      ],
-    );
+    return Text(title, style: AppType.title(context));
   }
 }
 
