@@ -17,7 +17,7 @@ import 'package:gadidost_core/utils/user_facing_error.dart';
 
 enum _InboxFilter { all, unread }
 
-enum _NotifKind { booking, payment, offer, system }
+enum _NotifKind { booking, maintenance, payment, offer, system }
 
 class ClientNotificationsScreen extends ConsumerStatefulWidget {
   const ClientNotificationsScreen({super.key});
@@ -84,6 +84,45 @@ class _ClientNotificationsScreenState
       if (mounted) {
         setState(() => _markingAllRead = false);
       }
+    }
+  }
+
+  /// `meta.booking_id` on a notification (maintenance / incident alerts).
+  String _bookingIdOf(ClientNotification notification) {
+    final meta = notification.raw['meta'];
+    final source = meta is Map ? meta : const {};
+    final value =
+        source['booking_id'] ??
+        source['bookingId'] ??
+        notification.raw['booking_id'] ??
+        notification.raw['bookingId'];
+    final text = value?.toString().trim() ?? '';
+    return text == 'null' ? '' : text;
+  }
+
+  Future<void> _openBooking(String bookingId) async {
+    final session = ref.read(authSessionProvider).valueOrNull;
+    if (session == null) return;
+    try {
+      final response = await ref
+          .read(apiClientProvider)
+          .getBookingById(accessToken: session.tokens.accessToken, id: bookingId);
+      final data = response['data'];
+      final entity = data is Map<String, dynamic>
+          ? (data['booking'] is Map<String, dynamic>
+                ? data['booking'] as Map<String, dynamic>
+                : data)
+          : response;
+      if (!mounted) return;
+      await context.push(
+        '/client/tracking/details',
+        extra: ClientBooking.fromJson(entity),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(userFacingError(error))));
     }
   }
 
@@ -223,6 +262,31 @@ class _ClientNotificationsScreenState
                   ).copyWith(color: colors.textSecondary, height: 1.6),
                 ),
                 const SizedBox(height: 20),
+                if (kind == _NotifKind.maintenance &&
+                    _bookingIdOf(notification).isNotEmpty) ...[
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: () {
+                        Navigator.of(sheetContext).pop();
+                        _openBooking(_bookingIdOf(notification));
+                      },
+                      icon: const Icon(AppIcons.local_shipping_rounded),
+                      label: const Text('View shipment'),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.brand,
+                        side: const BorderSide(color: AppColors.brand),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            AppSpace.buttonRadius,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                ],
                 SizedBox(
                   width: double.infinity,
                   child: DecoratedBox(
@@ -878,6 +942,18 @@ _KindTint _tintFor(_NotifKind kind, AppColorScheme colors) {
         border: colors.brandBorder,
         fg: colors.brandEmphasis,
       );
+    case _NotifKind.maintenance:
+      return isDark
+          ? const _KindTint(
+              bg: Color(0xFF2E2111),
+              border: Color(0xFF5C441A),
+              fg: Color(0xFFFDB022),
+            )
+          : const _KindTint(
+              bg: AppColors.warningFill,
+              border: AppColors.warningBorder,
+              fg: AppColors.warningText,
+            );
     case _NotifKind.payment:
       return isDark
           ? const _KindTint(
@@ -917,6 +993,8 @@ extension on _NotifKind {
     switch (this) {
       case _NotifKind.booking:
         return l10n.clientNotificationsKindBooking;
+      case _NotifKind.maintenance:
+        return 'Maintenance';
       case _NotifKind.payment:
         return l10n.clientNotificationsKindPayment;
       case _NotifKind.offer:
@@ -930,6 +1008,8 @@ extension on _NotifKind {
     switch (this) {
       case _NotifKind.booking:
         return AppIcons.notifications_active_rounded;
+      case _NotifKind.maintenance:
+        return AppIcons.build_rounded;
       case _NotifKind.payment:
         return Icons.receipt_long_rounded;
       case _NotifKind.offer:
@@ -941,6 +1021,12 @@ extension on _NotifKind {
 }
 
 _NotifKind _kindFor(ClientNotification n) {
+  final type = (n.raw['type'] ?? n.raw['notification_type'] ?? '')
+      .toString()
+      .trim()
+      .toLowerCase();
+  if (type == 'maintenance') return _NotifKind.maintenance;
+  if (type == 'incident') return _NotifKind.booking;
   final text = '${n.title} ${n.message}'.toLowerCase();
   if (text.contains('pay') ||
       text.contains('invoice') ||

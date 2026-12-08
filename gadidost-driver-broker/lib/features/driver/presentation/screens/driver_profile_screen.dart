@@ -259,6 +259,13 @@ class _DriverProfileScreenState extends ConsumerState<DriverProfileScreen> {
                     accent: AppColors.brand,
                     onTap: () => context.push('/driver/monthly-hiring'),
                   ),
+                  _ProfileMenuTile(
+                    title: 'Nearby Mechanics',
+                    subtitle: 'Find a repair workshop near you',
+                    icon: AppIcons.build_rounded,
+                    accent: AppColors.brand,
+                    onTap: () => context.push('/driver/mechanics'),
+                  ),
                 ],
               ),
               const SizedBox(height: 16),

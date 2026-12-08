@@ -28,6 +28,7 @@ import 'package:gadidost_core/features/part_load/part_load_active_trips.dart';
 import 'package:gadidost_core/features/part_load/part_load_providers.dart';
 import 'package:gadidost_core/features/chat/presentation/widgets/booking_chat_view.dart';
 import 'package:gadidost_driver_broker/features/driver/presentation/widgets/slide_to_confirm.dart';
+import 'package:gadidost_driver_broker/features/driver/mechanics/find_technician_sheet.dart';
 import 'package:gadidost_core/utils/user_facing_error.dart';
 
 class _TripStop {
@@ -221,6 +222,135 @@ class _DriverDeliveryDetailsScreenState
   int _acceptingLoadsSeq = 0;
   final Set<String> _shownRequestSheetIds = <String>{};
   int _tripPagerIndex = 0;
+  bool _togglingMaintenance = false;
+  bool? _optimisticMaintenance;
+  DateTime? _optimisticMaintenanceSince;
+
+  static const Set<String> _maintenanceEligibleStatuses = {
+    'confirmed',
+    'en_route_pickup',
+    'picked_up',
+    'in_transit',
+  };
+
+  /// "Under Maintenance" overlay flag — independent of [_tripStatus]; the
+  /// trip's real status is never touched by it.
+  bool get _serverUnderMaintenance =>
+      _readTruckBool(_tripRaw, const ['underMaintenance', 'under_maintenance']);
+
+  bool get _underMaintenance =>
+      _optimisticMaintenance ?? _serverUnderMaintenance;
+
+  DateTime? get _maintenanceSince {
+    if (!_underMaintenance) return null;
+    if (_optimisticMaintenance != null) return _optimisticMaintenanceSince;
+    final raw = _tripRaw['maintenanceSince'] ?? _tripRaw['maintenance_since'];
+    return DateTime.tryParse(raw?.toString() ?? '')?.toLocal();
+  }
+
+  bool get _canToggleMaintenance =>
+      _tripId.isNotEmpty &&
+      _maintenanceEligibleStatuses.contains(_tripStatus.trim().toLowerCase());
+
+  Future<void> _onMaintenanceToggle(bool value) async {
+    if (_togglingMaintenance || value == _underMaintenance) return;
+    if (value) {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: const Text('Mark trip under maintenance?'),
+          content: const Text(
+            'The client and your admin will both be notified right away '
+            'that your truck needs attention. Your trip status will not '
+            'change.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.warningText,
+              ),
+              child: const Text('Notify & turn on'),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true || !mounted) return;
+    }
+    await _setMaintenance(value);
+  }
+
+  Future<void> _setMaintenance(bool value) async {
+    final session = ref.read(authSessionProvider).valueOrNull;
+    final tripId = _tripId;
+    if (session == null || tripId.isEmpty) return;
+    final previous = _optimisticMaintenance;
+    final previousSince = _optimisticMaintenanceSince;
+    setState(() {
+      _togglingMaintenance = true;
+      _optimisticMaintenance = value;
+      _optimisticMaintenanceSince = value ? DateTime.now() : null;
+    });
+    try {
+      final response = await ref
+          .read(apiClientProvider)
+          .setTripMaintenance(
+            accessToken: session.tokens.accessToken,
+            tripId: tripId,
+            underMaintenance: value,
+          );
+      if (!mounted) return;
+      final data = response['data'];
+      final trip = data is Map<String, dynamic>
+          ? (data['trip'] is Map<String, dynamic>
+                ? data['trip'] as Map<String, dynamic>
+                : data)
+          : const <String, dynamic>{};
+      final sinceRaw = trip['maintenanceSince'] ?? trip['maintenance_since'];
+      setState(() {
+        _togglingMaintenance = false;
+        _optimisticMaintenanceSince =
+            DateTime.tryParse(sinceRaw?.toString() ?? '')?.toLocal() ??
+            _optimisticMaintenanceSince;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            value
+                ? 'Marked under maintenance. Client & admin notified.'
+                : 'Maintenance cleared. Client notified you are back on the way.',
+          ),
+          backgroundColor: value ? AppColors.warningText : AppColors.brand,
+        ),
+      );
+      unawaited(_loadTrip());
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _togglingMaintenance = false;
+        _optimisticMaintenance = previous;
+        _optimisticMaintenanceSince = previousSince;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(userFacingError(error)),
+          backgroundColor: AppColors.dangerIcon,
+        ),
+      );
+    }
+  }
+
+  void _openNearbyMechanics({bool roadside = false}) {
+    context.push(
+      roadside
+          ? '/driver/mechanics?category=roadside_assistance'
+          : '/driver/mechanics',
+    );
+  }
 
   String get _tripId => _resolvedTripId?.trim().isNotEmpty == true
       ? _resolvedTripId!.trim()
@@ -641,6 +771,10 @@ class _DriverDeliveryDetailsScreenState
       setState(() {
         _shipment = _shipmentFromTrip(AppLocalizations.of(context)!, trip);
         _tripRaw = trip;
+        if (!_togglingMaintenance) {
+          _optimisticMaintenance = null;
+          _optimisticMaintenanceSince = null;
+        }
         final incomingStatus = _effectiveTripStatus(
           _normalizeTripStatus(
             _readString(trip, const ['status', 'rawStatus']),
@@ -1583,9 +1717,19 @@ class _DriverDeliveryDetailsScreenState
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      if (_shipment?.isExpress == true) ...[
+                      if (_shipment?.isExpress == true ||
+                          _underMaintenance) ...[
                         const SizedBox(height: 8),
-                        const ExpressBadge(),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 6,
+                          children: [
+                            if (_shipment?.isExpress == true)
+                              const ExpressBadge(),
+                            if (_underMaintenance)
+                              const _UnderMaintenancePill(),
+                          ],
+                        ),
                       ],
                     ],
                   ),
@@ -1636,6 +1780,16 @@ class _DriverDeliveryDetailsScreenState
                 ),
               ],
             ),
+            if (_canToggleMaintenance && !isArrivalFlow) ...[
+              const SizedBox(height: 12),
+              _MaintenanceRow(
+                underMaintenance: _underMaintenance,
+                since: _maintenanceSince,
+                busy: _togglingMaintenance,
+                onChanged: (value) => unawaited(_onMaintenanceToggle(value)),
+                onFindTechnician: () => showFindTechnicianSheet(context),
+              ),
+            ],
             AnimatedSize(
               duration: const Duration(milliseconds: 280),
               reverseDuration: const Duration(milliseconds: 220),
@@ -2617,6 +2771,18 @@ class _DriverDeliveryDetailsScreenState
                       _showMechanicStatus(context, _tripId);
                     },
                   ),
+                  const SizedBox(height: 10),
+                  _EmergencyAssistanceTile(
+                    backgroundColor: AppColors.warningFill,
+                    iconColor: AppColors.warningText,
+                    icon: AppIcons.build_rounded,
+                    title: 'Find a Mechanic Nearby',
+                    subtitle: 'Repair workshops around your location',
+                    onTap: () {
+                      Navigator.of(sheetContext).pop();
+                      _openNearbyMechanics();
+                    },
+                  ),
                 ],
               ),
             ),
@@ -2849,6 +3015,23 @@ class _DriverDeliveryDetailsScreenState
                     onTap: () => _showEmergencyAssistance(context),
                   ),
                 ],
+              ),
+            ),
+          ),
+          SafeArea(
+            bottom: false,
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 60, left: 14),
+                child: Tooltip(
+                  message: 'Find a Mechanic Nearby',
+                  child: _FloatingRoundButton(
+                    icon: AppIcons.build_rounded,
+                    onTap: _openNearbyMechanics,
+                    highlight: true,
+                  ),
+                ),
               ),
             ),
           ),
@@ -3423,6 +3606,155 @@ class _LoadPill extends StatelessWidget {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// "Under Maintenance" pill shown in the trip panel's badge row while the
+/// driver's maintenance flag is on. Separate from incident/breakdown state.
+class _UnderMaintenancePill extends StatelessWidget {
+  const _UnderMaintenancePill();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.warningFill,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: AppColors.warningBorder),
+      ),
+      child: const Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(AppIcons.build_rounded, size: 12, color: AppColors.warningText),
+          SizedBox(width: 4),
+          Text(
+            'Under Maintenance',
+            style: TextStyle(
+              color: AppColors.warningText,
+              fontWeight: FontWeight.w700,
+              fontSize: 11,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Always-visible row on an active trip: wrench + label, status line,
+/// "Find Technician" (only while on) and the toggle itself.
+class _MaintenanceRow extends StatelessWidget {
+  const _MaintenanceRow({
+    required this.underMaintenance,
+    required this.since,
+    required this.busy,
+    required this.onChanged,
+    required this.onFindTechnician,
+  });
+
+  final bool underMaintenance;
+  final DateTime? since;
+  final bool busy;
+  final ValueChanged<bool> onChanged;
+  final VoidCallback onFindTechnician;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = underMaintenance
+        ? AppColors.warningText
+        : AppColors.textSecondary;
+    final local = since?.toLocal();
+    final status = underMaintenance
+        ? (local == null
+              ? 'On · client & admin notified'
+              : 'On since ${local.hour.toString().padLeft(2, '0')}:'
+                    '${local.minute.toString().padLeft(2, '0')} · '
+                    'client & admin notified')
+        : 'Let the client and admin know your truck needs attention';
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 10, 6, 10),
+      decoration: BoxDecoration(
+        color: underMaintenance ? AppColors.warningFill : AppColors.fillSubtle,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: underMaintenance ? AppColors.warningBorder : AppColors.line,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(AppIcons.build_rounded, size: 18, color: accent),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Under Maintenance',
+                      style: TextStyle(
+                        color: underMaintenance
+                            ? AppColors.warningText
+                            : AppColors.textPrimary,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      status,
+                      style: const TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 11,
+                        height: 1.3,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (busy)
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 14),
+                  child: SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: AppColors.warningText,
+                    ),
+                  ),
+                )
+              else
+                Switch(
+                  value: underMaintenance,
+                  onChanged: onChanged,
+                  activeThumbColor: AppColors.warningText,
+                  activeTrackColor: AppColors.warningBorder,
+                ),
+            ],
+          ),
+          if (underMaintenance) ...[
+            const SizedBox(height: 6),
+            Padding(
+              padding: const EdgeInsets.only(right: 6),
+              child: OutlinedButton.icon(
+                onPressed: onFindTechnician,
+                icon: const Icon(AppIcons.search_rounded, size: 16),
+                label: const Text('Find Technician'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.warningText,
+                  backgroundColor: Colors.white,
+                  side: const BorderSide(color: AppColors.warningBorder),
+                  minimumSize: const Size.fromHeight(38),
+                ),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -4142,6 +4474,7 @@ class _IncidentReportDialogState extends ConsumerState<_IncidentReportDialog> {
     }
 
     final messenger = ScaffoldMessenger.of(widget.parentContext);
+    final router = GoRouter.of(widget.parentContext);
     setState(() => _isSubmitting = true);
     try {
       await ref
@@ -4154,6 +4487,7 @@ class _IncidentReportDialogState extends ConsumerState<_IncidentReportDialog> {
           );
 
       if (!mounted) return;
+      final isBreakdown = _incidentReasonFor(_selectedType) == 'breakdown';
       Navigator.of(context).pop();
       messenger.showSnackBar(
         SnackBar(
@@ -4163,6 +4497,15 @@ class _IncidentReportDialogState extends ConsumerState<_IncidentReportDialog> {
             ),
           ),
           backgroundColor: AppColors.brand,
+          action: isBreakdown
+              ? SnackBarAction(
+                  label: 'Find mechanic',
+                  textColor: Colors.white,
+                  onPressed: () => router.push(
+                    '/driver/mechanics?category=roadside_assistance',
+                  ),
+                )
+              : null,
         ),
       );
     } on ApiException catch (error) {
@@ -4269,6 +4612,25 @@ class _IncidentReportDialogState extends ConsumerState<_IncidentReportDialog> {
                     );
                   }).toList(),
                 ),
+                if (_incidentReasonFor(_selectedType) == 'breakdown') ...[
+                  const SizedBox(height: 14),
+                  OutlinedButton.icon(
+                    onPressed: () {
+                      final router = GoRouter.of(widget.parentContext);
+                      Navigator.of(context).pop();
+                      router.push(
+                        '/driver/mechanics?category=roadside_assistance',
+                      );
+                    },
+                    icon: const Icon(AppIcons.build_rounded, size: 18),
+                    label: const Text('Find a Mechanic Near Me Now'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.warningText,
+                      side: const BorderSide(color: AppColors.warningBorder),
+                      minimumSize: const Size.fromHeight(44),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 18),
                 TextField(
                   controller: _detailsController,

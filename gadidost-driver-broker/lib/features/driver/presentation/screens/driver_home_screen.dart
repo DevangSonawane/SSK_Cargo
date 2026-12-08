@@ -613,6 +613,10 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
                     _toggleAcceptingLoads(assignedTruck),
               ),
             ],
+            const SizedBox(height: 10),
+            _NearbyMechanicsQuickAction(
+              onTap: () => context.push('/driver/mechanics'),
+            ),
             const SizedBox(height: 20),
             Row(
               children: [
@@ -1057,6 +1061,67 @@ class _TruckModeOptionBox extends StatelessWidget {
                 color: AppColors.brand,
               ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Home quick action → `/driver/mechanics` (nearby repair workshops).
+class _NearbyMechanicsQuickAction extends StatelessWidget {
+  const _NearbyMechanicsQuickAction({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.surface,
+      borderRadius: BorderRadius.circular(AppSpace.buttonRadius),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppSpace.buttonRadius),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppSpace.buttonRadius),
+            border: Border.all(color: AppColors.line),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: AppColors.warningFill,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(
+                  AppIcons.build_rounded,
+                  size: 18,
+                  color: AppColors.warningText,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Nearby Mechanics', style: AppType.title(context)),
+                    Text(
+                      'Find a repair workshop near you',
+                      style: AppType.body(context).copyWith(fontSize: 12),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                AppIcons.arrow_forward_ios_rounded,
+                size: 16,
+                color: AppColors.textTertiary,
+              ),
+            ],
+          ),
         ),
       ),
     );

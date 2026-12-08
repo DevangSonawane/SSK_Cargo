@@ -261,9 +261,20 @@ class _TrackingDetailsScreenState extends ConsumerState<TrackingDetailsScreen> {
         );
         final trackData = trackResponse['data'];
         if (trackData is Map<String, dynamic>) {
+          final trackMaintenance =
+              trackData['underMaintenance'] ?? trackData['under_maintenance'];
           nextShipment = nextShipment.copyWith(
             liveLat: _toDouble(trackData['driverLat']),
             liveLng: _toDouble(trackData['driverLng']),
+            underMaintenance: trackMaintenance is bool
+                ? trackMaintenance
+                : null,
+            maintenanceSince: DateTime.tryParse(
+              (trackData['maintenanceSince'] ??
+                          trackData['maintenance_since'] ??
+                          '')
+                      .toString(),
+            )?.toLocal(),
           );
           nextShipment = _shipmentWithResolvedLocations(
             nextShipment,
@@ -1586,6 +1597,10 @@ class _TrackingDetailsScreenState extends ConsumerState<TrackingDetailsScreen> {
               24,
             ),
             children: [
+              if (!finished && shipment.underMaintenance) ...[
+                _ShipmentMaintenanceBanner(since: shipment.maintenanceSince),
+                const SizedBox(height: AppSpace.gap),
+              ],
               if (!finished) ...[
                 _GoogleMapsTrackingCard(
                   shipment: shipment,
@@ -2081,6 +2096,18 @@ class _LiveTrackingViewState extends State<_LiveTrackingView> {
                   top: 62,
                   child: _LivePickupOtpCard(shipment: widget.shipment),
                 ),
+              if (widget.shipment.underMaintenance)
+                Positioned(
+                  left: 14,
+                  right: 14,
+                  top:
+                      (widget.shipment.pickupOtp ?? '').trim().isNotEmpty
+                      ? 150
+                      : 62,
+                  child: _ShipmentMaintenanceBanner(
+                    since: widget.shipment.maintenanceSince,
+                  ),
+                ),
             ],
           ),
         ),
@@ -2096,6 +2123,75 @@ class _LiveTrackingViewState extends State<_LiveTrackingView> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Orange banner shown while the driver has marked the trip
+/// "Under Maintenance". Driven by `underMaintenance` on the booking / track
+/// payload; refreshes live through the `trip-status-updated` socket.
+class _ShipmentMaintenanceBanner extends StatelessWidget {
+  const _ShipmentMaintenanceBanner({this.since});
+
+  final DateTime? since;
+
+  @override
+  Widget build(BuildContext context) {
+    final local = since?.toLocal();
+    final sinceText = local == null
+        ? ''
+        : ' since ${local.hour.toString().padLeft(2, '0')}:'
+              '${local.minute.toString().padLeft(2, '0')}';
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(
+        color: AppColors.warningFill,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.warningBorder),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.08),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(
+            AppIcons.build_rounded,
+            size: 18,
+            color: AppColors.warningText,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Shipment Under Maintenance',
+                  style: TextStyle(
+                    color: AppColors.warningText,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'Your driver has marked this shipment under maintenance'
+                  '$sinceText. We\'ll update you once it\'s back on the way.',
+                  style: const TextStyle(
+                    color: AppColors.textPrimary,
+                    fontSize: 12,
+                    height: 1.35,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

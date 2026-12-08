@@ -2525,6 +2525,55 @@ class SskApiClient {
     );
   }
 
+  /// Driver-only: toggle the "Under Maintenance" overlay flag on an active
+  /// trip. Never changes the trip's real status; turning it on notifies the
+  /// client and every admin, turning it off notifies the client only.
+  Future<Map<String, dynamic>> setTripMaintenance({
+    required String accessToken,
+    required String tripId,
+    required bool underMaintenance,
+  }) async {
+    developer.log(
+      'PATCH /api/trips/$tripId/maintenance under_maintenance=$underMaintenance',
+      name: 'SSK.API',
+    );
+    return _request(
+      () => _dio.patch<Map<String, dynamic>>(
+        '/api/trips/$tripId/maintenance',
+        data: {'under_maintenance': underMaintenance},
+        options: Options(headers: {'Authorization': 'Bearer $accessToken'}),
+      ),
+    );
+  }
+
+  /// Google Places-backed repair workshop search around a point.
+  /// Allowed for driver (and admin/staff). 503 when the server has no
+  /// Places provider configured; rate-limited to 10/min per caller.
+  Future<Map<String, dynamic>> getNearbyMechanics({
+    required String accessToken,
+    required double latitude,
+    required double longitude,
+    int? radiusKm,
+    String? category,
+  }) async {
+    developer.log(
+      'GET /api/mechanics/nearby radius_km=$radiusKm category=$category',
+      name: 'SSK.API',
+    );
+    return _request(
+      () => _dio.get<Map<String, dynamic>>(
+        '/api/mechanics/nearby',
+        queryParameters: {
+          'latitude': latitude,
+          'longitude': longitude,
+          'radius_km': ?radiusKm,
+          if (category != null && category.isNotEmpty) 'category': category,
+        },
+        options: Options(headers: {'Authorization': 'Bearer $accessToken'}),
+      ),
+    );
+  }
+
   Future<Map<String, dynamic>> resolveTripIncident({
     required String accessToken,
     required String tripId,

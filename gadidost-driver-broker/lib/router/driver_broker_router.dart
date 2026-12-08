@@ -45,6 +45,7 @@ import 'package:gadidost_driver_broker/features/broker/presentation/screens/brok
 import 'package:gadidost_driver_broker/features/broker/presentation/screens/broker_vehicles_screen.dart';
 import 'package:gadidost_driver_broker/features/broker/presentation/screens/driver_detail_screen.dart';
 import 'package:gadidost_driver_broker/features/broker/presentation/screens/broker_monthly_hiring_screen.dart';
+import 'package:gadidost_driver_broker/features/driver/mechanics/driver_mechanics_screen.dart';
 import 'package:gadidost_driver_broker/features/broker/presentation/screens/broker_monthly_hiring_form_screen.dart';
 import 'package:gadidost_core/features/fleet/broker_flow_widgets.dart';
 import 'package:gadidost_core/features/booking/data/client_booking_models.dart';
@@ -357,6 +358,16 @@ final driverBrokerRouterProvider = Provider<GoRouter>((ref) {
         path: '/driver/monthly-hiring/new',
         pageBuilder: (context, state) => NoTransitionPage(
           child: _driverFlow(const BrokerMonthlyHiringFormScreen()),
+        ),
+      ),
+      GoRoute(
+        path: '/driver/mechanics',
+        pageBuilder: (context, state) => NoTransitionPage(
+          child: _driverFlow(
+            DriverMechanicsScreen(
+              initialCategory: state.uri.queryParameters['category'],
+            ),
+          ),
         ),
       ),
       GoRoute(

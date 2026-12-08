@@ -1057,6 +1057,8 @@ class TrackingDemoShipment {
     this.haltingHours = 0,
     this.haltingCharge = 0,
     this.stops = const [],
+    this.underMaintenance = false,
+    this.maintenanceSince,
   });
 
   TrackingDemoShipment copyWith({
@@ -1107,6 +1109,8 @@ class TrackingDemoShipment {
     bool clearDropLng = false,
     bool clearLiveLat = false,
     bool clearLiveLng = false,
+    bool? underMaintenance,
+    DateTime? maintenanceSince,
   }) {
     return TrackingDemoShipment(
       packageName: packageName ?? this.packageName,
@@ -1150,6 +1154,11 @@ class TrackingDemoShipment {
       haltingHours: haltingHours ?? this.haltingHours,
       haltingCharge: haltingCharge ?? this.haltingCharge,
       stops: stops ?? this.stops,
+      underMaintenance: underMaintenance ?? this.underMaintenance,
+      // Turning the flag off clears its timestamp too.
+      maintenanceSince: (underMaintenance ?? this.underMaintenance)
+          ? (maintenanceSince ?? this.maintenanceSince)
+          : null,
       amount: amount ?? this.amount,
       amountPaid: amountPaid ?? this.amountPaid,
       paymentStatus: paymentStatus ?? this.paymentStatus,
@@ -1197,6 +1206,10 @@ class TrackingDemoShipment {
   final double haltingHours;
   final double haltingCharge;
   final List<TripRouteStop> stops;
+
+  /// Driver-set "Under Maintenance" overlay flag (never changes [status]).
+  final bool underMaintenance;
+  final DateTime? maintenanceSince;
 }
 
 class PodDeliveryMedia {
@@ -1496,6 +1509,8 @@ TrackingDemoShipment trackingShipmentFromBooking(
     haltingGraceHours: booking.haltingGraceHours,
     haltingHours: booking.haltingHours,
     haltingCharge: booking.haltingCharge,
+    underMaintenance: booking.underMaintenance,
+    maintenanceSince: booking.maintenanceSince,
     amount: _readMoneyValue(raw, raw),
     amountPaid:
         _readDoubleValue(raw, raw, const [

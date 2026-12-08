@@ -194,6 +194,8 @@ class ClientBooking {
     this.billingPartyName = '',
     this.billingPartyGstin = '',
     this.ewayBillNumber = '',
+    this.underMaintenance = false,
+    this.maintenanceSince,
   });
 
   factory ClientBooking.fromJson(Map<String, dynamic> json) {
@@ -403,6 +405,13 @@ class ClientBooking {
           0,
       stops: tripRouteStopsFromSource(json),
       raw: json,
+      underMaintenance: _readBool(json, const [
+        'underMaintenance',
+        'under_maintenance',
+      ]),
+      maintenanceSince: _parseDateTime(
+        json['maintenanceSince'] ?? json['maintenance_since'],
+      ),
       truckBodyType: TruckBodyType.normalize(
         _firstNonEmpty([
           _readString(json, const ['truckBodyType', 'truck_body_type']),
@@ -460,6 +469,11 @@ class ClientBooking {
   final String billingPartyName;
   final String billingPartyGstin;
   final String ewayBillNumber;
+
+  /// Driver-set "Under Maintenance" overlay flag. Independent of [status]:
+  /// the trip's real status never changes while this is on.
+  final bool underMaintenance;
+  final DateTime? maintenanceSince;
 
   String get displayTitle => material.isNotEmpty
       ? material
