@@ -223,6 +223,75 @@ class _DriverDeliveryDetailsScreenState
   final Set<String> _shownRequestSheetIds = <String>{};
   int _tripPagerIndex = 0;
   bool _togglingMaintenance = false;
+  Map<String, dynamic>? _activeIncident;
+  DateTime? _activeIncidentFetchedAt;
+  bool _loadingActiveIncident = false;
+
+  /// Latest unresolved incident (`trip_incidents`) for this trip — drives the
+  /// "Breakdown Reported" / "Issue Reported" pill and the breakdown banner.
+  /// Separate from the Under Maintenance flag; both can be active at once.
+  Future<void> _loadActiveIncident({bool force = false}) async {
+    final tripId = _tripId;
+    if (tripId.isEmpty || _loadingActiveIncident) return;
+    final last = _activeIncidentFetchedAt;
+    if (!force &&
+        last != null &&
+        DateTime.now().difference(last) < const Duration(seconds: 30)) {
+      return;
+    }
+    final session = ref.read(authSessionProvider).valueOrNull;
+    if (session == null) return;
+    _loadingActiveIncident = true;
+    try {
+      final response = await ref
+          .read(apiClientProvider)
+          .getTripIncidents(
+            accessToken: session.tokens.accessToken,
+            tripId: tripId,
+          );
+      final data = response['data'];
+      final items = data is Map<String, dynamic>
+          ? (data['incidents'] ?? data['items'] ?? data['results'])
+          : data is List
+          ? data
+          : response['incidents'] ?? response['items'];
+      final list = items is List
+          ? items.whereType<Map>().map(Map<String, dynamic>.from).toList()
+          : <Map<String, dynamic>>[];
+      Map<String, dynamic>? active;
+      DateTime? activeAt;
+      for (final incident in list) {
+        final status = (incident['status'] ?? '').toString().toLowerCase();
+        final resolvedAt = incident['resolvedAt'] ?? incident['resolved_at'];
+        if (status == 'resolved' ||
+            (resolvedAt != null && resolvedAt.toString().isNotEmpty)) {
+          continue;
+        }
+        final reportedAt = DateTime.tryParse(
+          (incident['reportedAt'] ?? incident['reported_at'] ?? '').toString(),
+        );
+        if (active == null ||
+            (reportedAt != null &&
+                (activeAt == null || reportedAt.isAfter(activeAt)))) {
+          active = incident;
+          activeAt = reportedAt;
+        }
+      }
+      if (!mounted || _tripId != tripId) return;
+      setState(() {
+        _activeIncident = active;
+        _activeIncidentFetchedAt = DateTime.now();
+      });
+    } catch (_) {
+      // Best effort — the pill/banner just stays as it was.
+    } finally {
+      _loadingActiveIncident = false;
+    }
+  }
+
+  bool get _activeIncidentIsBreakdown =>
+      (_activeIncident?['reason'] ?? '').toString().toLowerCase() ==
+      'breakdown';
   bool? _optimisticMaintenance;
   DateTime? _optimisticMaintenanceSince;
 
@@ -775,6 +844,7 @@ class _DriverDeliveryDetailsScreenState
           _optimisticMaintenance = null;
           _optimisticMaintenanceSince = null;
         }
+        unawaited(_loadActiveIncident());
         final incomingStatus = _effectiveTripStatus(
           _normalizeTripStatus(
             _readString(trip, const ['status', 'rawStatus']),
@@ -1718,7 +1788,8 @@ class _DriverDeliveryDetailsScreenState
                         ),
                       ),
                       if (_shipment?.isExpress == true ||
-                          _underMaintenance) ...[
+                          _underMaintenance ||
+                          _activeIncident != null) ...[
                         const SizedBox(height: 8),
                         Wrap(
                           spacing: 6,
@@ -1726,6 +1797,10 @@ class _DriverDeliveryDetailsScreenState
                           children: [
                             if (_shipment?.isExpress == true)
                               const ExpressBadge(),
+                            if (_activeIncident != null)
+                              _IncidentReportedPill(
+                                breakdown: _activeIncidentIsBreakdown,
+                              ),
                             if (_underMaintenance)
                               const _UnderMaintenancePill(),
                           ],
@@ -1780,6 +1855,15 @@ class _DriverDeliveryDetailsScreenState
                 ),
               ],
             ),
+            if (_activeIncident != null &&
+                _activeIncidentIsBreakdown &&
+                !isArrivalFlow) ...[
+              const SizedBox(height: 12),
+              _BreakdownStatusBanner(
+                incident: _activeIncident!,
+                onFindMechanic: () => _openNearbyMechanics(roadside: true),
+              ),
+            ],
             if (_canToggleMaintenance && !isArrivalFlow) ...[
               const SizedBox(height: 12),
               _MaintenanceRow(
@@ -2792,14 +2876,15 @@ class _DriverDeliveryDetailsScreenState
     );
   }
 
-  void _showIncidentReport(BuildContext context, String tripId) {
-    showDialog<void>(
+  Future<void> _showIncidentReport(BuildContext context, String tripId) async {
+    await showDialog<void>(
       context: context,
       barrierDismissible: true,
       builder: (dialogContext) {
         return _IncidentReportDialog(parentContext: context, tripId: tripId);
       },
     );
+    if (mounted) unawaited(_loadActiveIncident(force: true));
   }
 
   Future<void> _showMechanicStatus(BuildContext context, String tripId) async {
@@ -3606,6 +3691,134 @@ class _LoadPill extends StatelessWidget {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// "Breakdown Reported" / "Issue Reported" pill for an unresolved incident.
+class _IncidentReportedPill extends StatelessWidget {
+  const _IncidentReportedPill({required this.breakdown});
+
+  final bool breakdown;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.dangerFill,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: AppColors.dangerBorder),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(
+            AppIcons.report_outlined,
+            size: 12,
+            color: AppColors.dangerText,
+          ),
+          const SizedBox(width: 4),
+          Text(
+            breakdown ? l10n.breakdownReported : l10n.issueReported,
+            style: const TextStyle(
+              color: AppColors.dangerText,
+              fontWeight: FontWeight.w700,
+              fontSize: 11,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Shown once a breakdown incident is reported (until it's resolved):
+/// mechanic-request progress plus a "Find a mechanic near me" link.
+class _BreakdownStatusBanner extends StatelessWidget {
+  const _BreakdownStatusBanner({
+    required this.incident,
+    required this.onFindMechanic,
+  });
+
+  final Map<String, dynamic> incident;
+  final VoidCallback onFindMechanic;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final mechanic = incident['mechanicRequest'];
+    final mechanicMap = mechanic is Map ? mechanic : const {};
+    final status = (mechanicMap['status'] ?? '').toString().toLowerCase();
+    final mechanicName = (mechanicMap['mechanicName'] ?? '').toString().trim();
+    final statusText = switch (status) {
+      'mechanic_assigned' =>
+        mechanicName.isEmpty
+            ? l10n.breakdownMechanicAssigned
+            : l10n.breakdownMechanicAssignedNamed(mechanicName),
+      'in_progress' => l10n.breakdownRepairInProgress,
+      _ => l10n.breakdownBrokerArranging,
+    };
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
+      decoration: BoxDecoration(
+        color: AppColors.dangerFill,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.dangerBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(
+                AppIcons.report_outlined,
+                size: 18,
+                color: AppColors.dangerText,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.breakdownReported,
+                      style: const TextStyle(
+                        color: AppColors.dangerText,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      statusText,
+                      style: const TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 11,
+                        height: 1.3,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: onFindMechanic,
+              icon: const Icon(AppIcons.build_rounded, size: 16),
+              label: Text(l10n.findMechanicNearMeLink),
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.dangerText,
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

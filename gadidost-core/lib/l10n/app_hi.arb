@@ -3089,5 +3089,108 @@
   "counterLimitReachedNotice": "आपके सभी काउंटर-ऑफ़र इस्तेमाल हो चुके हैं — अब स्वीकार या अस्वीकार करें।",
   "counterNoteHint": "काउंटर-ऑफ़र का कारण... (वैकल्पिक)",
   "quoteNotReady": "किराये का अनुमान अभी तैयार नहीं है — कृपया थोड़ी देर बाद फिर कोशिश करें।",
-  "quoteRouteUnconfirmed": "आपका रूट कन्फ़र्म नहीं हो सका — कृपया पिकअप और ड्रॉप लोकेशन फिर से जांचें।"
+  "quoteRouteUnconfirmed": "आपका रूट कन्फ़र्म नहीं हो सका — कृपया पिकअप और ड्रॉप लोकेशन फिर से जांचें।",
+  "nearbyMechanicsTitle": "आस-पास के मैकेनिक",
+  "nearbyMechanicsSubtitle": "आपकी मौजूदा लोकेशन के आस-पास रिपेयर वर्कशॉप",
+  "nearbyMechanicsMenuSubtitle": "अपने पास रिपेयर वर्कशॉप खोजें",
+  "mechanicCategoryLabel": "कैटेगरी",
+  "mechanicCategoryTruckRepair": "ट्रक रिपेयर",
+  "mechanicCategoryHeavyVehicle": "हैवी व्हीकल",
+  "mechanicCategoryDieselEngine": "डीज़ल इंजन",
+  "mechanicCategoryTyreRepair": "टायर रिपेयर",
+  "mechanicCategoryRoadside": "रोडसाइड असिस्टेंस",
+  "mechanicSearchRadius": "खोज का दायरा",
+  "mechanicRadiusKm": "{km} किमी",
+  "@mechanicRadiusKm": {
+    "placeholders": {
+      "km": {}
+    }
+  },
+  "mechanicSearchingNearYou": "आपके आस-पास खोज रहे हैं…",
+  "mechanicFoundWithin": "{km} किमी के अंदर {count} मिले",
+  "@mechanicFoundWithin": {
+    "placeholders": {
+      "count": {},
+      "km": {}
+    }
+  },
+  "mechanicLoadFailedTitle": "मैकेनिक लोड नहीं हो सके",
+  "mechanicTryAgain": "फिर से कोशिश करें",
+  "mechanicNoneFoundTitle": "कोई मैकेनिक नहीं मिला",
+  "mechanicTryWiderRadius": "बड़ा दायरा या दूसरी कैटेगरी आज़माएं।",
+  "mechanicTryAnotherCategory": "दूसरी कैटेगरी आज़माएं।",
+  "mechanicDisclaimer": "ये नतीजे Google से हैं और केवल सुझाव हैं — GadiDost ने इन बिज़नेस की पुष्टि नहीं की है। मदद के लिए जाने से पहले कॉल करके पक्का कर लें।",
+  "mechanicPoweredByGoogle": "Google द्वारा संचालित",
+  "mechanicServiceUnavailable": "मैकेनिक खोज अभी उपलब्ध नहीं है। कृपया बाद में फिर कोशिश करें।",
+  "mechanicRateLimited": "बहुत ज़्यादा खोजें हो गईं। कृपया एक मिनट रुककर फिर कोशिश करें।",
+  "mechanicKmAway": "{km} किमी दूर",
+  "@mechanicKmAway": {
+    "placeholders": {
+      "km": {}
+    }
+  },
+  "mechanicOpenNow": "अभी खुला है",
+  "mechanicClosed": "बंद है",
+  "mechanicCall": "कॉल करें",
+  "mechanicNoPhone": "फ़ोन नहीं",
+  "mechanicDirections": "रास्ता देखें",
+  "couldNotOpenThatApp": "वह ऐप नहीं खुल सका।",
+  "locationServiceOff": "लोकेशन बंद है। आस-पास की जगहें खोजने के लिए लोकेशन चालू करें।",
+  "locationPermissionNeededNearby": "आस-पास की जगहें खोजने के लिए लोकेशन की अनुमति चाहिए।",
+  "locationPermissionBlocked": "लोकेशन की अनुमति बंद है। आस-पास की जगहें खोजने के लिए सेटिंग्स में इसे चालू करें।",
+  "locationFixFailed": "आपकी लोकेशन नहीं मिल सकी। कृपया फिर से कोशिश करें।",
+  "findTechnician": "टेक्नीशियन खोजें",
+  "findTechnicianSearchTab": "आस-पास खोजें",
+  "findTechnicianManualTab": "खुद दर्ज करें",
+  "findTechnicianManualHint": "पहले से कोई टेक्नीशियन जानते हैं? सीधे कॉल करने के लिए उनकी जानकारी डालें।",
+  "technicianNameLabel": "टेक्नीशियन का नाम",
+  "technicianPhoneLabel": "फ़ोन नंबर",
+  "technicianPhoneHint": "10 अंकों का मोबाइल नंबर",
+  "technicianPhoneInvalid": "सही 10 अंकों का नंबर डालें",
+  "callTechnician": "टेक्नीशियन को कॉल करें",
+  "callTechnicianNamed": "{name} को कॉल करें",
+  "@callTechnicianNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "underMaintenance": "मेंटेनेंस में",
+  "maintenanceOffHint": "क्लाइंट और एडमिन को बताएं कि आपके ट्रक को ध्यान देने की ज़रूरत है",
+  "maintenanceOnNotified": "चालू · क्लाइंट और एडमिन को सूचित किया गया",
+  "maintenanceOnSince": "{time} से चालू · क्लाइंट और एडमिन को सूचित किया गया",
+  "@maintenanceOnSince": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "maintenanceConfirmTitle": "ट्रिप को मेंटेनेंस में डालें?",
+  "maintenanceConfirmBody": "क्लाइंट और आपके एडमिन दोनों को तुरंत सूचित किया जाएगा कि आपके ट्रक को ध्यान देने की ज़रूरत है। आपकी ट्रिप का स्टेटस नहीं बदलेगा।",
+  "maintenanceConfirmAction": "सूचित करें और चालू करें",
+  "maintenanceTurnedOn": "मेंटेनेंस में डाल दिया गया। क्लाइंट और एडमिन को सूचित किया गया।",
+  "maintenanceTurnedOff": "मेंटेनेंस हटा दिया गया। क्लाइंट को बता दिया गया कि आप फिर से रास्ते पर हैं।",
+  "findMechanicNearby": "आस-पास मैकेनिक खोजें",
+  "findMechanicNearMeNow": "अभी मेरे पास मैकेनिक खोजें",
+  "findMechanicSnackAction": "मैकेनिक खोजें",
+  "findMechanicNearMeLink": "मेरे पास मैकेनिक खोजें",
+  "breakdownReported": "ब्रेकडाउन रिपोर्ट किया गया",
+  "issueReported": "समस्या रिपोर्ट की गई",
+  "breakdownMechanicAssigned": "मैकेनिक तय हो गया — मदद आ रही है",
+  "breakdownMechanicAssignedNamed": "मैकेनिक तय: {name}",
+  "@breakdownMechanicAssignedNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "breakdownRepairInProgress": "रिपेयर चल रहा है",
+  "breakdownBrokerArranging": "आपका ब्रोकर मैकेनिक की व्यवस्था कर रहा है",
+  "shipmentUnderMaintenance": "शिपमेंट मेंटेनेंस में है",
+  "shipmentMaintenanceBody": "आपके ड्राइवर ने इस शिपमेंट को मेंटेनेंस में डाला है। रास्ते पर वापस आते ही हम आपको बताएंगे।",
+  "shipmentMaintenanceBodySince": "आपके ड्राइवर ने इस शिपमेंट को {time} से मेंटेनेंस में डाला है। रास्ते पर वापस आते ही हम आपको बताएंगे।",
+  "@shipmentMaintenanceBodySince": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "notificationKindMaintenance": "मेंटेनेंस",
+  "viewShipment": "शिपमेंट देखें"
 }

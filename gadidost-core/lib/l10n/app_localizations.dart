@@ -14770,6 +14770,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t confirm your route - please re-check your pickup and drop locations.'**
   String get quoteRouteUnconfirmed;
+
+  /// No description provided for @nearbyMechanicsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby Mechanics'**
+  String get nearbyMechanicsTitle;
+
+  /// No description provided for @nearbyMechanicsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair workshops around your current location'**
+  String get nearbyMechanicsSubtitle;
+
+  /// No description provided for @nearbyMechanicsMenuSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a repair workshop near you'**
+  String get nearbyMechanicsMenuSubtitle;
+
+  /// No description provided for @mechanicCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get mechanicCategoryLabel;
+
+  /// No description provided for @mechanicCategoryTruckRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Truck Repair'**
+  String get mechanicCategoryTruckRepair;
+
+  /// No description provided for @mechanicCategoryHeavyVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy Vehicle'**
+  String get mechanicCategoryHeavyVehicle;
+
+  /// No description provided for @mechanicCategoryDieselEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'Diesel Engine'**
+  String get mechanicCategoryDieselEngine;
+
+  /// No description provided for @mechanicCategoryTyreRepair.
+  ///
+  /// In en, this message translates to:
+  /// **'Tyre Repair'**
+  String get mechanicCategoryTyreRepair;
+
+  /// No description provided for @mechanicCategoryRoadside.
+  ///
+  /// In en, this message translates to:
+  /// **'Roadside Assistance'**
+  String get mechanicCategoryRoadside;
+
+  /// No description provided for @mechanicSearchRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Search radius'**
+  String get mechanicSearchRadius;
+
+  /// No description provided for @mechanicRadiusKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String mechanicRadiusKm(Object km);
+
+  /// No description provided for @mechanicSearchingNearYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching near you…'**
+  String get mechanicSearchingNearYou;
+
+  /// No description provided for @mechanicFoundWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} found within {km} km'**
+  String mechanicFoundWithin(Object count, Object km);
+
+  /// No description provided for @mechanicLoadFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load mechanics'**
+  String get mechanicLoadFailedTitle;
+
+  /// No description provided for @mechanicTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get mechanicTryAgain;
+
+  /// No description provided for @mechanicNoneFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No mechanics found'**
+  String get mechanicNoneFoundTitle;
+
+  /// No description provided for @mechanicTryWiderRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a wider radius or another category.'**
+  String get mechanicTryWiderRadius;
+
+  /// No description provided for @mechanicTryAnotherCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another category.'**
+  String get mechanicTryAnotherCategory;
+
+  /// No description provided for @mechanicDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Results come from Google and are suggestions only — GadiDost has not verified these businesses. Call ahead to confirm they can help.'**
+  String get mechanicDisclaimer;
+
+  /// No description provided for @mechanicPoweredByGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Powered by Google'**
+  String get mechanicPoweredByGoogle;
+
+  /// No description provided for @mechanicServiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Mechanic search is not available right now. Please try again later.'**
+  String get mechanicServiceUnavailable;
+
+  /// No description provided for @mechanicRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many searches. Please wait a minute and try again.'**
+  String get mechanicRateLimited;
+
+  /// No description provided for @mechanicKmAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String mechanicKmAway(Object km);
+
+  /// No description provided for @mechanicOpenNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Open now'**
+  String get mechanicOpenNow;
+
+  /// No description provided for @mechanicClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get mechanicClosed;
+
+  /// No description provided for @mechanicCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get mechanicCall;
+
+  /// No description provided for @mechanicNoPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'No phone'**
+  String get mechanicNoPhone;
+
+  /// No description provided for @mechanicDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get mechanicDirections;
+
+  /// No description provided for @couldNotOpenThatApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open that app.'**
+  String get couldNotOpenThatApp;
+
+  /// No description provided for @locationServiceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is turned off. Turn on location to find places near you.'**
+  String get locationServiceOff;
+
+  /// No description provided for @locationPermissionNeededNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission is needed to find places near you.'**
+  String get locationPermissionNeededNearby;
+
+  /// No description provided for @locationPermissionBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission is blocked. Allow it in Settings to find places near you.'**
+  String get locationPermissionBlocked;
+
+  /// No description provided for @locationFixFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not get your location. Please try again.'**
+  String get locationFixFailed;
+
+  /// No description provided for @findTechnician.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Technician'**
+  String get findTechnician;
+
+  /// No description provided for @findTechnicianSearchTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Nearby'**
+  String get findTechnicianSearchTab;
+
+  /// No description provided for @findTechnicianManualTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Manually'**
+  String get findTechnicianManualTab;
+
+  /// No description provided for @findTechnicianManualHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Already know a technician? Enter their details to call them directly.'**
+  String get findTechnicianManualHint;
+
+  /// No description provided for @technicianNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician name'**
+  String get technicianNameLabel;
+
+  /// No description provided for @technicianPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get technicianPhoneLabel;
+
+  /// No description provided for @technicianPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'10-digit mobile number'**
+  String get technicianPhoneHint;
+
+  /// No description provided for @technicianPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid 10-digit number'**
+  String get technicianPhoneInvalid;
+
+  /// No description provided for @callTechnician.
+  ///
+  /// In en, this message translates to:
+  /// **'Call technician'**
+  String get callTechnician;
+
+  /// No description provided for @callTechnicianNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String callTechnicianNamed(Object name);
+
+  /// No description provided for @underMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Under Maintenance'**
+  String get underMaintenance;
+
+  /// No description provided for @maintenanceOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the client and admin know your truck needs attention'**
+  String get maintenanceOffHint;
+
+  /// No description provided for @maintenanceOnNotified.
+  ///
+  /// In en, this message translates to:
+  /// **'On · client & admin notified'**
+  String get maintenanceOnNotified;
+
+  /// No description provided for @maintenanceOnSince.
+  ///
+  /// In en, this message translates to:
+  /// **'On since {time} · client & admin notified'**
+  String maintenanceOnSince(Object time);
+
+  /// No description provided for @maintenanceConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark trip under maintenance?'**
+  String get maintenanceConfirmTitle;
+
+  /// No description provided for @maintenanceConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The client and your admin will both be notified right away that your truck needs attention. Your trip status will not change.'**
+  String get maintenanceConfirmBody;
+
+  /// No description provided for @maintenanceConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify & turn on'**
+  String get maintenanceConfirmAction;
+
+  /// No description provided for @maintenanceTurnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked under maintenance. Client & admin notified.'**
+  String get maintenanceTurnedOn;
+
+  /// No description provided for @maintenanceTurnedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance cleared. Client notified you are back on the way.'**
+  String get maintenanceTurnedOff;
+
+  /// No description provided for @findMechanicNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a Mechanic Nearby'**
+  String get findMechanicNearby;
+
+  /// No description provided for @findMechanicNearMeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a Mechanic Near Me Now'**
+  String get findMechanicNearMeNow;
+
+  /// No description provided for @findMechanicSnackAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Find mechanic'**
+  String get findMechanicSnackAction;
+
+  /// No description provided for @findMechanicNearMeLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a mechanic near me'**
+  String get findMechanicNearMeLink;
+
+  /// No description provided for @breakdownReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakdown Reported'**
+  String get breakdownReported;
+
+  /// No description provided for @issueReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue Reported'**
+  String get issueReported;
+
+  /// No description provided for @breakdownMechanicAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Mechanic assigned — help is on the way'**
+  String get breakdownMechanicAssigned;
+
+  /// No description provided for @breakdownMechanicAssignedNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mechanic assigned: {name}'**
+  String breakdownMechanicAssignedNamed(Object name);
+
+  /// No description provided for @breakdownRepairInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair in progress'**
+  String get breakdownRepairInProgress;
+
+  /// No description provided for @breakdownBrokerArranging.
+  ///
+  /// In en, this message translates to:
+  /// **'Your broker is arranging a mechanic'**
+  String get breakdownBrokerArranging;
+
+  /// No description provided for @shipmentUnderMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipment Under Maintenance'**
+  String get shipmentUnderMaintenance;
+
+  /// No description provided for @shipmentMaintenanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver has marked this shipment under maintenance. We\'ll update you once it\'s back on the way.'**
+  String get shipmentMaintenanceBody;
+
+  /// No description provided for @shipmentMaintenanceBodySince.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver has marked this shipment under maintenance since {time}. We\'ll update you once it\'s back on the way.'**
+  String shipmentMaintenanceBodySince(Object time);
+
+  /// No description provided for @notificationKindMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get notificationKindMaintenance;
+
+  /// No description provided for @viewShipment.
+  ///
+  /// In en, this message translates to:
+  /// **'View shipment'**
+  String get viewShipment;
 }
 
 class _AppLocalizationsDelegate

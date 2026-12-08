@@ -8180,4 +8180,235 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get quoteRouteUnconfirmed =>
       'Couldn\'t confirm your route - please re-check your pickup and drop locations.';
+
+  @override
+  String get nearbyMechanicsTitle => 'Nearby Mechanics';
+
+  @override
+  String get nearbyMechanicsSubtitle =>
+      'Repair workshops around your current location';
+
+  @override
+  String get nearbyMechanicsMenuSubtitle => 'Find a repair workshop near you';
+
+  @override
+  String get mechanicCategoryLabel => 'Category';
+
+  @override
+  String get mechanicCategoryTruckRepair => 'Truck Repair';
+
+  @override
+  String get mechanicCategoryHeavyVehicle => 'Heavy Vehicle';
+
+  @override
+  String get mechanicCategoryDieselEngine => 'Diesel Engine';
+
+  @override
+  String get mechanicCategoryTyreRepair => 'Tyre Repair';
+
+  @override
+  String get mechanicCategoryRoadside => 'Roadside Assistance';
+
+  @override
+  String get mechanicSearchRadius => 'Search radius';
+
+  @override
+  String mechanicRadiusKm(Object km) {
+    return '$km km';
+  }
+
+  @override
+  String get mechanicSearchingNearYou => 'Searching near you…';
+
+  @override
+  String mechanicFoundWithin(Object count, Object km) {
+    return '$count found within $km km';
+  }
+
+  @override
+  String get mechanicLoadFailedTitle => 'Could not load mechanics';
+
+  @override
+  String get mechanicTryAgain => 'Try again';
+
+  @override
+  String get mechanicNoneFoundTitle => 'No mechanics found';
+
+  @override
+  String get mechanicTryWiderRadius =>
+      'Try a wider radius or another category.';
+
+  @override
+  String get mechanicTryAnotherCategory => 'Try another category.';
+
+  @override
+  String get mechanicDisclaimer =>
+      'Results come from Google and are suggestions only — GadiDost has not verified these businesses. Call ahead to confirm they can help.';
+
+  @override
+  String get mechanicPoweredByGoogle => 'Powered by Google';
+
+  @override
+  String get mechanicServiceUnavailable =>
+      'Mechanic search is not available right now. Please try again later.';
+
+  @override
+  String get mechanicRateLimited =>
+      'Too many searches. Please wait a minute and try again.';
+
+  @override
+  String mechanicKmAway(Object km) {
+    return '$km km away';
+  }
+
+  @override
+  String get mechanicOpenNow => 'Open now';
+
+  @override
+  String get mechanicClosed => 'Closed';
+
+  @override
+  String get mechanicCall => 'Call';
+
+  @override
+  String get mechanicNoPhone => 'No phone';
+
+  @override
+  String get mechanicDirections => 'Directions';
+
+  @override
+  String get couldNotOpenThatApp => 'Could not open that app.';
+
+  @override
+  String get locationServiceOff =>
+      'Location is turned off. Turn on location to find places near you.';
+
+  @override
+  String get locationPermissionNeededNearby =>
+      'Location permission is needed to find places near you.';
+
+  @override
+  String get locationPermissionBlocked =>
+      'Location permission is blocked. Allow it in Settings to find places near you.';
+
+  @override
+  String get locationFixFailed =>
+      'Could not get your location. Please try again.';
+
+  @override
+  String get findTechnician => 'Find Technician';
+
+  @override
+  String get findTechnicianSearchTab => 'Search Nearby';
+
+  @override
+  String get findTechnicianManualTab => 'Enter Manually';
+
+  @override
+  String get findTechnicianManualHint =>
+      'Already know a technician? Enter their details to call them directly.';
+
+  @override
+  String get technicianNameLabel => 'Technician name';
+
+  @override
+  String get technicianPhoneLabel => 'Phone number';
+
+  @override
+  String get technicianPhoneHint => '10-digit mobile number';
+
+  @override
+  String get technicianPhoneInvalid => 'Enter a valid 10-digit number';
+
+  @override
+  String get callTechnician => 'Call technician';
+
+  @override
+  String callTechnicianNamed(Object name) {
+    return 'Call $name';
+  }
+
+  @override
+  String get underMaintenance => 'Under Maintenance';
+
+  @override
+  String get maintenanceOffHint =>
+      'Let the client and admin know your truck needs attention';
+
+  @override
+  String get maintenanceOnNotified => 'On · client & admin notified';
+
+  @override
+  String maintenanceOnSince(Object time) {
+    return 'On since $time · client & admin notified';
+  }
+
+  @override
+  String get maintenanceConfirmTitle => 'Mark trip under maintenance?';
+
+  @override
+  String get maintenanceConfirmBody =>
+      'The client and your admin will both be notified right away that your truck needs attention. Your trip status will not change.';
+
+  @override
+  String get maintenanceConfirmAction => 'Notify & turn on';
+
+  @override
+  String get maintenanceTurnedOn =>
+      'Marked under maintenance. Client & admin notified.';
+
+  @override
+  String get maintenanceTurnedOff =>
+      'Maintenance cleared. Client notified you are back on the way.';
+
+  @override
+  String get findMechanicNearby => 'Find a Mechanic Nearby';
+
+  @override
+  String get findMechanicNearMeNow => 'Find a Mechanic Near Me Now';
+
+  @override
+  String get findMechanicSnackAction => 'Find mechanic';
+
+  @override
+  String get findMechanicNearMeLink => 'Find a mechanic near me';
+
+  @override
+  String get breakdownReported => 'Breakdown Reported';
+
+  @override
+  String get issueReported => 'Issue Reported';
+
+  @override
+  String get breakdownMechanicAssigned =>
+      'Mechanic assigned — help is on the way';
+
+  @override
+  String breakdownMechanicAssignedNamed(Object name) {
+    return 'Mechanic assigned: $name';
+  }
+
+  @override
+  String get breakdownRepairInProgress => 'Repair in progress';
+
+  @override
+  String get breakdownBrokerArranging => 'Your broker is arranging a mechanic';
+
+  @override
+  String get shipmentUnderMaintenance => 'Shipment Under Maintenance';
+
+  @override
+  String get shipmentMaintenanceBody =>
+      'Your driver has marked this shipment under maintenance. We\'ll update you once it\'s back on the way.';
+
+  @override
+  String shipmentMaintenanceBodySince(Object time) {
+    return 'Your driver has marked this shipment under maintenance since $time. We\'ll update you once it\'s back on the way.';
+  }
+
+  @override
+  String get notificationKindMaintenance => 'Maintenance';
+
+  @override
+  String get viewShipment => 'View shipment';
 }

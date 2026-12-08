@@ -8173,4 +8173,235 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get quoteRouteUnconfirmed =>
       'आपका रूट कन्फ़र्म नहीं हो सका — कृपया पिकअप और ड्रॉप लोकेशन फिर से जांचें।';
+
+  @override
+  String get nearbyMechanicsTitle => 'आस-पास के मैकेनिक';
+
+  @override
+  String get nearbyMechanicsSubtitle =>
+      'आपकी मौजूदा लोकेशन के आस-पास रिपेयर वर्कशॉप';
+
+  @override
+  String get nearbyMechanicsMenuSubtitle => 'अपने पास रिपेयर वर्कशॉप खोजें';
+
+  @override
+  String get mechanicCategoryLabel => 'कैटेगरी';
+
+  @override
+  String get mechanicCategoryTruckRepair => 'ट्रक रिपेयर';
+
+  @override
+  String get mechanicCategoryHeavyVehicle => 'हैवी व्हीकल';
+
+  @override
+  String get mechanicCategoryDieselEngine => 'डीज़ल इंजन';
+
+  @override
+  String get mechanicCategoryTyreRepair => 'टायर रिपेयर';
+
+  @override
+  String get mechanicCategoryRoadside => 'रोडसाइड असिस्टेंस';
+
+  @override
+  String get mechanicSearchRadius => 'खोज का दायरा';
+
+  @override
+  String mechanicRadiusKm(Object km) {
+    return '$km किमी';
+  }
+
+  @override
+  String get mechanicSearchingNearYou => 'आपके आस-पास खोज रहे हैं…';
+
+  @override
+  String mechanicFoundWithin(Object count, Object km) {
+    return '$km किमी के अंदर $count मिले';
+  }
+
+  @override
+  String get mechanicLoadFailedTitle => 'मैकेनिक लोड नहीं हो सके';
+
+  @override
+  String get mechanicTryAgain => 'फिर से कोशिश करें';
+
+  @override
+  String get mechanicNoneFoundTitle => 'कोई मैकेनिक नहीं मिला';
+
+  @override
+  String get mechanicTryWiderRadius => 'बड़ा दायरा या दूसरी कैटेगरी आज़माएं।';
+
+  @override
+  String get mechanicTryAnotherCategory => 'दूसरी कैटेगरी आज़माएं।';
+
+  @override
+  String get mechanicDisclaimer =>
+      'ये नतीजे Google से हैं और केवल सुझाव हैं — GadiDost ने इन बिज़नेस की पुष्टि नहीं की है। मदद के लिए जाने से पहले कॉल करके पक्का कर लें।';
+
+  @override
+  String get mechanicPoweredByGoogle => 'Google द्वारा संचालित';
+
+  @override
+  String get mechanicServiceUnavailable =>
+      'मैकेनिक खोज अभी उपलब्ध नहीं है। कृपया बाद में फिर कोशिश करें।';
+
+  @override
+  String get mechanicRateLimited =>
+      'बहुत ज़्यादा खोजें हो गईं। कृपया एक मिनट रुककर फिर कोशिश करें।';
+
+  @override
+  String mechanicKmAway(Object km) {
+    return '$km किमी दूर';
+  }
+
+  @override
+  String get mechanicOpenNow => 'अभी खुला है';
+
+  @override
+  String get mechanicClosed => 'बंद है';
+
+  @override
+  String get mechanicCall => 'कॉल करें';
+
+  @override
+  String get mechanicNoPhone => 'फ़ोन नहीं';
+
+  @override
+  String get mechanicDirections => 'रास्ता देखें';
+
+  @override
+  String get couldNotOpenThatApp => 'वह ऐप नहीं खुल सका।';
+
+  @override
+  String get locationServiceOff =>
+      'लोकेशन बंद है। आस-पास की जगहें खोजने के लिए लोकेशन चालू करें।';
+
+  @override
+  String get locationPermissionNeededNearby =>
+      'आस-पास की जगहें खोजने के लिए लोकेशन की अनुमति चाहिए।';
+
+  @override
+  String get locationPermissionBlocked =>
+      'लोकेशन की अनुमति बंद है। आस-पास की जगहें खोजने के लिए सेटिंग्स में इसे चालू करें।';
+
+  @override
+  String get locationFixFailed =>
+      'आपकी लोकेशन नहीं मिल सकी। कृपया फिर से कोशिश करें।';
+
+  @override
+  String get findTechnician => 'टेक्नीशियन खोजें';
+
+  @override
+  String get findTechnicianSearchTab => 'आस-पास खोजें';
+
+  @override
+  String get findTechnicianManualTab => 'खुद दर्ज करें';
+
+  @override
+  String get findTechnicianManualHint =>
+      'पहले से कोई टेक्नीशियन जानते हैं? सीधे कॉल करने के लिए उनकी जानकारी डालें।';
+
+  @override
+  String get technicianNameLabel => 'टेक्नीशियन का नाम';
+
+  @override
+  String get technicianPhoneLabel => 'फ़ोन नंबर';
+
+  @override
+  String get technicianPhoneHint => '10 अंकों का मोबाइल नंबर';
+
+  @override
+  String get technicianPhoneInvalid => 'सही 10 अंकों का नंबर डालें';
+
+  @override
+  String get callTechnician => 'टेक्नीशियन को कॉल करें';
+
+  @override
+  String callTechnicianNamed(Object name) {
+    return '$name को कॉल करें';
+  }
+
+  @override
+  String get underMaintenance => 'मेंटेनेंस में';
+
+  @override
+  String get maintenanceOffHint =>
+      'क्लाइंट और एडमिन को बताएं कि आपके ट्रक को ध्यान देने की ज़रूरत है';
+
+  @override
+  String get maintenanceOnNotified =>
+      'चालू · क्लाइंट और एडमिन को सूचित किया गया';
+
+  @override
+  String maintenanceOnSince(Object time) {
+    return '$time से चालू · क्लाइंट और एडमिन को सूचित किया गया';
+  }
+
+  @override
+  String get maintenanceConfirmTitle => 'ट्रिप को मेंटेनेंस में डालें?';
+
+  @override
+  String get maintenanceConfirmBody =>
+      'क्लाइंट और आपके एडमिन दोनों को तुरंत सूचित किया जाएगा कि आपके ट्रक को ध्यान देने की ज़रूरत है। आपकी ट्रिप का स्टेटस नहीं बदलेगा।';
+
+  @override
+  String get maintenanceConfirmAction => 'सूचित करें और चालू करें';
+
+  @override
+  String get maintenanceTurnedOn =>
+      'मेंटेनेंस में डाल दिया गया। क्लाइंट और एडमिन को सूचित किया गया।';
+
+  @override
+  String get maintenanceTurnedOff =>
+      'मेंटेनेंस हटा दिया गया। क्लाइंट को बता दिया गया कि आप फिर से रास्ते पर हैं।';
+
+  @override
+  String get findMechanicNearby => 'आस-पास मैकेनिक खोजें';
+
+  @override
+  String get findMechanicNearMeNow => 'अभी मेरे पास मैकेनिक खोजें';
+
+  @override
+  String get findMechanicSnackAction => 'मैकेनिक खोजें';
+
+  @override
+  String get findMechanicNearMeLink => 'मेरे पास मैकेनिक खोजें';
+
+  @override
+  String get breakdownReported => 'ब्रेकडाउन रिपोर्ट किया गया';
+
+  @override
+  String get issueReported => 'समस्या रिपोर्ट की गई';
+
+  @override
+  String get breakdownMechanicAssigned => 'मैकेनिक तय हो गया — मदद आ रही है';
+
+  @override
+  String breakdownMechanicAssignedNamed(Object name) {
+    return 'मैकेनिक तय: $name';
+  }
+
+  @override
+  String get breakdownRepairInProgress => 'रिपेयर चल रहा है';
+
+  @override
+  String get breakdownBrokerArranging =>
+      'आपका ब्रोकर मैकेनिक की व्यवस्था कर रहा है';
+
+  @override
+  String get shipmentUnderMaintenance => 'शिपमेंट मेंटेनेंस में है';
+
+  @override
+  String get shipmentMaintenanceBody =>
+      'आपके ड्राइवर ने इस शिपमेंट को मेंटेनेंस में डाला है। रास्ते पर वापस आते ही हम आपको बताएंगे।';
+
+  @override
+  String shipmentMaintenanceBodySince(Object time) {
+    return 'आपके ड्राइवर ने इस शिपमेंट को $time से मेंटेनेंस में डाला है। रास्ते पर वापस आते ही हम आपको बताएंगे।';
+  }
+
+  @override
+  String get notificationKindMaintenance => 'मेंटेनेंस';
+
+  @override
+  String get viewShipment => 'शिपमेंट देखें';
 }

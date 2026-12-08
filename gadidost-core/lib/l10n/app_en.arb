@@ -3120,9 +3120,118 @@
   "legalDeletionFailed": "Failed to submit request. Please try again.",
   "totalDistance": "Total distance",
   "statTrendThisMonth": "{percent}% this month",
-  "@statTrendThisMonth": {"placeholders": {"percent": {"type": "String"}}},
+  "@statTrendThisMonth": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "counterLimitReachedNotice": "You've used all your counter-offers - accept or decline instead.",
   "counterNoteHint": "Reason for the counter-offer... (optional)",
   "quoteNotReady": "Price quote isn't ready yet - please wait a moment and try again.",
-  "quoteRouteUnconfirmed": "Couldn't confirm your route - please re-check your pickup and drop locations."
+  "quoteRouteUnconfirmed": "Couldn't confirm your route - please re-check your pickup and drop locations.",
+  "nearbyMechanicsTitle": "Nearby Mechanics",
+  "nearbyMechanicsSubtitle": "Repair workshops around your current location",
+  "nearbyMechanicsMenuSubtitle": "Find a repair workshop near you",
+  "mechanicCategoryLabel": "Category",
+  "mechanicCategoryTruckRepair": "Truck Repair",
+  "mechanicCategoryHeavyVehicle": "Heavy Vehicle",
+  "mechanicCategoryDieselEngine": "Diesel Engine",
+  "mechanicCategoryTyreRepair": "Tyre Repair",
+  "mechanicCategoryRoadside": "Roadside Assistance",
+  "mechanicSearchRadius": "Search radius",
+  "mechanicRadiusKm": "{km} km",
+  "@mechanicRadiusKm": {
+    "placeholders": {
+      "km": {}
+    }
+  },
+  "mechanicSearchingNearYou": "Searching near you…",
+  "mechanicFoundWithin": "{count} found within {km} km",
+  "@mechanicFoundWithin": {
+    "placeholders": {
+      "count": {},
+      "km": {}
+    }
+  },
+  "mechanicLoadFailedTitle": "Could not load mechanics",
+  "mechanicTryAgain": "Try again",
+  "mechanicNoneFoundTitle": "No mechanics found",
+  "mechanicTryWiderRadius": "Try a wider radius or another category.",
+  "mechanicTryAnotherCategory": "Try another category.",
+  "mechanicDisclaimer": "Results come from Google and are suggestions only — GadiDost has not verified these businesses. Call ahead to confirm they can help.",
+  "mechanicPoweredByGoogle": "Powered by Google",
+  "mechanicServiceUnavailable": "Mechanic search is not available right now. Please try again later.",
+  "mechanicRateLimited": "Too many searches. Please wait a minute and try again.",
+  "mechanicKmAway": "{km} km away",
+  "@mechanicKmAway": {
+    "placeholders": {
+      "km": {}
+    }
+  },
+  "mechanicOpenNow": "Open now",
+  "mechanicClosed": "Closed",
+  "mechanicCall": "Call",
+  "mechanicNoPhone": "No phone",
+  "mechanicDirections": "Directions",
+  "couldNotOpenThatApp": "Could not open that app.",
+  "locationServiceOff": "Location is turned off. Turn on location to find places near you.",
+  "locationPermissionNeededNearby": "Location permission is needed to find places near you.",
+  "locationPermissionBlocked": "Location permission is blocked. Allow it in Settings to find places near you.",
+  "locationFixFailed": "Could not get your location. Please try again.",
+  "findTechnician": "Find Technician",
+  "findTechnicianSearchTab": "Search Nearby",
+  "findTechnicianManualTab": "Enter Manually",
+  "findTechnicianManualHint": "Already know a technician? Enter their details to call them directly.",
+  "technicianNameLabel": "Technician name",
+  "technicianPhoneLabel": "Phone number",
+  "technicianPhoneHint": "10-digit mobile number",
+  "technicianPhoneInvalid": "Enter a valid 10-digit number",
+  "callTechnician": "Call technician",
+  "callTechnicianNamed": "Call {name}",
+  "@callTechnicianNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "underMaintenance": "Under Maintenance",
+  "maintenanceOffHint": "Let the client and admin know your truck needs attention",
+  "maintenanceOnNotified": "On · client & admin notified",
+  "maintenanceOnSince": "On since {time} · client & admin notified",
+  "@maintenanceOnSince": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "maintenanceConfirmTitle": "Mark trip under maintenance?",
+  "maintenanceConfirmBody": "The client and your admin will both be notified right away that your truck needs attention. Your trip status will not change.",
+  "maintenanceConfirmAction": "Notify & turn on",
+  "maintenanceTurnedOn": "Marked under maintenance. Client & admin notified.",
+  "maintenanceTurnedOff": "Maintenance cleared. Client notified you are back on the way.",
+  "findMechanicNearby": "Find a Mechanic Nearby",
+  "findMechanicNearMeNow": "Find a Mechanic Near Me Now",
+  "findMechanicSnackAction": "Find mechanic",
+  "findMechanicNearMeLink": "Find a mechanic near me",
+  "breakdownReported": "Breakdown Reported",
+  "issueReported": "Issue Reported",
+  "breakdownMechanicAssigned": "Mechanic assigned — help is on the way",
+  "breakdownMechanicAssignedNamed": "Mechanic assigned: {name}",
+  "@breakdownMechanicAssignedNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "breakdownRepairInProgress": "Repair in progress",
+  "breakdownBrokerArranging": "Your broker is arranging a mechanic",
+  "shipmentUnderMaintenance": "Shipment Under Maintenance",
+  "shipmentMaintenanceBody": "Your driver has marked this shipment under maintenance. We'll update you once it's back on the way.",
+  "shipmentMaintenanceBodySince": "Your driver has marked this shipment under maintenance since {time}. We'll update you once it's back on the way.",
+  "@shipmentMaintenanceBodySince": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "notificationKindMaintenance": "Maintenance",
+  "viewShipment": "View shipment"
 }
