@@ -7970,6 +7970,29 @@ class AppLocalizationsHi extends AppLocalizations {
   String get unserviceableViewAreas => 'सेवा क्षेत्र देखें';
 
   @override
+  String get unserviceableContinueWhatsapp => 'WhatsApp पर जारी रखें';
+
+  @override
+  String unserviceableWhatsappMessage(String location, String pincode) {
+    return 'नमस्ते, मुझे ट्रक बुक करना है लेकिन ऐप में मेरा $location स्थान (पिनकोड $pincode) सेवा क्षेत्र से बाहर दिख रहा है। क्या आप मदद कर सकते हैं?';
+  }
+
+  @override
+  String unserviceableWhatsappMessageNoPincode(String location) {
+    return 'नमस्ते, मुझे ट्रक बुक करना है लेकिन ऐप में मेरा $location स्थान सेवा क्षेत्र से बाहर दिख रहा है। क्या आप मदद कर सकते हैं?';
+  }
+
+  @override
+  String get unserviceableLocationPickup => 'लोडिंग';
+
+  @override
+  String get unserviceableLocationDrop => 'अनलोडिंग';
+
+  @override
+  String get unserviceableWhatsappError =>
+      'WhatsApp नहीं खुल सका। कृपया हमें +91 89303 63036 पर मैसेज करें।';
+
+  @override
   String get bilty => 'बिल्टी';
 
   @override

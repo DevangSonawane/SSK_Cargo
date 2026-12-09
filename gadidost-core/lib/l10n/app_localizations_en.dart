@@ -7977,6 +7977,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unserviceableViewAreas => 'View serviceable areas';
 
   @override
+  String get unserviceableContinueWhatsapp => 'Continue on WhatsApp';
+
+  @override
+  String unserviceableWhatsappMessage(String location, String pincode) {
+    return 'Hi, I want to book a truck but my $location location (pincode $pincode) shows as not serviceable in the app. Can you help?';
+  }
+
+  @override
+  String unserviceableWhatsappMessageNoPincode(String location) {
+    return 'Hi, I want to book a truck but my $location location shows as not serviceable in the app. Can you help?';
+  }
+
+  @override
+  String get unserviceableLocationPickup => 'loading';
+
+  @override
+  String get unserviceableLocationDrop => 'unloading';
+
+  @override
+  String get unserviceableWhatsappError =>
+      'Couldn\'t open WhatsApp. Please message us at +91 89303 63036.';
+
+  @override
   String get bilty => 'Bilty';
 
   @override

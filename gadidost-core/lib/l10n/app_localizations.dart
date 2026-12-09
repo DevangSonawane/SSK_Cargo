@@ -14417,6 +14417,42 @@ abstract class AppLocalizations {
   /// **'View serviceable areas'**
   String get unserviceableViewAreas;
 
+  /// No description provided for @unserviceableContinueWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue on WhatsApp'**
+  String get unserviceableContinueWhatsapp;
+
+  /// No description provided for @unserviceableWhatsappMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, I want to book a truck but my {location} location (pincode {pincode}) shows as not serviceable in the app. Can you help?'**
+  String unserviceableWhatsappMessage(String location, String pincode);
+
+  /// No description provided for @unserviceableWhatsappMessageNoPincode.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, I want to book a truck but my {location} location shows as not serviceable in the app. Can you help?'**
+  String unserviceableWhatsappMessageNoPincode(String location);
+
+  /// No description provided for @unserviceableLocationPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'loading'**
+  String get unserviceableLocationPickup;
+
+  /// No description provided for @unserviceableLocationDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'unloading'**
+  String get unserviceableLocationDrop;
+
+  /// No description provided for @unserviceableWhatsappError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open WhatsApp. Please message us at +91 89303 63036.'**
+  String get unserviceableWhatsappError;
+
   /// No description provided for @bilty.
   ///
   /// In en, this message translates to:

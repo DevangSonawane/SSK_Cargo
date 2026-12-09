@@ -3055,6 +3055,29 @@
   "unserviceableChangePickup": "Change loading location",
   "unserviceableChangeDrop": "Change unloading location",
   "unserviceableViewAreas": "View serviceable areas",
+  "unserviceableContinueWhatsapp": "Continue on WhatsApp",
+  "unserviceableWhatsappMessage": "Hi, I want to book a truck but my {location} location (pincode {pincode}) shows as not serviceable in the app. Can you help?",
+  "@unserviceableWhatsappMessage": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      },
+      "pincode": {
+        "type": "String"
+      }
+    }
+  },
+  "unserviceableWhatsappMessageNoPincode": "Hi, I want to book a truck but my {location} location shows as not serviceable in the app. Can you help?",
+  "@unserviceableWhatsappMessageNoPincode": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "unserviceableLocationPickup": "loading",
+  "unserviceableLocationDrop": "unloading",
+  "unserviceableWhatsappError": "Couldn't open WhatsApp. Please message us at +91 89303 63036.",
   "bilty": "Bilty",
   "downloadBilty": "Download Bilty",
   "resendBilty": "Resend Bilty",

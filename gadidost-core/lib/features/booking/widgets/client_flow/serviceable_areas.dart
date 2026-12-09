@@ -694,6 +694,36 @@ class _ServiceableCitySection extends StatelessWidget {
 
 enum _UnserviceableAction { changeLocation }
 
+/// GadiDost support WhatsApp (country code + number, digits only), used when
+/// a client's location is outside the geofence so they can book via support.
+const String _supportWhatsappNumber = '918930363036';
+
+Future<void> _openSupportWhatsapp(
+  BuildContext context, {
+  required _LocationFieldKind kind,
+  required String pincode,
+}) async {
+  final l10n = AppLocalizations.of(context)!;
+  final location = kind == _LocationFieldKind.pickup
+      ? l10n.unserviceableLocationPickup
+      : l10n.unserviceableLocationDrop;
+  final text = pincode.isNotEmpty
+      ? l10n.unserviceableWhatsappMessage(location, pincode)
+      : l10n.unserviceableWhatsappMessageNoPincode(location);
+  final uri = Uri.https('wa.me', '/$_supportWhatsappNumber', {'text': text});
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  final errorText = l10n.unserviceableWhatsappError;
+  var launched = false;
+  try {
+    launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+  } catch (_) {
+    launched = false;
+  }
+  if (!launched) {
+    messenger?.showSnackBar(SnackBar(content: Text(errorText)));
+  }
+}
+
 /// Geofence rejection from validate-location or booking create. Matches the
 /// message too, in case a server build answers without `errors.code`.
 bool _isUnserviceableError(Object error) =>
@@ -835,7 +865,32 @@ class _UnserviceableLocationSheet extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () =>
+                    _openSupportWhatsapp(context, kind: kind, pincode: pincode),
+                icon: const Icon(
+                  AppIcons.chat_bubble_outline_rounded,
+                  size: 18,
+                ),
+                label: Text(l10n.unserviceableContinueWhatsapp),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFF1DA851),
+                  side: const BorderSide(color: Color(0xFF25D366), width: 1.4),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  textStyle: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 4),
             SizedBox(
               width: double.infinity,
               child: TextButton.icon(
