@@ -16,3 +16,9 @@ workspace:
   - gadidost-core
   - gadidost-client
   - gadidost-driver-broker
+
+# google_maps_flutter_android 2.21.0 moved its Pigeon code to Kotlin and relies on
+# AGP 9's built-in Kotlin, so it fails to compile on our AGP 8.x setup.
+# Remove this override after upgrading to AGP 9 / Gradle 9.1 / Kotlin 2.3.20.
+dependency_overrides:
+  google_maps_flutter_android: ">=2.20.0 <2.21.0"
