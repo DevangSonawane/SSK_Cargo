@@ -1,7 +1,7 @@
 name: gadidost_client
 description: "Gadidost: book trucks and transport services across India."
 publish_to: 'none'
-version: 1.1.0+9
+version: 1.1.1+10
 
 environment:
   sdk: ^3.10.0

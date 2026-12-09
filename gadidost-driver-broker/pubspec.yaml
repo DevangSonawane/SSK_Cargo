@@ -1,7 +1,7 @@
 name: gadidost_driver_broker
 description: "Gadidost Partner: trips, earnings and fleet tools for drivers, lorry owners and brokers."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.10.0
